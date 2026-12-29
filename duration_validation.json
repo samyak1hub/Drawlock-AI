@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "train": 1590,
+    "validation": 847,
+    "reserved_test": 540
+  },
+  "features": [
+    "discipline",
+    "round",
+    "abs_elo_gap"
+  ],
+  "validation": {
+    "discipline_baseline": {
+      "0.5": {
+        "pinball_loss": 5.912042502951594,
+        "coverage": 0.4474616292798111,
+        "mae_minutes": 11.824085005903187
+      },
+      "0.8": {
+        "pinball_loss": 4.654309327036599,
+        "coverage": 0.7863046044864227
+      }
+    },
+    "gradient_boosting": {
+      "0.5": {
+        "pinball_loss": 5.623053579950708,
+        "coverage": 0.44510035419126326,
+        "mae_minutes": 11.246107159901417
+      },
+      "0.8": {
+        "pinball_loss": 4.505647815566423,
+        "coverage": 0.7579693034238488
+      }
+    }
+  },
+  "quantile_crossing_fraction": 0.0011806375442739079
+}
