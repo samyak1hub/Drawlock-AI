@@ -1,37 +1,46 @@
 {
   "counts": {
     "train": 1590,
-    "validation": 847,
+    "calibration": 432,
+    "validation_evaluation": 415,
     "reserved_test": 540
   },
-  "features": [
-    "discipline",
-    "round",
-    "abs_elo_gap"
+  "calibration_editions": [
+    "2023 PETRONAS Malaysia Open 2023",
+    "2023 YONEX All England Open Badminton Championships 2023",
+    "2023 KAPAL API GROUP Indonesia Open 2023"
   ],
-  "validation": {
-    "discipline_baseline": {
-      "0.5": {
-        "pinball_loss": 5.912042502951594,
-        "coverage": 0.4474616292798111,
-        "mae_minutes": 11.824085005903187
-      },
-      "0.8": {
-        "pinball_loss": 4.654309327036599,
-        "coverage": 0.7863046044864227
-      }
+  "evaluation_editions": [
+    "2024 PETRONAS Malaysia Open 2024",
+    "2024 YONEX All England Open Badminton Championships 2024",
+    "2024 KAPAL API Indonesia Open 2024"
+  ],
+  "p80_correction_minutes": 3.029636515331731,
+  "uncalibrated_crossing_count": 1,
+  "calibrated_crossing_count": 0,
+  "validation_evaluation": {
+    "baseline_p50": {
+      "pinball_loss": 5.719277108433735,
+      "coverage": 0.4530120481927711,
+      "mae_minutes": 11.43855421686747
     },
-    "gradient_boosting": {
-      "0.5": {
-        "pinball_loss": 5.623053579950708,
-        "coverage": 0.44510035419126326,
-        "mae_minutes": 11.246107159901417
-      },
-      "0.8": {
-        "pinball_loss": 4.505647815566423,
-        "coverage": 0.7579693034238488
-      }
+    "baseline_p80": {
+      "pinball_loss": 4.589397590361446,
+      "coverage": 0.7927710843373494
+    },
+    "model_p50": {
+      "pinball_loss": 5.469576833317744,
+      "coverage": 0.44819277108433736,
+      "mae_minutes": 10.939153666635487
+    },
+    "model_p80_calibrated": {
+      "pinball_loss": 4.468037711111426,
+      "coverage": 0.8120481927710843
+    },
+    "model_p80_uncalibrated": {
+      "pinball_loss": 4.478617870083956,
+      "coverage": 0.763855421686747
     }
   },
-  "quantile_crossing_fraction": 0.0011806375442739079
+  "note": "Calibration is empirical and tournament-level dependence or future distribution shift can affect coverage."
 }

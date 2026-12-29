@@ -1,0 +1,13 @@
+{
+  "courts": ["Court 1", "Court 2"],
+  "horizon": 360,
+  "rest": 60,
+  "notice": 0,
+  "closures": [{"court": "Court 2", "start": 0, "end": 30}],
+  "prior": [{"players": ["Alice", "Bob"], "end": 20}],
+  "matches": [
+    {"id": "singles", "players": ["Alice", "Carol"], "duration": 40, "earliest": 0},
+    {"id": "mixed", "players": ["Alice", "David", "Emma", "Frank"], "duration": 35},
+    {"id": "other", "players": ["Grace", "Henry"], "duration": 45, "fixed_court": "Court 2"}
+  ]
+}

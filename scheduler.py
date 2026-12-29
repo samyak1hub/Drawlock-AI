@@ -1,0 +1,161 @@
+"""Minute-based tournament scheduling using OR-Tools CP-SAT.
+
+Times are integer minutes on one shared timeline, with half-open intervals.
+"""
+from itertools import combinations
+from ortools.sat.python import cp_model
+from verifier import verify_schedule
+
+
+def schedule(problem, *, time_limit_seconds=10):
+    """Schedule known participants with player rest and court restrictions.
+
+    Matches require id, players and duration. Optional fields are earliest,
+    latest (latest start), fixed_court, fixed_start, and predecessors.
+    Closures have court/start/end. Prior matches have players/end.
+    """
+    if not isinstance(time_limit_seconds, (int, float)) or not 0 < time_limit_seconds < float('inf'):
+        raise ValueError('time_limit_seconds must be positive and finite')
+
+    def integer(value, name, minimum=0):
+        if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+            raise ValueError(f'{name} must be an integer >= {minimum}')
+        return value
+
+    courts = problem.get('courts')
+    matches = problem.get('matches')
+    if not isinstance(courts, list) or not courts or any(not isinstance(c, str) or not c for c in courts) or len(set(courts)) != len(courts):
+        raise ValueError('courts must be unique nonempty strings')
+    if not isinstance(matches, list):
+        raise ValueError('matches must be a list')
+    horizon = integer(problem.get('horizon'), 'horizon', 1)
+    rest = integer(problem.get('rest'), 'rest')
+    notice = integer(problem.get('notice', 0), 'notice')
+    ids = []
+    for match in matches:
+        match_id = match.get('id')
+        if not isinstance(match_id, str) or not match_id or match_id in ids:
+            raise ValueError('match IDs must be unique nonempty strings')
+        ids.append(match_id)
+        players = match.get('players')
+        if not isinstance(players, list) or not players or any(not isinstance(p, str) or not p for p in players) or len(set(players)) != len(players):
+            raise ValueError(f'{match_id} requires unique nonempty player IDs')
+        integer(match.get('duration'), f'{match_id}.duration', 1)
+        integer(match.get('earliest', 0), f'{match_id}.earliest')
+        integer(match.get('latest', horizon), f'{match_id}.latest')
+        if match.get('fixed_court') is not None and match['fixed_court'] not in courts:
+            raise ValueError(f'{match_id} has an unknown fixed court')
+        if match.get('fixed_start') is not None:
+            integer(match['fixed_start'], f'{match_id}.fixed_start')
+    for match in matches:
+        predecessors = match.get('predecessors', [])
+        if not isinstance(predecessors, list) or any(not isinstance(p, str) or p not in ids or p == match['id'] for p in predecessors) or len(set(predecessors)) != len(predecessors):
+            raise ValueError(f"{match['id']} has invalid predecessors")
+
+    closures = problem.get('closures', [])
+    prior = problem.get('prior', [])
+    if not isinstance(closures, list) or not isinstance(prior, list):
+        raise ValueError('closures and prior must be lists')
+    for closure in closures:
+        if closure.get('court') not in courts:
+            raise ValueError('closure has an unknown court')
+        start = integer(closure.get('start'), 'closure.start')
+        end = integer(closure.get('end'), 'closure.end')
+        if start >= end or end > horizon:
+            raise ValueError('closure must have start < end <= horizon')
+    for record in prior:
+        players = record.get('players')
+        if not isinstance(players, list) or not players or any(not isinstance(p, str) or not p for p in players) or len(set(players)) != len(players):
+            raise ValueError('prior must contain unique nonempty player IDs')
+        integer(record.get('end'), 'prior.end', -horizon)
+
+    model = cp_model.CpModel()
+    starts, ends, assignments = {}, {}, {}
+    court_intervals = {court: [] for court in courts}
+    # Union overlapping closures so they do not conflict with each other.
+    for court in courts:
+        blocked = sorted((c['start'], c['end']) for c in closures if c['court'] == court)
+        merged = []
+        for start, end in blocked:
+            if merged and start <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+            else:
+                merged.append((start, end))
+        for index, (start, end) in enumerate(merged):
+            court_intervals[court].append(model.new_fixed_size_interval_var(
+                start, end - start, f'closure_{court}_{index}'))
+
+    for match in matches:
+        key = match['id']
+        duration = match['duration']
+        starts[key] = model.new_int_var(0, horizon, f'start_{key}')
+        ends[key] = model.new_int_var(0, horizon, f'end_{key}')
+        model.add(ends[key] == starts[key] + duration)
+        model.add(starts[key] >= max(notice, match.get('earliest', 0)))
+        model.add(starts[key] <= match.get('latest', horizon))
+        if match.get('fixed_start') is not None:
+            model.add(starts[key] == match['fixed_start'])
+        choices = []
+        for court in courts:
+            chosen = model.new_bool_var(f'assigned_{key}_{court}')
+            assignments[key, court] = chosen
+            choices.append(chosen)
+            court_intervals[court].append(model.new_optional_interval_var(
+                starts[key], duration, ends[key], chosen, f'interval_{key}_{court}'))
+        model.add_exactly_one(choices)
+        if match.get('fixed_court') is not None:
+            model.add(assignments[key, match['fixed_court']] == 1)
+        for record in prior:
+            if set(match['players']) & set(record['players']):
+                model.add(starts[key] >= record['end'] + rest)
+
+    for intervals in court_intervals.values():
+        model.add_no_overlap(intervals)
+    for match in matches:
+        for previous in match.get('predecessors', []):
+            model.add(starts[match['id']] >= ends[previous])
+    for left, right in combinations(matches, 2):
+        if set(left['players']) & set(right['players']):
+            before = model.new_bool_var(f"order_{left['id']}_{right['id']}")
+            model.add(starts[right['id']] >= ends[left['id']] + rest).only_enforce_if(before)
+            model.add(starts[left['id']] >= ends[right['id']] + rest).only_enforce_if(before.Not())
+
+    if not matches:
+        violations = verify_schedule(problem, [])
+        if violations:
+            raise RuntimeError(f'Independent schedule verification failed: {violations}')
+        return {'status': 'OPTIMAL', 'matches': [], 'makespan': 0}
+    makespan = model.new_int_var(0, horizon, 'makespan')
+    model.add_max_equality(makespan, list(ends.values()))
+    model.minimize(makespan)
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = time_limit_seconds
+    solver.parameters.num_search_workers = 1
+    status = solver.solve(model)
+    label = solver.status_name(status)
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return {'status': label, 'matches': [], 'makespan': None}
+    result = []
+    for match in matches:
+        key = match['id']
+        court = next(c for c in courts if solver.boolean_value(assignments[key, c]))
+        result.append({'id': key, 'court': court, 'start': solver.value(starts[key]), 'end': solver.value(ends[key])})
+    result.sort(key=lambda item: (item['start'], item['court'], item['id']))
+    violations = verify_schedule(problem, result)
+    if violations:
+        raise RuntimeError(f'Independent schedule verification failed: {violations}')
+    return {'status': label, 'matches': result, 'makespan': solver.value(makespan),
+            'best_bound': solver.best_objective_bound}
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description='Schedule a tournament problem from a JSON file.')
+    parser.add_argument('problem', help='Path to a problem JSON file')
+    parser.add_argument('--time-limit', type=float, default=10, help='Solver time limit in seconds')
+    arguments = parser.parse_args()
+    with open(arguments.problem, encoding='utf-8') as source:
+        instance = json.load(source)
+    print(json.dumps(schedule(instance, time_limit_seconds=arguments.time_limit), indent=2))
