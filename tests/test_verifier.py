@@ -55,6 +55,15 @@ class VerifierTests(unittest.TestCase):
         self.schedule[1]["end"] = 250
         self.assertTrue({"latest", "fixed_start", "fixed_court", "duration"} <= self.codes())
 
+    def test_null_fixed_constraints_are_optional(self):
+        self.problem["matches"][0].update(fixed_start=None, fixed_court=None)
+        self.assertEqual(self.codes(), set())
+
+    def test_notice_exempts_only_started_matches(self):
+        self.problem["notice"] = 150
+        self.assertIn("earliest", self.codes())
+        self.assertEqual(verify_schedule(self.problem, self.schedule, started_ids=["mixed"]), [])
+
     def test_closure_touching_boundary_is_allowed(self):
         self.problem["closures"] = [{"court": "A", "start": 140, "end": 160}]
         self.assertEqual(self.codes(), set())

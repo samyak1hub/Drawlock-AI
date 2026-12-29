@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 from verifier import verify_schedule
 
 
-def schedule(problem, *, time_limit_seconds=10):
+def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started_ids=()):
     """Schedule known participants with player rest and court restrictions.
 
     Matches require id, players and duration. Optional fields are earliest,
@@ -47,6 +47,23 @@ def schedule(problem, *, time_limit_seconds=10):
             raise ValueError(f'{match_id} has an unknown fixed court')
         if match.get('fixed_start') is not None:
             integer(match['fixed_start'], f'{match_id}.fixed_start')
+    if published_schedule is None:
+        published_schedule = []
+    if not isinstance(published_schedule, list):
+        raise ValueError('published_schedule must be a list')
+    if not isinstance(started_ids, (list, tuple, set)) or any(not isinstance(i, str) for i in started_ids) or len(set(started_ids)) != len(started_ids):
+        raise ValueError('started_ids must contain unique match IDs')
+    published = {}
+    for entry in published_schedule:
+        if not isinstance(entry, dict) or entry.get('id') not in ids or entry['id'] in published:
+            raise ValueError('published entries must have unique active match IDs')
+        if entry.get('court') not in courts:
+            raise ValueError('published entry has unknown court')
+        integer(entry.get('start'), 'published.start')
+        integer(entry.get('end'), 'published.end')
+        published[entry['id']] = entry
+    if not set(started_ids) <= set(published):
+        raise ValueError('every started match needs a published entry')
     for match in matches:
         predecessors = match.get('predecessors', [])
         if not isinstance(predecessors, list) or any(not isinstance(p, str) or p not in ids or p == match['id'] for p in predecessors) or len(set(predecessors)) != len(predecessors):
@@ -91,10 +108,12 @@ def schedule(problem, *, time_limit_seconds=10):
         starts[key] = model.new_int_var(0, horizon, f'start_{key}')
         ends[key] = model.new_int_var(0, horizon, f'end_{key}')
         model.add(ends[key] == starts[key] + duration)
-        model.add(starts[key] >= max(notice, match.get('earliest', 0)))
+        model.add(starts[key] >= max(0 if key in started_ids else notice, match.get('earliest', 0)))
         model.add(starts[key] <= match.get('latest', horizon))
         if match.get('fixed_start') is not None:
             model.add(starts[key] == match['fixed_start'])
+        if key in started_ids:
+            model.add(starts[key] == published[key]['start'])
         choices = []
         for court in courts:
             chosen = model.new_bool_var(f'assigned_{key}_{court}')
@@ -105,6 +124,8 @@ def schedule(problem, *, time_limit_seconds=10):
         model.add_exactly_one(choices)
         if match.get('fixed_court') is not None:
             model.add(assignments[key, match['fixed_court']] == 1)
+        if key in started_ids:
+            model.add(assignments[key, published[key]['court']] == 1)
         for record in prior:
             if set(match['players']) & set(record['players']):
                 model.add(starts[key] >= record['end'] + rest)
@@ -121,13 +142,29 @@ def schedule(problem, *, time_limit_seconds=10):
             model.add(starts[left['id']] >= ends[right['id']] + rest).only_enforce_if(before.Not())
 
     if not matches:
-        violations = verify_schedule(problem, [])
+        violations = verify_schedule(problem, [], started_ids=started_ids)
         if violations:
             raise RuntimeError(f'Independent schedule verification failed: {violations}')
         return {'status': 'OPTIMAL', 'matches': [], 'makespan': 0}
     makespan = model.new_int_var(0, horizon, 'makespan')
     model.add_max_equality(makespan, list(ends.values()))
-    model.minimize(makespan)
+    changes = []
+    for key, entry in published.items():
+        same_start = model.new_bool_var(f'same_start_{key}')
+        model.add(starts[key] == entry['start']).only_enforce_if(same_start)
+        model.add(starts[key] != entry['start']).only_enforce_if(same_start.Not())
+        same_end = model.new_bool_var(f'same_end_{key}')
+        model.add(ends[key] == entry['end']).only_enforce_if(same_end)
+        model.add(ends[key] != entry['end']).only_enforce_if(same_end.Not())
+        same_court = assignments[key, entry['court']]
+        changed = model.new_bool_var(f'changed_{key}')
+        model.add_bool_or([same_start, changed])
+        model.add_bool_or([same_end, changed])
+        model.add_bool_or([same_court, changed])
+        model.add_bool_or([same_start.Not(), same_end.Not(), same_court.Not(), changed.Not()])
+        changes.append(changed)
+    # A single extra changed match outweighs any possible makespan reduction.
+    model.minimize(sum(changes) * (horizon + 1) + makespan)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_seconds
     solver.parameters.num_search_workers = 1
@@ -141,10 +178,15 @@ def schedule(problem, *, time_limit_seconds=10):
         court = next(c for c in courts if solver.boolean_value(assignments[key, c]))
         result.append({'id': key, 'court': court, 'start': solver.value(starts[key]), 'end': solver.value(ends[key])})
     result.sort(key=lambda item: (item['start'], item['court'], item['id']))
-    violations = verify_schedule(problem, result)
+    violations = verify_schedule(problem, result, started_ids=started_ids)
     if violations:
         raise RuntimeError(f'Independent schedule verification failed: {violations}')
+    result_by_id = {entry['id']: entry for entry in result}
+    for key in started_ids:
+        if (result_by_id[key]['start'], result_by_id[key]['court']) != (published[key]['start'], published[key]['court']):
+            raise RuntimeError('Started match changed during scheduling')
     return {'status': label, 'matches': result, 'makespan': solver.value(makespan),
+            'changed_matches': sum(solver.boolean_value(change) for change in changes),
             'best_bound': solver.best_objective_bound}
 
 

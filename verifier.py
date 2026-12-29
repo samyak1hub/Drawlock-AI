@@ -6,7 +6,7 @@ The input problem uses the schema documented in scheduler.py.
 from itertools import combinations
 
 
-def verify_schedule(problem, scheduled_matches):
+def verify_schedule(problem, scheduled_matches, *, started_ids=()):
     """Return a list of violations; an empty list means all checks passed."""
     violations = []
 
@@ -46,15 +46,16 @@ def verify_schedule(problem, scheduled_matches):
             add("unknown_court", "Match is assigned to an unknown court.", match_id)
         if end - start != definition["duration"] or end <= start:
             add("duration", "Scheduled duration does not match the problem.", match_id)
-        if start < max(0, definition.get("earliest", 0), problem.get("notice", 0)):
+        if start < max(0, definition.get("earliest", 0),
+                       0 if match_id in started_ids else problem.get("notice", 0)):
             add("earliest", "Match starts before its allowed time.", match_id)
         if "latest" in definition and start > definition["latest"]:
             add("latest", "Match starts after its latest allowed start.", match_id)
         if end > problem["horizon"]:
             add("horizon", "Match ends after the scheduling horizon.", match_id)
-        if "fixed_start" in definition and start != definition["fixed_start"]:
+        if definition.get("fixed_start") is not None and start != definition["fixed_start"]:
             add("fixed_start", "Match does not start at its fixed time.", match_id)
-        if "fixed_court" in definition and court != definition["fixed_court"]:
+        if definition.get("fixed_court") is not None and court != definition["fixed_court"]:
             add("fixed_court", "Match is not assigned to its fixed court.", match_id)
         for closure in problem.get("closures", []):
             if court == closure["court"] and start < closure["end"] and closure["start"] < end:

@@ -48,6 +48,50 @@ class SchedulerTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'verification failed'):
                 schedule(problem)
 
+    def test_repair_minimizes_changes_before_makespan(self):
+        problem = {'courts': ['one', 'two'], 'horizon': 200, 'rest': 0,
+                   'notice': 50, 'closures': [{'court': 'one', 'start': 90, 'end': 130}],
+                   'matches': [
+                       {'id': 'started', 'players': ['a'], 'duration': 40},
+                       {'id': 'affected', 'players': ['b'], 'duration': 30},
+                       {'id': 'stable', 'players': ['c'], 'duration': 20},
+                   ]}
+        published = [{'id': 'started', 'court': 'one', 'start': 10, 'end': 50},
+                     {'id': 'affected', 'court': 'one', 'start': 100, 'end': 130},
+                     {'id': 'stable', 'court': 'two', 'start': 150, 'end': 170}]
+        result = schedule(problem, published_schedule=published, started_ids=['started'])
+        self.assertEqual(result['status'], 'OPTIMAL')
+        self.assertEqual(result['changed_matches'], 1)
+        items = {item['id']: item for item in result['matches']}
+        self.assertEqual(items['started'], published[0])
+        self.assertEqual(items['stable'], published[2])
+
+    def test_changed_duration_counts_as_published_change(self):
+        problem = {'courts': ['one'], 'horizon': 100, 'rest': 0,
+                   'matches': [{'id': 'a', 'players': ['a'], 'duration': 15}]}
+        result = schedule(problem, published_schedule=[
+            {'id': 'a', 'court': 'one', 'start': 0, 'end': 10}])
+        self.assertEqual(result['changed_matches'], 1)
+
+    def test_started_requires_published(self):
+        problem = {'courts': ['one'], 'horizon': 100, 'rest': 0,
+                   'matches': [{'id': 'a', 'players': ['a'], 'duration': 10}]}
+        with self.assertRaises(ValueError):
+            schedule(problem, started_ids=['a'])
+
+    def test_started_match_overrun_moves_later_match(self):
+        problem = {'courts': ['one'], 'horizon': 100, 'rest': 0, 'notice': 10,
+                   'matches': [{'id': 'a', 'players': ['a'], 'duration': 20},
+                               {'id': 'b', 'players': ['b'], 'duration': 10}]}
+        published = [{'id': 'a', 'court': 'one', 'start': 0, 'end': 10},
+                     {'id': 'b', 'court': 'one', 'start': 10, 'end': 20}]
+        result = schedule(problem, started_ids=['a'], published_schedule=published)
+        self.assertEqual(result['status'], 'OPTIMAL')
+        self.assertEqual(result['changed_matches'], 2)
+        items = {item['id']: item for item in result['matches']}
+        self.assertEqual(items['a'], {'id': 'a', 'court': 'one', 'start': 0, 'end': 20})
+        self.assertGreaterEqual(items['b']['start'], 20)
+
     def test_empty(self):
         self.assertEqual(schedule({'courts': ['one'], 'horizon': 100,
                                    'rest': 30, 'matches': []})['makespan'], 0)
