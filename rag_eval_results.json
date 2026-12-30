@@ -1,0 +1,435 @@
+{
+  "total": 40,
+  "hit_at_1": 31,
+  "hit_at_3": 34,
+  "source_valid": true,
+  "cases": [
+    {
+      "query": "Where must the server and receiver stand?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        7,
+        5
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about server and receiver court positions?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Can a server add spin when releasing the shuttle?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about spin on shuttle release?",
+      "expected_page": 6,
+      "pages": [
+        6
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "How high may the shuttle be at service?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        13,
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about service shuttle height?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        13,
+        1
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Must both feet stay stationary at service?",
+      "expected_page": 6,
+      "pages": [
+        6
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about stationary feet during service?",
+      "expected_page": 6,
+      "pages": [
+        6,
+        13
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Which singles service court is used on an odd score?",
+      "expected_page": 7,
+      "pages": [
+        7,
+        14,
+        13
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about odd score singles serving position?",
+      "expected_page": 7,
+      "pages": [
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What happens if the singles receiver wins a rally?",
+      "expected_page": 7,
+      "pages": [
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about receiver wins singles rally?",
+      "expected_page": 7,
+      "pages": [
+        7,
+        14,
+        6
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Where does the serving side serve in doubles on an even score?",
+      "expected_page": 7,
+      "pages": [
+        7,
+        8
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about even score doubles serving position?",
+      "expected_page": 7,
+      "pages": [
+        7,
+        1
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Do doubles players change service courts after each point?",
+      "expected_page": 7,
+      "pages": [
+        6,
+        7,
+        13
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about changing service courts in doubles?",
+      "expected_page": 7,
+      "pages": [
+        6,
+        7,
+        13
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Who serves after the initial server in doubles?",
+      "expected_page": 8,
+      "pages": [
+        8,
+        6
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about doubles service sequence after initial server?",
+      "expected_page": 8,
+      "pages": [
+        8,
+        6,
+        13
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What happens after a service court error?",
+      "expected_page": 8,
+      "pages": [
+        8,
+        13,
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about correcting a wrong service court?",
+      "expected_page": 8,
+      "pages": [
+        13,
+        8,
+        14
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Is a shuttle landing outside the court a fault?",
+      "expected_page": 8,
+      "pages": [
+        8,
+        10
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about out of bounds shuttle?",
+      "expected_page": 8,
+      "pages": [
+        3
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "Is a shuttle touching the ceiling a fault?",
+      "expected_page": 8,
+      "pages": [],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about shuttle touching ceiling?",
+      "expected_page": 8,
+      "pages": [],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "Is touching the net with a racket a fault?",
+      "expected_page": 9,
+      "pages": [
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about racket touching net?",
+      "expected_page": 9,
+      "pages": [
+        9,
+        6,
+        1
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Can a player deliberately distract an opponent by shouting?",
+      "expected_page": 9,
+      "pages": [
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about shouting to distract opponent?",
+      "expected_page": 9,
+      "pages": [
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "Is hitting the shuttle twice in succession a fault?",
+      "expected_page": 9,
+      "pages": [
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about same player hitting twice?",
+      "expected_page": 9,
+      "pages": [
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What happens to the score after a let?",
+      "expected_page": 10,
+      "pages": [
+        10
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about let and score?",
+      "expected_page": 10,
+      "pages": [
+        10
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "How long is the interval when the leading score reaches 11?",
+      "expected_page": 10,
+      "pages": [
+        10
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about interval at eleven points?",
+      "expected_page": 10,
+      "pages": [],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "How long is the interval between games?",
+      "expected_page": 10,
+      "pages": [
+        13
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about break between games?",
+      "expected_page": 10,
+      "pages": [],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "source_valid": true
+    },
+    {
+      "query": "May a player leave court without umpire permission?",
+      "expected_page": 11,
+      "pages": [
+        11
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about leaving court during match?",
+      "expected_page": 11,
+      "pages": [
+        11,
+        1
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What does a line judge indicate?",
+      "expected_page": 12,
+      "pages": [
+        12,
+        13
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    },
+    {
+      "query": "What do the badminton laws say about line judge call?",
+      "expected_page": 12,
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "source_valid": true
+    }
+  ],
+  "note": "Curated same-document questions, 20 facts with two phrasings each. Page recall only; no LLM answer evaluation."
+}

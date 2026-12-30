@@ -134,3 +134,13 @@ started match duration repair, court closures and invalid changes. Results are
 saved in [agent_matrix_results.json](agent_matrix_results.json). This checks
 routing and safety after model interpretation. It does not measure the live
 LLM's natural language accuracy or rule retrieval quality.
+
+### Rulebook retrieval evaluation
+
+Run `python eval_rag.py` with the local `rulebook.pdf`. The 40 curated questions
+cover 20 page-annotated facts in the BWF laws PDF, with two phrasings per fact.
+The [results](rag_eval_results.json) show 31/40 page hits at rank one and
+34/40 within three returned pages. Every returned page excerpt matched the
+local source. Six misses include ceiling faults and game intervals. These are
+same-document tests, so they measure retrieval recall and citation integrity,
+not answer correctness or performance on unseen rulebooks.
