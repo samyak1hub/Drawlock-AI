@@ -1,0 +1,225 @@
+{
+  "winner_matches": 10424,
+  "winner": {
+    "logistic_elo": {
+      "log_loss": 0.5563555750364232,
+      "brier": 0.1886454237809165
+    },
+    "raw_elo": {
+      "log_loss": 0.5597749076406355,
+      "brier": 0.19038856535541224
+    }
+  },
+  "duration_matches": 540,
+  "duration": {
+    "model": {
+      "mae": 11.762692916371426,
+      "p80_pinball": 4.749968881840854,
+      "p80_coverage": 0.8277777777777777
+    },
+    "discipline": {
+      "mae": 11.948148148148148,
+      "p80_pinball": 4.855555555555555,
+      "p80_coverage": 0.8092592592592592
+    }
+  },
+  "replay": {
+    "2025 KAPAL API Indonesia Open 2025": {
+      "disciplines": [
+        "MS",
+        "WS",
+        "XD"
+      ],
+      "results": {
+        "uniform_historical_p80": {
+          "status": "completed",
+          "publication_minute": 115,
+          "publication_violations": [
+            {
+              "code": "court_closed",
+              "message": "Match overlaps a court closure.",
+              "match_ids": [
+                "WS"
+              ]
+            },
+            {
+              "code": "earliest",
+              "message": "Match starts before its allowed time.",
+              "match_ids": [
+                "MS"
+              ]
+            },
+            {
+              "code": "prior_rest",
+              "message": "Player has insufficient rest after a prior match.",
+              "match_ids": [
+                "MS"
+              ]
+            }
+          ],
+          "final_plan_end": 309
+        },
+        "uniform_model_p80": {
+          "status": "completed",
+          "publication_minute": 115,
+          "publication_violations": [],
+          "final_plan_end": 309
+        },
+        "weighted_model_p80": {
+          "status": "completed",
+          "publication_minute": 115,
+          "publication_violations": [],
+          "final_plan_end": 309
+        }
+      }
+    },
+    "2025 PETRONAS Malaysia Open 2025": {
+      "disciplines": [
+        "MS",
+        "WD",
+        "WS",
+        "XD"
+      ],
+      "results": {
+        "uniform_historical_p80": {
+          "status": "completed",
+          "publication_minute": 165,
+          "publication_violations": [
+            {
+              "code": "court_closed",
+              "message": "Match overlaps a court closure.",
+              "match_ids": [
+                "XD"
+              ]
+            },
+            {
+              "code": "earliest",
+              "message": "Match starts before its allowed time.",
+              "match_ids": [
+                "WD"
+              ]
+            },
+            {
+              "code": "prior_rest",
+              "message": "Player has insufficient rest after a prior match.",
+              "match_ids": [
+                "WD"
+              ]
+            }
+          ],
+          "final_plan_end": 377
+        },
+        "uniform_model_p80": {
+          "status": "completed",
+          "publication_minute": 170,
+          "publication_violations": [
+            {
+              "code": "court_closed",
+              "message": "Match overlaps a court closure.",
+              "match_ids": [
+                "MS"
+              ]
+            },
+            {
+              "code": "earliest",
+              "message": "Match starts before its allowed time.",
+              "match_ids": [
+                "WD"
+              ]
+            },
+            {
+              "code": "prior_rest",
+              "message": "Player has insufficient rest after a prior match.",
+              "match_ids": [
+                "WD"
+              ]
+            }
+          ],
+          "final_plan_end": 388
+        },
+        "weighted_model_p80": {
+          "status": "completed",
+          "publication_minute": 170,
+          "publication_violations": [
+            {
+              "code": "court_closed",
+              "message": "Match overlaps a court closure.",
+              "match_ids": [
+                "MS"
+              ]
+            },
+            {
+              "code": "earliest",
+              "message": "Match starts before its allowed time.",
+              "match_ids": [
+                "WD"
+              ]
+            },
+            {
+              "code": "prior_rest",
+              "message": "Player has insufficient rest after a prior match.",
+              "match_ids": [
+                "WD"
+              ]
+            }
+          ],
+          "final_plan_end": 388
+        }
+      }
+    },
+    "2025 SYED MODI India International 2025": {
+      "disciplines": [
+        "MD",
+        "WD",
+        "WS"
+      ],
+      "results": {
+        "uniform_historical_p80": {
+          "status": "completed",
+          "publication_minute": 93,
+          "publication_violations": [],
+          "final_plan_end": 259
+        },
+        "uniform_model_p80": {
+          "status": "completed",
+          "publication_minute": 80,
+          "publication_violations": [],
+          "final_plan_end": 259
+        },
+        "weighted_model_p80": {
+          "status": "completed",
+          "publication_minute": 80,
+          "publication_violations": [],
+          "final_plan_end": 259
+        }
+      }
+    },
+    "2025 YONEX All England Open Badminton Championships 2025": {
+      "disciplines": [
+        "MD",
+        "WD",
+        "WS"
+      ],
+      "results": {
+        "uniform_historical_p80": {
+          "status": "completed",
+          "publication_minute": 107,
+          "publication_violations": [],
+          "final_plan_end": 284
+        },
+        "uniform_model_p80": {
+          "status": "completed",
+          "publication_minute": 118,
+          "publication_violations": [],
+          "final_plan_end": 295
+        },
+        "weighted_model_p80": {
+          "status": "completed",
+          "publication_minute": 118,
+          "publication_violations": [],
+          "final_plan_end": 295
+        }
+      }
+    }
+  }
+}
