@@ -1,0 +1,55 @@
+<style>
+[data-testid=stAppViewContainer], [data-testid=stHeader]{background:#f3f4fa;color:#11131a}
+.block-container{max-width:1220px;padding-top:4rem}
+.dl{font:15px/1.45 Arial,sans-serif;color:#101116;display:grid;grid-template-columns:40fr 57fr;gap:4%;align-items:center;padding:24px 0 32px}
+.dl b{font-weight:600}
+.dl h1{font:500 clamp(44px,5vw,70px)/1.01 Arial,sans-serif!important;letter-spacing:-.055em;color:inherit;margin:0;padding:22px 0}
+.dl small,.dl summary,.dl a,.dl .tag{font:600 13px Arial,sans-serif}
+.dl small:before{content:'';display:inline-block;width:8px;height:8px;background:#388ec2;border-radius:50%;margin-right:9px}
+.dl .tag{display:inline-block;background:white;padding:9px 14px;border-radius:30px;font-size:12px}
+.dl details{border-radius:16px;margin-top:8px;transition:background .25s}
+.dl details:first-of-type{margin-top:30px}
+.dl details:hover{background:#e6e8ef}
+.dl details[open]{background:white}
+.dl summary{cursor:pointer;list-style:none;padding:19px;font-size:16px;letter-spacing:-.025em}
+.dl summary:after{content:'+';float:right;font-size:21px;line-height:17px}
+.dl details[open] summary:after{content:'−'}
+.dl details div{padding:0 19px 20px;color:#545867;max-width:390px;font-size:14px}
+.dl article{display:grid;grid-template-columns:36% 64%;background:#fff;border-radius:34px;padding:24px;min-height:490px;box-shadow:0 12px 30px #20224e06}
+.dl aside{display:flex;flex-direction:column;padding:10px 20px 0 4px}
+.dl aside small:before{background:#ff7136}
+.dl aside span{color:#636671;margin:24px 0 auto;font-size:14px}
+.dl strong{font:500 clamp(28px,3vw,43px)/1 Arial,sans-serif;letter-spacing:-.05em;margin:24px 0}
+.dl a{background:#101116;color:white!important;text-decoration:none!important;padding:14px 16px;border-radius:32px;transition:transform .2s}
+.dl a:hover{transform:translateY(-3px)}
+.dl a b{float:right}
+.dl .court{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(125deg,#ff9953,#fc6227 55%,#d84212)}
+.court:before{content:'';position:absolute;inset:-40%;background:repeating-linear-gradient(0deg,#78190370 0 4px,transparent 4px 57px),repeating-linear-gradient(90deg,#78190370 0 4px,transparent 4px 57px);transform:perspective(650px) rotateX(30deg) rotateZ(-15deg);filter:blur(2px)}
+.court .tag{position:absolute;right:16px;top:16px}
+.dl .stat{position:absolute;bottom:18px;left:18px;background:white;border-radius:16px;overflow:hidden;font-size:12px;padding:14px 16px 0;box-shadow:0 8px 20px #68240033}
+.stat b{display:block;font-size:32px;letter-spacing:-.05em}
+.stat footer{background:#267b99;color:white;padding:10px 16px;margin:6px -16px 0}
+.dl .bird{display:inline-block;width:1.16em;height:.68em;border-radius:99px;vertical-align:baseline;background:#ff702d url("BIRD") center/75% auto no-repeat}
+.court i{position:absolute;width:36%;aspect-ratio:1;background:url("BIRD") center/contain no-repeat;top:21%;right:12%;filter:drop-shadow(-33px 24px 5px #59160099);transition:transform .65s,filter .65s}
+.court i+i{top:44%;right:45%;transform:rotate(-66deg) scale(.85)}
+.dl:has(details:nth-of-type(2)[open]) .court i:first-of-type,.court:hover i:first-of-type{transform:translateY(-24%) rotate(18deg);filter:drop-shadow(-50px 52px 8px #59160080)}
+[data-testid=stForm],[data-testid=stMetric]{background:white;border:0;border-radius:20px;padding:22px}
+[data-testid=stTabs] [role=tablist]{gap:20px}
+[data-testid=stTabs] [role=tab]{height:54px}
+[data-testid=stTabs] [aria-selected=true]{color:#125d7e}
+[data-testid=stTabs] [data-baseweb=tab-highlight]{background:#267b99}
+.stButton button,[data-testid=stFormSubmitButton] button{border-radius:28px;min-height:44px}
+.stButton button[kind=primary]{background:#101116;border-color:#101116}
+@media(max-width:900px){.dl{grid-template-columns:1fr;gap:18px;padding-top:0}.dl article{min-height:340px;padding:14px;grid-template-columns:41% 59%}.dl aside{padding-right:10px}.dl aside span{font-size:12px}.dl a{padding:12px 8px;font-size:11px}.dl .stat{left:10px;bottom:10px}.dl .court i+i{right:52%;top:37%}.dl details:first-of-type{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.dl *{transition:none!important}}
+</style>
+<div class="dl">
+<section><small>DrawLock AI</small>
+<h1>Plan <span class="bird"></span> your<br>tournament<br>day.</h1>
+<span class="tag">◷ &nbsp; REST min rest</span> <span class="tag">◫ &nbsp; HORIZON min event</span>
+<details name="guide" open><summary>Match planning</summary><div>Set court availability and match durations. Generate a draft and check player rest before approval.</div></details>
+<details name="guide"><summary>Schedule repair</summary><div>Mark matches already started, then describe a delay or court closure. Review the revised draft before approving it.</div></details>
+</section>
+<article><aside><small>Badminton</small><span>Times are in minutes from the start of your event.</span><strong>Today’s<br>match<br>plan</strong><a href="#workspace">Schedule <b>↓</b></a></aside>
+<div class="court"><span class="tag">COURTS</span><i></i><i></i><div class="stat">Matches<b>COUNT</b><footer>APPROVED approved</footer></div></div>
+</article></div><div id="workspace" style="scroll-margin-top:64px"></div>
