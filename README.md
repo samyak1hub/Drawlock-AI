@@ -47,3 +47,27 @@ Outputs with `requires_approval` are proposals. Review the changes and verified 
 Run `.venv/bin/streamlit run app.py` from the project directory. The example tournament is loaded initially. Save edited setup, generate and independently verify a draft, then approve it. Mark started matches before requesting repairs. The rule assistant uses the local Ollama server and the separately downloaded rulebook. The model tab offers a duration estimate and a feeder ranking for supplied winner probabilities.
 
 Event state is kept only for the current Streamlit session. Export or persistent storage is not implemented yet. Feeder probabilities are supplied manually, and forecasts are not applied automatically to the match list. Review the policy, model inputs, citations and schedule before using them at an event.
+
+### Scheduling delays on held-out durations
+
+Run `python delay_replay.py` with the local timed_matches.csv and trusted duration_models.joblib.
+[Session results](delay_results.json) cover 540 test matches in 77 simulated sessions.
+Within each edition and round we sort by BWF match ID and take groups of up to eight.
+Each group starts fresh with two courts, 60 minutes of player rest and a loose
+2,400-minute horizon. CP-SAT minimizes finish time before actual durations are
+revealed. Preserve court assignments and order, never start early, and wait for
+court availability and player rest. The verifier checks both plans and executions.
+Finish fields in totals sum independent session lengths. Reserved minutes sum
+match slots across courts.
+
+| Allowance | Late starts | Total delay (min) | Reserved (min) |
+|---|---:|---:|---:|
+| Training discipline P80 | 87 | 1,095 | 32,798 |
+| Same plus two minutes | 78 | 883 | 33,878 |
+| Model median | 228 | 5,079 | 23,414 |
+| Model P80 | 78 | 853 | 33,764 |
+
+The extra two minutes are an exploratory sensitivity check chosen after seeing
+the model's average extra reservation. At similar budgets the late counts tie.
+These simulated sessions omit cross-session constraints and actual venue schedules.
+The observed differences do not establish a general advantage or measure winner weighting.

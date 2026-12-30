@@ -1,0 +1,3042 @@
+{
+  "session_count": 77,
+  "totals": {
+    "discipline_p80": {
+      "matches": 540,
+      "late_starts": 87,
+      "delay_minutes": 1095,
+      "reserved_minutes": 32798,
+      "planned_finish": 16660,
+      "actual_finish": 16338
+    },
+    "discipline_plus_two": {
+      "matches": 540,
+      "late_starts": 78,
+      "delay_minutes": 883,
+      "reserved_minutes": 33878,
+      "planned_finish": 17208,
+      "actual_finish": 16670
+    },
+    "model_p50": {
+      "matches": 540,
+      "late_starts": 228,
+      "delay_minutes": 5079,
+      "reserved_minutes": 23414,
+      "planned_finish": 11886,
+      "actual_finish": 14247
+    },
+    "model_p80": {
+      "matches": 540,
+      "late_starts": 78,
+      "delay_minutes": 853,
+      "reserved_minutes": 33764,
+      "planned_finish": 17155,
+      "actual_finish": 16506
+    }
+  },
+  "sessions": [
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "Final",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 237,
+          "planned_finish": 121,
+          "actual_finish": 146
+        },
+        "discipline_plus_two": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 245,
+          "planned_finish": 125,
+          "actual_finish": 148
+        },
+        "model_p50": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 44,
+          "reserved_minutes": 184,
+          "planned_finish": 94,
+          "actual_finish": 144
+        },
+        "model_p80": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 276,
+          "planned_finish": 141,
+          "actual_finish": 144
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "QF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 461,
+          "planned_finish": 231,
+          "actual_finish": 216
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 477,
+          "planned_finish": 239,
+          "actual_finish": 222
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 32,
+          "reserved_minutes": 358,
+          "planned_finish": 179,
+          "actual_finish": 200
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 513,
+          "planned_finish": 257,
+          "actual_finish": 249
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "QF",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 10,
+          "reserved_minutes": 508,
+          "planned_finish": 255,
+          "actual_finish": 250
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 4,
+          "reserved_minutes": 524,
+          "planned_finish": 263,
+          "actual_finish": 256
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 67,
+          "reserved_minutes": 380,
+          "planned_finish": 190,
+          "actual_finish": 216
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 532,
+          "planned_finish": 266,
+          "actual_finish": 263
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R16",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 17,
+          "reserved_minutes": 464,
+          "planned_finish": 232,
+          "actual_finish": 258
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 262
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 107,
+          "reserved_minutes": 334,
+          "planned_finish": 167,
+          "actual_finish": 234
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 14,
+          "reserved_minutes": 485,
+          "planned_finish": 243,
+          "actual_finish": 257
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R16",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 490,
+          "planned_finish": 246,
+          "actual_finish": 230
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 506,
+          "planned_finish": 254,
+          "actual_finish": 236
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 63,
+          "reserved_minutes": 335,
+          "planned_finish": 168,
+          "actual_finish": 186
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 477,
+          "planned_finish": 239,
+          "actual_finish": 219
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R16",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 86,
+          "reserved_minutes": 450,
+          "planned_finish": 225,
+          "actual_finish": 245
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 68,
+          "reserved_minutes": 466,
+          "planned_finish": 233,
+          "actual_finish": 245
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 181,
+          "reserved_minutes": 323,
+          "planned_finish": 163,
+          "actual_finish": 227
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 37,
+          "reserved_minutes": 434,
+          "planned_finish": 226,
+          "actual_finish": 229
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R16",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 94,
+          "reserved_minutes": 515,
+          "planned_finish": 260,
+          "actual_finish": 263
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 80,
+          "reserved_minutes": 531,
+          "planned_finish": 268,
+          "actual_finish": 263
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 270,
+          "reserved_minutes": 367,
+          "planned_finish": 184,
+          "actual_finish": 303
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 78,
+          "reserved_minutes": 536,
+          "planned_finish": 270,
+          "actual_finish": 263
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R16",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 134,
+          "planned_finish": 67,
+          "actual_finish": 49
+        },
+        "discipline_plus_two": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 138,
+          "planned_finish": 69,
+          "actual_finish": 49
+        },
+        "model_p50": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 87,
+          "planned_finish": 45,
+          "actual_finish": 49
+        },
+        "model_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 133,
+          "planned_finish": 70,
+          "actual_finish": 49
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 488,
+          "planned_finish": 246,
+          "actual_finish": 246
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 504,
+          "planned_finish": 254,
+          "actual_finish": 252
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 127,
+          "reserved_minutes": 332,
+          "planned_finish": 166,
+          "actual_finish": 205
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 32,
+          "reserved_minutes": 482,
+          "planned_finish": 243,
+          "actual_finish": 234
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 492,
+          "planned_finish": 246,
+          "actual_finish": 217
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 508,
+          "planned_finish": 254,
+          "actual_finish": 223
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 9,
+          "reserved_minutes": 318,
+          "planned_finish": 159,
+          "actual_finish": 180
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 464,
+          "planned_finish": 232,
+          "actual_finish": 233
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 482,
+          "planned_finish": 242,
+          "actual_finish": 237
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 498,
+          "planned_finish": 250,
+          "actual_finish": 243
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 35,
+          "reserved_minutes": 316,
+          "planned_finish": 158,
+          "actual_finish": 191
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 6,
+          "reserved_minutes": 450,
+          "planned_finish": 225,
+          "actual_finish": 208
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 35,
+          "reserved_minutes": 474,
+          "planned_finish": 237,
+          "actual_finish": 247
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 31,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 253
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 196,
+          "reserved_minutes": 332,
+          "planned_finish": 166,
+          "actual_finish": 260
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 44,
+          "reserved_minutes": 481,
+          "planned_finish": 241,
+          "actual_finish": 258
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 15,
+          "reserved_minutes": 483,
+          "planned_finish": 243,
+          "actual_finish": 248
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 9,
+          "reserved_minutes": 499,
+          "planned_finish": 251,
+          "actual_finish": 254
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 60,
+          "reserved_minutes": 348,
+          "planned_finish": 175,
+          "actual_finish": 221
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 9,
+          "reserved_minutes": 490,
+          "planned_finish": 247,
+          "actual_finish": 249
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 5,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 493,
+          "planned_finish": 247,
+          "actual_finish": 233
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 509,
+          "planned_finish": 255,
+          "actual_finish": 239
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 20,
+          "reserved_minutes": 342,
+          "planned_finish": 171,
+          "actual_finish": 176
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 505,
+          "planned_finish": 253,
+          "actual_finish": 225
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 6,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 485,
+          "planned_finish": 243,
+          "actual_finish": 267
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 501,
+          "planned_finish": 251,
+          "actual_finish": 273
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 115,
+          "reserved_minutes": 338,
+          "planned_finish": 169,
+          "actual_finish": 247
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 40,
+          "reserved_minutes": 491,
+          "planned_finish": 246,
+          "actual_finish": 254
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 7,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 17,
+          "reserved_minutes": 497,
+          "planned_finish": 249,
+          "actual_finish": 252
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 513,
+          "planned_finish": 257,
+          "actual_finish": 258
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 60,
+          "reserved_minutes": 329,
+          "planned_finish": 166,
+          "actual_finish": 208
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 21,
+          "reserved_minutes": 467,
+          "planned_finish": 234,
+          "actual_finish": 254
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "R32",
+      "batch": 8,
+      "results": {
+        "discipline_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 172,
+          "planned_finish": 113,
+          "actual_finish": 100
+        },
+        "discipline_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 178,
+          "planned_finish": 117,
+          "actual_finish": 102
+        },
+        "model_p50": {
+          "matches": 3,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 126,
+          "planned_finish": 76,
+          "actual_finish": 82
+        },
+        "model_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 177,
+          "planned_finish": 112,
+          "actual_finish": 97
+        }
+      }
+    },
+    {
+      "edition": "2025 KAPAL API Indonesia Open 2025",
+      "stage": "SF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 75,
+          "reserved_minutes": 482,
+          "planned_finish": 242,
+          "actual_finish": 267
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 61,
+          "reserved_minutes": 498,
+          "planned_finish": 250,
+          "actual_finish": 267
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 159,
+          "reserved_minutes": 392,
+          "planned_finish": 196,
+          "actual_finish": 277
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 14,
+          "reserved_minutes": 550,
+          "planned_finish": 275,
+          "actual_finish": 268
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "Final",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 5,
+          "late_starts": 2,
+          "delay_minutes": 51,
+          "reserved_minutes": 304,
+          "planned_finish": 172,
+          "actual_finish": 189
+        },
+        "discipline_plus_two": {
+          "matches": 5,
+          "late_starts": 2,
+          "delay_minutes": 45,
+          "reserved_minutes": 314,
+          "planned_finish": 178,
+          "actual_finish": 189
+        },
+        "model_p50": {
+          "matches": 5,
+          "late_starts": 3,
+          "delay_minutes": 125,
+          "reserved_minutes": 230,
+          "planned_finish": 130,
+          "actual_finish": 189
+        },
+        "model_p80": {
+          "matches": 5,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 351,
+          "planned_finish": 201,
+          "actual_finish": 189
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "QF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 472,
+          "planned_finish": 238,
+          "actual_finish": 225
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 488,
+          "planned_finish": 246,
+          "actual_finish": 231
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 19,
+          "reserved_minutes": 342,
+          "planned_finish": 171,
+          "actual_finish": 174
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 489,
+          "planned_finish": 245,
+          "actual_finish": 238
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "QF",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 517,
+          "planned_finish": 260,
+          "actual_finish": 263
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 19,
+          "reserved_minutes": 533,
+          "planned_finish": 268,
+          "actual_finish": 267
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 96,
+          "reserved_minutes": 394,
+          "planned_finish": 197,
+          "actual_finish": 246
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 8,
+          "reserved_minutes": 555,
+          "planned_finish": 278,
+          "actual_finish": 258
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "QF",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 112,
+          "planned_finish": 56,
+          "actual_finish": 52
+        },
+        "discipline_plus_two": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 116,
+          "planned_finish": 58,
+          "actual_finish": 52
+        },
+        "model_p50": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 85,
+          "planned_finish": 45,
+          "actual_finish": 52
+        },
+        "model_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 119,
+          "planned_finish": 64,
+          "actual_finish": 52
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R16",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 43,
+          "reserved_minutes": 464,
+          "planned_finish": 232,
+          "actual_finish": 239
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 37,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 241
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 77,
+          "reserved_minutes": 343,
+          "planned_finish": 172,
+          "actual_finish": 205
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 31,
+          "reserved_minutes": 494,
+          "planned_finish": 247,
+          "actual_finish": 241
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R16",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 484,
+          "planned_finish": 244,
+          "actual_finish": 245
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 500,
+          "planned_finish": 252,
+          "actual_finish": 250
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 33,
+          "reserved_minutes": 316,
+          "planned_finish": 158,
+          "actual_finish": 200
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 459,
+          "planned_finish": 230,
+          "actual_finish": 227
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R16",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 102,
+          "reserved_minutes": 524,
+          "planned_finish": 262,
+          "actual_finish": 313
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 90,
+          "reserved_minutes": 540,
+          "planned_finish": 270,
+          "actual_finish": 313
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 155,
+          "reserved_minutes": 383,
+          "planned_finish": 192,
+          "actual_finish": 265
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 54,
+          "reserved_minutes": 557,
+          "planned_finish": 279,
+          "actual_finish": 274
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R16",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 27,
+          "reserved_minutes": 492,
+          "planned_finish": 246,
+          "actual_finish": 238
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 508,
+          "planned_finish": 254,
+          "actual_finish": 244
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 161,
+          "reserved_minutes": 347,
+          "planned_finish": 174,
+          "actual_finish": 222
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 27,
+          "reserved_minutes": 501,
+          "planned_finish": 251,
+          "actual_finish": 240
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R16",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 235,
+          "planned_finish": 123,
+          "actual_finish": 97
+        },
+        "discipline_plus_two": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 243,
+          "planned_finish": 127,
+          "actual_finish": 99
+        },
+        "model_p50": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 170,
+          "planned_finish": 86,
+          "actual_finish": 80
+        },
+        "model_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 250,
+          "planned_finish": 127,
+          "actual_finish": 97
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 26,
+          "reserved_minutes": 481,
+          "planned_finish": 242,
+          "actual_finish": 260
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 497,
+          "planned_finish": 250,
+          "actual_finish": 264
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 125,
+          "reserved_minutes": 329,
+          "planned_finish": 165,
+          "actual_finish": 236
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 30,
+          "reserved_minutes": 471,
+          "planned_finish": 236,
+          "actual_finish": 257
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 256
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 506,
+          "planned_finish": 253,
+          "actual_finish": 262
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 110,
+          "reserved_minutes": 336,
+          "planned_finish": 168,
+          "actual_finish": 227
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 10,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 263
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 496,
+          "planned_finish": 248,
+          "actual_finish": 263
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 512,
+          "planned_finish": 256,
+          "actual_finish": 267
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 157,
+          "reserved_minutes": 311,
+          "planned_finish": 156,
+          "actual_finish": 190
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 12,
+          "reserved_minutes": 459,
+          "planned_finish": 232,
+          "actual_finish": 230
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 243
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 506,
+          "planned_finish": 253,
+          "actual_finish": 247
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 67,
+          "reserved_minutes": 337,
+          "planned_finish": 169,
+          "actual_finish": 202
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 495,
+          "planned_finish": 248,
+          "actual_finish": 249
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 492,
+          "planned_finish": 246,
+          "actual_finish": 237
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 508,
+          "planned_finish": 254,
+          "actual_finish": 244
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 42,
+          "reserved_minutes": 329,
+          "planned_finish": 165,
+          "actual_finish": 198
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 12,
+          "reserved_minutes": 483,
+          "planned_finish": 242,
+          "actual_finish": 227
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 5,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 468,
+          "planned_finish": 236,
+          "actual_finish": 231
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 484,
+          "planned_finish": 244,
+          "actual_finish": 237
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 53,
+          "reserved_minutes": 332,
+          "planned_finish": 166,
+          "actual_finish": 183
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 477,
+          "planned_finish": 239,
+          "actual_finish": 214
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 6,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 24,
+          "reserved_minutes": 494,
+          "planned_finish": 248,
+          "actual_finish": 269
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 22,
+          "reserved_minutes": 510,
+          "planned_finish": 256,
+          "actual_finish": 273
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 158,
+          "reserved_minutes": 331,
+          "planned_finish": 166,
+          "actual_finish": 207
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 483,
+          "planned_finish": 242,
+          "actual_finish": 263
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 7,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 15,
+          "reserved_minutes": 473,
+          "planned_finish": 237,
+          "actual_finish": 212
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 11,
+          "reserved_minutes": 489,
+          "planned_finish": 245,
+          "actual_finish": 218
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 53,
+          "reserved_minutes": 336,
+          "planned_finish": 168,
+          "actual_finish": 207
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 10,
+          "reserved_minutes": 489,
+          "planned_finish": 245,
+          "actual_finish": 235
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "R32",
+      "batch": 8,
+      "results": {
+        "discipline_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 181,
+          "planned_finish": 116,
+          "actual_finish": 94
+        },
+        "discipline_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 187,
+          "planned_finish": 120,
+          "actual_finish": 96
+        },
+        "model_p50": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 130,
+          "planned_finish": 86,
+          "actual_finish": 93
+        },
+        "model_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 191,
+          "planned_finish": 124,
+          "actual_finish": 111
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "SF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 30,
+          "reserved_minutes": 493,
+          "planned_finish": 247,
+          "actual_finish": 265
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 26,
+          "reserved_minutes": 509,
+          "planned_finish": 255,
+          "actual_finish": 269
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 203,
+          "reserved_minutes": 376,
+          "planned_finish": 188,
+          "actual_finish": 235
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 18,
+          "reserved_minutes": 537,
+          "planned_finish": 269,
+          "actual_finish": 274
+        }
+      }
+    },
+    {
+      "edition": "2025 PETRONAS Malaysia Open 2025",
+      "stage": "SF",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 56,
+          "planned_finish": 56,
+          "actual_finish": 50
+        },
+        "discipline_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 58,
+          "planned_finish": 58,
+          "actual_finish": 50
+        },
+        "model_p50": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 43,
+          "planned_finish": 43,
+          "actual_finish": 50
+        },
+        "model_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 58,
+          "planned_finish": 58,
+          "actual_finish": 50
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "Final",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 11,
+          "reserved_minutes": 247,
+          "planned_finish": 124,
+          "actual_finish": 118
+        },
+        "discipline_plus_two": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 7,
+          "reserved_minutes": 255,
+          "planned_finish": 128,
+          "actual_finish": 118
+        },
+        "model_p50": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 16,
+          "reserved_minutes": 202,
+          "planned_finish": 101,
+          "actual_finish": 130
+        },
+        "model_p80": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 293,
+          "planned_finish": 148,
+          "actual_finish": 118
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "QF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 7,
+          "reserved_minutes": 511,
+          "planned_finish": 256,
+          "actual_finish": 235
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 527,
+          "planned_finish": 264,
+          "actual_finish": 241
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 22,
+          "reserved_minutes": 397,
+          "planned_finish": 200,
+          "actual_finish": 214
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 551,
+          "planned_finish": 276,
+          "actual_finish": 246
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "QF",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 10,
+          "reserved_minutes": 459,
+          "planned_finish": 230,
+          "actual_finish": 239
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 8,
+          "reserved_minutes": 475,
+          "planned_finish": 238,
+          "actual_finish": 245
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 72,
+          "reserved_minutes": 361,
+          "planned_finish": 181,
+          "actual_finish": 183
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 4,
+          "reserved_minutes": 509,
+          "planned_finish": 255,
+          "actual_finish": 230
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "QF",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 59,
+          "planned_finish": 59,
+          "actual_finish": 33
+        },
+        "discipline_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 61,
+          "planned_finish": 61,
+          "actual_finish": 33
+        },
+        "model_p50": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 47,
+          "planned_finish": 47,
+          "actual_finish": 33
+        },
+        "model_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 65,
+          "planned_finish": 65,
+          "actual_finish": 33
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R16",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 498,
+          "planned_finish": 249,
+          "actual_finish": 224
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 514,
+          "planned_finish": 257,
+          "actual_finish": 230
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 358,
+          "planned_finish": 179,
+          "actual_finish": 172
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 532,
+          "planned_finish": 267,
+          "actual_finish": 249
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R16",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 6,
+          "reserved_minutes": 484,
+          "planned_finish": 242,
+          "actual_finish": 218
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 500,
+          "planned_finish": 250,
+          "actual_finish": 224
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 48,
+          "reserved_minutes": 372,
+          "planned_finish": 186,
+          "actual_finish": 208
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 526,
+          "planned_finish": 263,
+          "actual_finish": 239
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R16",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 14,
+          "reserved_minutes": 511,
+          "planned_finish": 256,
+          "actual_finish": 223
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 8,
+          "reserved_minutes": 527,
+          "planned_finish": 264,
+          "actual_finish": 227
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 37,
+          "reserved_minutes": 363,
+          "planned_finish": 182,
+          "actual_finish": 208
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 548,
+          "planned_finish": 274,
+          "actual_finish": 274
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R16",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 6,
+          "reserved_minutes": 471,
+          "planned_finish": 237,
+          "actual_finish": 230
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 487,
+          "planned_finish": 245,
+          "actual_finish": 236
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 35,
+          "reserved_minutes": 347,
+          "planned_finish": 174,
+          "actual_finish": 195
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 509,
+          "planned_finish": 255,
+          "actual_finish": 249
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R16",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 230,
+          "planned_finish": 116,
+          "actual_finish": 93
+        },
+        "discipline_plus_two": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 238,
+          "planned_finish": 120,
+          "actual_finish": 95
+        },
+        "model_p50": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 185,
+          "planned_finish": 93,
+          "actual_finish": 103
+        },
+        "model_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 259,
+          "planned_finish": 130,
+          "actual_finish": 101
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 19,
+          "reserved_minutes": 471,
+          "planned_finish": 236,
+          "actual_finish": 202
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 17,
+          "reserved_minutes": 487,
+          "planned_finish": 244,
+          "actual_finish": 208
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 57,
+          "reserved_minutes": 348,
+          "planned_finish": 174,
+          "actual_finish": 180
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 14,
+          "reserved_minutes": 498,
+          "planned_finish": 249,
+          "actual_finish": 224
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 471,
+          "planned_finish": 236,
+          "actual_finish": 209
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 487,
+          "planned_finish": 244,
+          "actual_finish": 215
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 85,
+          "reserved_minutes": 344,
+          "planned_finish": 172,
+          "actual_finish": 186
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 493,
+          "planned_finish": 247,
+          "actual_finish": 217
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 504,
+          "planned_finish": 252,
+          "actual_finish": 227
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 520,
+          "planned_finish": 260,
+          "actual_finish": 233
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 58,
+          "reserved_minutes": 352,
+          "planned_finish": 176,
+          "actual_finish": 173
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 497,
+          "planned_finish": 249,
+          "actual_finish": 223
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 476,
+          "planned_finish": 238,
+          "actual_finish": 245
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 492,
+          "planned_finish": 246,
+          "actual_finish": 251
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 50,
+          "reserved_minutes": 343,
+          "planned_finish": 172,
+          "actual_finish": 176
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 491,
+          "planned_finish": 246,
+          "actual_finish": 254
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 218
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 506,
+          "planned_finish": 253,
+          "actual_finish": 224
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 354,
+          "planned_finish": 177,
+          "actual_finish": 181
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 502,
+          "planned_finish": 251,
+          "actual_finish": 229
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 5,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 24,
+          "reserved_minutes": 489,
+          "planned_finish": 245,
+          "actual_finish": 235
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 18,
+          "reserved_minutes": 505,
+          "planned_finish": 253,
+          "actual_finish": 241
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 110,
+          "reserved_minutes": 352,
+          "planned_finish": 177,
+          "actual_finish": 216
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 501,
+          "planned_finish": 251,
+          "actual_finish": 266
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 6,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 494,
+          "planned_finish": 247,
+          "actual_finish": 213
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 510,
+          "planned_finish": 255,
+          "actual_finish": 219
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 350,
+          "planned_finish": 175,
+          "actual_finish": 167
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 510,
+          "planned_finish": 255,
+          "actual_finish": 229
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 7,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 478,
+          "planned_finish": 239,
+          "actual_finish": 207
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 494,
+          "planned_finish": 247,
+          "actual_finish": 213
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 345,
+          "planned_finish": 173,
+          "actual_finish": 156
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 479,
+          "planned_finish": 240,
+          "actual_finish": 235
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 8,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 502,
+          "planned_finish": 254,
+          "actual_finish": 244
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 518,
+          "planned_finish": 262,
+          "actual_finish": 250
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 32,
+          "reserved_minutes": 338,
+          "planned_finish": 169,
+          "actual_finish": 171
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 498,
+          "planned_finish": 249,
+          "actual_finish": 231
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "R32",
+      "batch": 9,
+      "results": {
+        "discipline_p80": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 308,
+          "planned_finish": 174,
+          "actual_finish": 183
+        },
+        "discipline_plus_two": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 11,
+          "reserved_minutes": 318,
+          "planned_finish": 180,
+          "actual_finish": 185
+        },
+        "model_p50": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 216,
+          "planned_finish": 127,
+          "actual_finish": 146
+        },
+        "model_p80": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 10,
+          "reserved_minutes": 313,
+          "planned_finish": 181,
+          "actual_finish": 186
+        }
+      }
+    },
+    {
+      "edition": "2025 SYED MODI India International 2025",
+      "stage": "SF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 486,
+          "planned_finish": 244,
+          "actual_finish": 226
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 502,
+          "planned_finish": 252,
+          "actual_finish": 232
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 4,
+          "reserved_minutes": 387,
+          "planned_finish": 194,
+          "actual_finish": 200
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 555,
+          "planned_finish": 278,
+          "actual_finish": 253
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "Final",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 29,
+          "reserved_minutes": 239,
+          "planned_finish": 123,
+          "actual_finish": 178
+        },
+        "discipline_plus_two": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 25,
+          "reserved_minutes": 247,
+          "planned_finish": 127,
+          "actual_finish": 178
+        },
+        "model_p50": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 61,
+          "reserved_minutes": 182,
+          "planned_finish": 91,
+          "actual_finish": 178
+        },
+        "model_p80": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 8,
+          "reserved_minutes": 280,
+          "planned_finish": 142,
+          "actual_finish": 178
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "QF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 6,
+          "reserved_minutes": 463,
+          "planned_finish": 232,
+          "actual_finish": 224
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 479,
+          "planned_finish": 240,
+          "actual_finish": 230
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 60,
+          "reserved_minutes": 345,
+          "planned_finish": 173,
+          "actual_finish": 189
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 485,
+          "planned_finish": 243,
+          "actual_finish": 230
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "QF",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 508,
+          "planned_finish": 255,
+          "actual_finish": 256
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 524,
+          "planned_finish": 263,
+          "actual_finish": 262
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 35,
+          "reserved_minutes": 386,
+          "planned_finish": 194,
+          "actual_finish": 212
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 533,
+          "planned_finish": 267,
+          "actual_finish": 244
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "QF",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 56,
+          "planned_finish": 56,
+          "actual_finish": 39
+        },
+        "discipline_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 58,
+          "planned_finish": 58,
+          "actual_finish": 39
+        },
+        "model_p50": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 45,
+          "planned_finish": 45,
+          "actual_finish": 39
+        },
+        "model_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 61,
+          "planned_finish": 61,
+          "actual_finish": 39
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R16",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 496,
+          "planned_finish": 248,
+          "actual_finish": 252
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 19,
+          "reserved_minutes": 512,
+          "planned_finish": 256,
+          "actual_finish": 258
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 101,
+          "reserved_minutes": 341,
+          "planned_finish": 171,
+          "actual_finish": 230
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 40,
+          "reserved_minutes": 515,
+          "planned_finish": 259,
+          "actual_finish": 254
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R16",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 29,
+          "reserved_minutes": 466,
+          "planned_finish": 234,
+          "actual_finish": 224
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 25,
+          "reserved_minutes": 482,
+          "planned_finish": 242,
+          "actual_finish": 228
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 37,
+          "reserved_minutes": 321,
+          "planned_finish": 161,
+          "actual_finish": 222
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 18,
+          "reserved_minutes": 476,
+          "planned_finish": 239,
+          "actual_finish": 223
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R16",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 9,
+          "reserved_minutes": 508,
+          "planned_finish": 254,
+          "actual_finish": 243
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 7,
+          "reserved_minutes": 524,
+          "planned_finish": 262,
+          "actual_finish": 247
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 63,
+          "reserved_minutes": 369,
+          "planned_finish": 185,
+          "actual_finish": 201
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 526,
+          "planned_finish": 265,
+          "actual_finish": 244
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R16",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 490,
+          "planned_finish": 246,
+          "actual_finish": 229
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 506,
+          "planned_finish": 254,
+          "actual_finish": 235
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 26,
+          "reserved_minutes": 340,
+          "planned_finish": 170,
+          "actual_finish": 166
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 486,
+          "planned_finish": 244,
+          "actual_finish": 226
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R16",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 168,
+          "planned_finish": 112,
+          "actual_finish": 112
+        },
+        "discipline_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 174,
+          "planned_finish": 116,
+          "actual_finish": 114
+        },
+        "model_p50": {
+          "matches": 3,
+          "late_starts": 1,
+          "delay_minutes": 25,
+          "reserved_minutes": 116,
+          "planned_finish": 73,
+          "actual_finish": 121
+        },
+        "model_p80": {
+          "matches": 3,
+          "late_starts": 1,
+          "delay_minutes": 14,
+          "reserved_minutes": 160,
+          "planned_finish": 96,
+          "actual_finish": 121
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 7,
+          "reserved_minutes": 479,
+          "planned_finish": 240,
+          "actual_finish": 251
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 495,
+          "planned_finish": 248,
+          "actual_finish": 257
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 156,
+          "reserved_minutes": 324,
+          "planned_finish": 162,
+          "actual_finish": 199
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 18,
+          "reserved_minutes": 482,
+          "planned_finish": 241,
+          "actual_finish": 227
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 1,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 491,
+          "planned_finish": 246,
+          "actual_finish": 234
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 507,
+          "planned_finish": 254,
+          "actual_finish": 240
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 36,
+          "reserved_minutes": 326,
+          "planned_finish": 163,
+          "actual_finish": 177
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 476,
+          "planned_finish": 239,
+          "actual_finish": 232
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 2,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 454,
+          "planned_finish": 227,
+          "actual_finish": 228
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 470,
+          "planned_finish": 235,
+          "actual_finish": 234
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 85,
+          "reserved_minutes": 312,
+          "planned_finish": 156,
+          "actual_finish": 175
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 452,
+          "planned_finish": 229,
+          "actual_finish": 206
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 3,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 513,
+          "planned_finish": 257,
+          "actual_finish": 265
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 529,
+          "planned_finish": 265,
+          "actual_finish": 271
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 22,
+          "reserved_minutes": 328,
+          "planned_finish": 165,
+          "actual_finish": 214
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 11,
+          "reserved_minutes": 489,
+          "planned_finish": 245,
+          "actual_finish": 227
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 4,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 496,
+          "planned_finish": 248,
+          "actual_finish": 234
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 512,
+          "planned_finish": 256,
+          "actual_finish": 240
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 55,
+          "reserved_minutes": 337,
+          "planned_finish": 169,
+          "actual_finish": 198
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 478,
+          "planned_finish": 240,
+          "actual_finish": 221
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 5,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 24,
+          "reserved_minutes": 483,
+          "planned_finish": 244,
+          "actual_finish": 232
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 22,
+          "reserved_minutes": 499,
+          "planned_finish": 252,
+          "actual_finish": 238
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 83,
+          "reserved_minutes": 337,
+          "planned_finish": 169,
+          "actual_finish": 195
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 18,
+          "reserved_minutes": 499,
+          "planned_finish": 250,
+          "actual_finish": 256
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 6,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 32,
+          "reserved_minutes": 486,
+          "planned_finish": 244,
+          "actual_finish": 244
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 24,
+          "reserved_minutes": 502,
+          "planned_finish": 252,
+          "actual_finish": 248
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 188,
+          "reserved_minutes": 335,
+          "planned_finish": 168,
+          "actual_finish": 245
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 69,
+          "reserved_minutes": 490,
+          "planned_finish": 245,
+          "actual_finish": 269
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 7,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 18,
+          "reserved_minutes": 491,
+          "planned_finish": 246,
+          "actual_finish": 222
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 12,
+          "reserved_minutes": 507,
+          "planned_finish": 254,
+          "actual_finish": 228
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 97,
+          "reserved_minutes": 330,
+          "planned_finish": 165,
+          "actual_finish": 201
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 240
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "R32",
+      "batch": 8,
+      "results": {
+        "discipline_p80": {
+          "matches": 6,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 361,
+          "planned_finish": 181,
+          "actual_finish": 190
+        },
+        "discipline_plus_two": {
+          "matches": 6,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 373,
+          "planned_finish": 187,
+          "actual_finish": 194
+        },
+        "model_p50": {
+          "matches": 6,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 261,
+          "planned_finish": 131,
+          "actual_finish": 161
+        },
+        "model_p80": {
+          "matches": 6,
+          "late_starts": 1,
+          "delay_minutes": 9,
+          "reserved_minutes": 378,
+          "planned_finish": 189,
+          "actual_finish": 175
+        }
+      }
+    },
+    {
+      "edition": "2025 YONEX All England Open Badminton Championships 2025",
+      "stage": "SF",
+      "batch": 0,
+      "results": {
+        "discipline_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 68,
+          "reserved_minutes": 486,
+          "planned_finish": 244,
+          "actual_finish": 247
+        },
+        "discipline_plus_two": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 54,
+          "reserved_minutes": 502,
+          "planned_finish": 252,
+          "actual_finish": 251
+        },
+        "model_p50": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 101,
+          "reserved_minutes": 377,
+          "planned_finish": 189,
+          "actual_finish": 259
+        },
+        "model_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 41,
+          "reserved_minutes": 538,
+          "planned_finish": 270,
+          "actual_finish": 266
+        }
+      }
+    }
+  ]
+}
