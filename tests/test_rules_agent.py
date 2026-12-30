@@ -19,6 +19,11 @@ def test_no_evidence_abstains():
     assert result["error"]
 
 
+def test_unrelated_generic_badminton_question_has_no_citation():
+    assert retrieve_rules("badminton player hotel reservations") == []
+    assert retrieve_rules("match court booking payment") == []
+
+
 def test_repair_preserves_started_match_and_player_rest():
     problem = {"courts": ["A", "B"], "horizon": 300, "rest": 60, "notice": 50,
                "matches": [{"id": "m1", "players": ["p"], "duration": 70},

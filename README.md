@@ -139,8 +139,9 @@ LLM's natural language accuracy or rule retrieval quality.
 
 Run `python eval_rag.py` with the local `rulebook.pdf`. The 40 curated questions
 cover 20 page-annotated facts in the BWF laws PDF, with two phrasings per fact.
-The [results](rag_eval_results.json) show 31/40 page hits at rank one and
-34/40 within three returned pages. Every returned page excerpt matched the
-local source. Six misses include ceiling faults and game intervals. These are
+The [results](rag_eval_results.json) show 33/40 page hits at rank one and
+37/40 within three returned pages. Every returned page excerpt matched the
+local source. Three misses remain. The previous cutoff scored 31/40 and 34/40 respectively.
+Unrelated hotel and payment questions still return no citation. These are
 same-document tests, so they measure retrieval recall and citation integrity,
 not answer correctness or performance on unseen rulebooks.

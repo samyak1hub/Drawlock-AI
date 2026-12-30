@@ -1,5 +1,6 @@
 """Source-grounded rule lookup and verified schedule orchestration."""
 from pathlib import Path
+import re
 from typing import Any, TypedDict
 
 import fitz
@@ -23,11 +24,15 @@ def retrieve_rules(query, path=BOOK, limit=3):
         return []
     vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
     matrix = vectorizer.fit_transform(pages)
+    general = {"badminton", "player", "players", "match", "matches", "court", "courts", "shuttle", "shuttlecock", "shuttlecocks", "rule", "rules", "law", "laws"}
+    specific = set(re.findall(r"\b[a-zA-Z]{3,}\b", query.lower())) - general
+    if not specific.intersection(vectorizer.vocabulary_):
+        return []
     scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
     ranked = sorted(range(len(scores)), key=lambda i: -scores[i])[:limit]
     return [{"title": "BWF Laws of Badminton, 26 April 2025 V5.0",
              "page": i + 1, "url": SOURCE, "text": pages[i], "score": float(scores[i])}
-            for i in ranked if scores[i] > 0.08]
+            for i in ranked if scores[i] > 0.01]
 
 
 class State(TypedDict, total=False):
