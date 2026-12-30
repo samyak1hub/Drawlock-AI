@@ -125,3 +125,12 @@ completion improved once and worsened twice. No publication validity changes.
 All four measured-duration editions tied and had no potential conflicts in
 the eligible draws. These are overlapping samples. More measured conflict
 cases are needed to establish real-world benefit.
+
+### Deterministic agent evaluation
+
+Run `python eval_agent_matrix.py` to replay 40 fixed model decisions through
+LangGraph, the scheduler and verifier. The matrix covers schedule creation,
+started match duration repair, court closures and invalid changes. Results are
+saved in [agent_matrix_results.json](agent_matrix_results.json). This checks
+routing and safety after model interpretation. It does not measure the live
+LLM's natural language accuracy or rule retrieval quality.

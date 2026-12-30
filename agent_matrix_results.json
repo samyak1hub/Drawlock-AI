@@ -1,0 +1,247 @@
+{
+  "description": "40 fixed model decisions test LangGraph routing, verification and input guards. This does not evaluate LLM interpretation.",
+  "passed": 40,
+  "total": 40,
+  "cases": [
+    {
+      "case": "schedule duration 40",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 41",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 42",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 43",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 44",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 45",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 46",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 47",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 48",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "schedule duration 49",
+      "passed": true,
+      "action": "schedule",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 45",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 46",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 47",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 48",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 49",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 50",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 51",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 52",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 53",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "repair started duration 54",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 0",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 1",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 2",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 3",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 4",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 5",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 6",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 7",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 8",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "closure 9",
+      "passed": true,
+      "action": "repair",
+      "error": ""
+    },
+    {
+      "case": "invalid decision 0",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: Unknown match."
+    },
+    {
+      "case": "invalid decision 1",
+      "passed": true,
+      "action": "repair",
+      "error": "m1.duration must be an integer >= 1"
+    },
+    {
+      "case": "invalid decision 2",
+      "passed": true,
+      "action": "repair",
+      "error": "m1.duration must be an integer >= 1"
+    },
+    {
+      "case": "invalid decision 3",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: Invalid duration change."
+    },
+    {
+      "case": "invalid decision 4",
+      "passed": true,
+      "action": "repair",
+      "error": "closure has an unknown court"
+    },
+    {
+      "case": "invalid decision 5",
+      "passed": true,
+      "action": "repair",
+      "error": "closure must have start < end <= horizon"
+    },
+    {
+      "case": "invalid decision 6",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: Invalid closure."
+    },
+    {
+      "case": "invalid decision 7",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: Unsupported change."
+    },
+    {
+      "case": "invalid decision 8",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: Changes must be a list."
+    },
+    {
+      "case": "invalid decision 9",
+      "passed": true,
+      "action": null,
+      "error": "Unable to process request: The model did not select a valid action."
+    }
+  ]
+}

@@ -209,9 +209,10 @@ def natural_request(message, *, context=None, model_call=ollama_json):
                  "published_schedule": context.get("published_schedule"),
                  "started_ids": context.get("started_ids", [])}
         result = agent.invoke(state)
+        safe = not result.get("error") and not result.get("violations") and (result.get("result") or {}).get("status") in ("OPTIMAL", "FEASIBLE")
         return {"action": action, "changes": changes, "result": result.get("result"),
                 "violations": result.get("violations", []), "error": result.get("error", ""),
-                "requires_approval": True}
+                "requires_approval": bool(safe)}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {"error": f"Unable to process request: {exc}"}
 
