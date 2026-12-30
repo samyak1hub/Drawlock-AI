@@ -92,7 +92,7 @@ graph.add_edge("invalid", END)
 agent = graph.compile()
 
 
-def ollama_json(prompt, model="qwen3:8b", base_url="http://127.0.0.1:11434", timeout=120):
+def ollama_json(prompt, model="qwen3:8b", base_url="http://127.0.0.1:11434", timeout=300):
     """Request a JSON object from a local Ollama server."""
     import json
     from urllib.request import Request, urlopen

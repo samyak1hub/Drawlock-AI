@@ -1,0 +1,80 @@
+from pathlib import Path
+from unittest.mock import patch
+
+from streamlit.testing.v1 import AppTest
+
+APP = str(Path(__file__).resolve().parents[1] / "app.py")
+
+
+def button(at, label):
+    return next(item for item in at.button if item.label == label)
+
+
+def test_generate_and_approve_schedule():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    assert not app.exception
+    button(app, "Generate schedule").click().run()
+    assert not app.exception
+    assert app.session_state["pending"]
+    assert not app.session_state["published"]
+    button(app, "Approve draft").click().run()
+    assert not app.exception
+    assert app.session_state["published"]
+    assert app.session_state["pending"] is None
+
+
+def test_natural_language_repair_requires_approval():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, "Generate schedule").click().run()
+    button(app, "Approve draft").click().run()
+    original = list(app.session_state["published"])
+    app.text_area[0].set_value("Close Court 1 from minute 0 to 15")
+    app.run()
+    response = {"action": "repair", "changes": [{"kind": "closure", "court": "Court 1", "start": 0, "end": 15}]}
+    from copy import deepcopy
+    from scheduler import schedule
+    problem = deepcopy(app.session_state["problem"])
+    problem.setdefault("closures", []).append({"court": "Court 1", "start": 0, "end": 15})
+    response["result"] = schedule(problem, published_schedule=original)
+    response.update(violations=[], error="", requires_approval=True)
+    with patch("rules_agent.natural_agent.invoke", return_value={"response": response}):
+        button(app, "Ask DrawLock").click().run()
+    assert not app.exception
+    assert app.session_state["published"] == original
+    assert app.session_state["pending"]
+    button(app, "Approve draft").click().run()
+    assert app.session_state["problem"]["closures"][-1]["end"] == 15
+
+
+def test_rules_display_source_page():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    next(t for t in app.text_input if t.label == "Your question").set_value("How many points?")
+    app.run()
+    response = {"answer": "21 points", "citations": [{"title": "BWF Laws", "page": 5, "url": "https://example.org/rules.pdf"}]}
+    with patch("rules_agent.natural_agent.invoke", return_value={"response": response}):
+        button(app, "Find an answer").click().run()
+    assert not app.exception
+    assert any("BWF Laws" in m.value and "page 5" in m.value for m in app.markdown)
+
+
+def test_regeneration_preserves_started_match():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, "Generate schedule").click().run()
+    button(app, "Approve draft").click().run()
+    entry = app.session_state["published"][0]
+    app.multiselect[0].set_value([entry["id"]]).run()
+    button(app, "Generate schedule").click().run()
+    assert not app.exception
+    draft = {match["id"]: match for match in app.session_state["pending"]["matches"]}
+    assert draft[entry["id"]]["start"] == entry["start"]
+    assert draft[entry["id"]]["court"] == entry["court"]
+
+
+def test_duration_and_feeder_controls():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, "Estimate duration").click().run()
+    assert not app.exception
+    assert any("P80 allowance" in element.value for element in app.markdown)
+    button(app, "Rank feeders").click().run()
+    assert not app.exception
+    assert any("expected_removed" in dataframe.value.columns for dataframe in app.dataframe)

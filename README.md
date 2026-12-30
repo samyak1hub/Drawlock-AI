@@ -41,3 +41,9 @@ Download the BWF Laws of Badminton dated 26 April 2025 V5.0 from the official st
 Start a local Ollama server with a tool-capable model available as `qwen3:8b`. The default model client connects to `http://127.0.0.1:11434` and does not require an API key. Invoke `rules_agent.natural_agent.invoke({"message": "What is the scoring system?"})`. For schedule and repair requests, include a trusted `context` containing the scheduler `problem`, and for repairs its `published_schedule` and `started_ids`. Minutes refer to the event timeline. Natural-language changes currently cover court closures and match durations. Other changes require a structured update outside the agent.
 
 Outputs with `requires_approval` are proposals. Review the changes and verified result before applying them. Rule answers quote exact retrieved text with page citations. Quote validation checks source provenance, while relevance and interpretation still require evaluation. If the Ollama server or model is unavailable, the response contains an error.
+
+## Organizer interface
+
+Run `.venv/bin/streamlit run app.py` from the project directory. The example tournament is loaded initially. Save edited setup, generate and independently verify a draft, then approve it. Mark started matches before requesting repairs. The rule assistant uses the local Ollama server and the separately downloaded rulebook. The model tab offers a duration estimate and a feeder ranking for supplied winner probabilities.
+
+Event state is kept only for the current Streamlit session. Export or persistent storage is not implemented yet. Feeder probabilities are supplied manually, and forecasts are not applied automatically to the match list. Review the policy, model inputs, citations and schedule before using them at an event.
