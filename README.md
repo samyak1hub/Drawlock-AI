@@ -35,3 +35,9 @@ The replay includes disciplines with two timed semifinals and a timed final whos
 ## Rule lookup and LangGraph workflow
 
 Download the BWF Laws of Badminton dated 26 April 2025 V5.0 from the official statutes page and save it as `rulebook.pdf` in this directory. The file is deliberately local. `rules_agent.agent.invoke` accepts an explicit action of `rule`, `schedule` or `repair`. Rule lookup uses page-level TF-IDF and returns source pages for inspection. Scheduling actions accept the same problem and published schedule as the scheduler. The LangGraph workflow routes and verifies structured requests. It does not yet use an LLM or interpret natural-language scheduling instructions. The Laws document alone does not establish tournament-specific rest requirements. Provide an organizer-approved numeric rest policy in the scheduling problem.
+
+## Natural-language requests
+
+Start a local Ollama server with a tool-capable model available as `qwen3:8b`. The default model client connects to `http://127.0.0.1:11434` and does not require an API key. Invoke `rules_agent.natural_agent.invoke({"message": "What is the scoring system?"})`. For schedule and repair requests, include a trusted `context` containing the scheduler `problem`, and for repairs its `published_schedule` and `started_ids`. Minutes refer to the event timeline. Natural-language changes currently cover court closures and match durations. Other changes require a structured update outside the agent.
+
+Outputs with `requires_approval` are proposals. Review the changes and verified result before applying them. Rule answers quote exact retrieved text with page citations. Quote validation checks source provenance, while relevance and interpretation still require evaluation. If the Ollama server or model is unavailable, the response contains an error.

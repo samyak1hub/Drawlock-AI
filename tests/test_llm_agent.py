@@ -1,0 +1,52 @@
+from rules_agent import natural_request
+
+
+def responses(*values):
+    iterator = iter(values)
+    return lambda prompt: next(iterator)
+
+
+def test_rule_answer_has_verified_quote():
+    from rules_agent import retrieve_rules
+    page = retrieve_rules("scoring system 21 points")[0]
+    quote = page["text"][200:300]
+    out = natural_request("How does scoring work?", model_call=responses(
+        {"action": "rule", "query": "scoring system 21 points"},
+        {"page": page["page"], "quote": quote}))
+    assert out["answer"] == quote.strip()
+    assert out["citations"][0]["page"] == page["page"]
+
+
+def test_hallucinated_citation_is_refused():
+    out = natural_request("How does scoring work?", model_call=responses(
+        {"action": "rule", "query": "scoring system 21 points"},
+        {"page": 999, "quote": "fabricated rule"}))
+    assert out["citations"] == []
+
+
+def test_natural_language_repair_goes_through_verifier():
+    problem = {"courts": ["A", "B"], "horizon": 300, "rest": 60, "notice": 50,
+               "matches": [{"id": "m1", "players": ["p"], "duration": 40},
+                           {"id": "m2", "players": ["p"], "duration": 30}]}
+    published = [{"id": "m1", "court": "A", "start": 0, "end": 40},
+                 {"id": "m2", "court": "B", "start": 100, "end": 130}]
+    result = natural_request("Match m1 now takes 70 minutes", context={
+        "problem": problem, "published_schedule": published, "started_ids": ["m1"]},
+        model_call=responses({"action": "repair", "changes": [
+            {"kind": "duration", "id": "m1", "duration": 70}]}))
+    assert result["requires_approval"] and not result["violations"]
+    matches = {entry["id"]: entry for entry in result["result"]["matches"]}
+    assert matches["m2"]["start"] >= 130
+    assert problem["matches"][0]["duration"] == 40
+
+
+def test_unsupported_policy_change_is_rejected():
+    result = natural_request("Reduce rest", context={"problem": {}}, model_call=responses(
+        {"action": "schedule", "changes": [{"kind": "rest", "value": 0}]}))
+    assert "Unsupported" in result["error"]
+
+
+def test_natural_langgraph_entrypoint():
+    from rules_agent import create_natural_agent
+    graph = create_natural_agent(responses({"action": "clarify", "question": "Which court?"}))
+    assert graph.invoke({"message": "close a court"})["response"]["question"] == "Which court?"
