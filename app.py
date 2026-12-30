@@ -46,23 +46,50 @@ def show_schedule(matches):
 
 initialize()
 st.markdown("""<style>
-[data-testid="stAppViewContainer"] {background: #f4f7f3; color: #1b3028;}
-.block-container {max-width: 1200px; padding-top: 2rem;}
-h1,h2,h3 {letter-spacing: -0.03em;}
-[data-testid="stMetric"] {background: white; border: 1px solid #dce6df; border-radius: 14px; padding: 14px;}
-.stButton button[kind="primary"] {background: #1b6b4b; border-color: #1b6b4b;}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+:root {--ink:#17362b; --muted:#52685c; --line:#d6dfd2; --paper:#f6f7ef; --accent:#1c6147;}
+html, body, [class*="css"], [data-testid="stAppViewContainer"] {font-family:'DM Sans',sans-serif;}
+[data-testid="stAppViewContainer"] {background:#f6f7ef; color:var(--ink);}
+[data-testid="stHeader"] {background:rgba(246,247,239,.96);}
+.block-container {max-width:1320px; padding-top:4rem; padding-bottom:5rem;}
+h1,h2,h3 {color:var(--ink); letter-spacing:-.035em;}
+h1 {font-family:'Instrument Serif',Georgia,serif!important; font-size:clamp(3.4rem,7vw,6.2rem)!important; line-height:.95!important; font-weight:400!important;}
+h2,h3 {font-weight:700!important;}
+[data-testid="stCaptionContainer"] p {color:#3e5749 !important; line-height:1.55;}
+[data-testid="stTabs"] [role="tablist"] {gap:1.5rem; border-bottom:1px solid var(--line);}
+[data-testid="stTabs"] [role="tab"] {height:3.6rem; color:#53685a; font-weight:600;}
+[data-testid="stTabs"] [aria-selected="true"] {color:#174d39;}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {background:#1c6147;}
+[data-testid="stMetric"] {background:#e7eee2; border:1px solid #cfdacb; border-radius:4px; padding:1.15rem 1.35rem;}
+[data-testid="stMetricValue"] {font-family:'Instrument Serif',Georgia,serif; color:#1c6147;}
+[data-testid="stForm"] {background:#fff; border:1px solid #dce4d8; border-radius:8px; padding:1.5rem;}
+.stButton button, [data-testid="stFormSubmitButton"] button {min-height:46px; border-radius:5px; font-weight:700; border-color:#b8cabb;}
+.stButton button[kind="primary"] {background:#1c6147; border-color:#1c6147; color:white;}
+.stButton button:hover {border-color:#1c6147; color:#174d39;}
+.stButton button[kind="primary"]:hover {background:#154b37; color:white;}
+[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input, [data-testid="stTextArea"] textarea {border-radius:4px;}
+[data-testid="stImage"] img {border-radius:5px; object-fit:cover; max-height:230px;}
+hr {border-color:#d6dfd2;}
+@media (max-width:640px) {.block-container {padding-top:4rem;} h1 {font-size:3.6rem!important;} [data-testid="stTabs"] [role="tablist"] {gap:.5rem;}}
 </style>""", unsafe_allow_html=True)
 
-st.title("DrawLock AI")
-st.caption("Tournament scheduling workspace · Times are minutes from the start of the event")
+hero_text, hero_image = st.columns([1.15, 1], vertical_alignment="center")
+with hero_text:
+    st.caption("DRAWLOCK AI  /  TOURNAMENT WORKSPACE")
+    st.title("A better day on court.")
+    st.markdown("Plan your matches, protect player rest and keep the tournament moving.")
+    st.caption("Times are minutes from the start of the event.")
+with hero_image:
+    st.image(str(Path(__file__).with_name("assets") / "court.png"), caption="Badminton court · illustrative image")
+
 tabs = st.tabs(["Schedule", "Rules assistant", "Model & evaluation"])
 
 with tabs[0]:
     problem = st.session_state.problem
     left, right = st.columns([2, 1])
     with left:
-        st.subheader("Tournament setup")
-        st.caption("Example event loaded. Update the matches and save the setup before generating a draft.")
+        st.subheader("Build your schedule")
+        st.caption("An example event is loaded. Update the matches and save the setup before generating a draft.")
     with right:
         st.metric("Approved matches", len(st.session_state.published))
     with st.form("setup"):
