@@ -50,7 +50,7 @@ assets = Path(__file__).with_name("assets")
 problem = st.session_state.problem
 court_count = len(problem["courts"])
 hero = (assets / "dashboard.html").read_text()
-st.html(hero.replace("BIRD", "data:image/svg+xml;base64," + b64encode((assets / "shuttle.svg").read_bytes()).decode())
+st.html(hero.replace("BIRD", "data:image/webp;base64," + b64encode((assets / "shuttle.webp").read_bytes()).decode())
         .replace("REST", str(problem["rest"]))
         .replace("HORIZON", str(problem["horizon"]))
         .replace("COURTS", f"{court_count} court" + ("s" if court_count != 1 else ""))
