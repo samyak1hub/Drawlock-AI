@@ -1,0 +1,37 @@
+# DrawLock AI progress checkpoint
+
+Updated 2026-12-30. This checkpoint describes the current build and its limits.
+The repository is https://github.com/samyak1hub/Drawlock-AI.
+
+## Built
+
+- Verified OR-Tools scheduling and repair with an independent verifier.
+- Feeder ordering with uniform, probability weighted, degree and expected conflict reduction per predicted minute policies. The duration-aware policy remains experimental.
+- Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts have not been connected to the Streamlit match editor.
+- Local BWF rulebook retrieval, a LangGraph agent and local Ollama integration.
+- A Streamlit dashboard with the shuttle and court carousel, setup editor, schedule approval and rules assistant.
+
+## Evidence
+
+- Latest full suite ran 67 tests successfully.
+- The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
+- Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
+- The latest four-case live Ollama smoke test passed 3/4. Scheduling and repair passed. A scoring rule question failed to yield a supported quote. This is the most immediate correctness issue.
+- In a paired replay of 59 historical editions, winner weighting changed starts in eight, made finals publication earlier in zero and later in four. A scheduling benefit has not been demonstrated.
+- The duration replay evaluated 540 timed holdout matches across 77 simulated sessions. Model P80 had 78 late starts and 853 total delay minutes. The discipline P80 baseline had 87 and 1095. Adding two minutes to that baseline reached 78 and 883.
+
+## Remaining work
+
+1. Diagnose and fix the live model's missed supported rule answer. Expand live answer evaluation.
+2. Connect automatic predictions to the UI with clear uncertainty and manual review.
+3. Add persistent tournament storage and export.
+4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.
+5. Revisit UI polish when requested.
+
+## Local resources and restart
+
+The Git repository excludes `matches.csv`, `timed_matches.csv`, source ZIPs, `duration_models.joblib`, `rulebook.pdf`, the virtual environment and Ollama model files. They currently exist in this Cloud workspace, but a fresh checkout does not contain them. Data provenance and rebuild commands are in README.md. Do not assume a clone alone will reproduce every run.
+
+From this project directory, use `.venv/bin/python -m pytest -q` for tests and `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000` for the interface. Ollama serves the local `qwen3:8b` model on port 11434. The private Cloud preview requires a running environment and may not persist between sessions.
+
+The UI screenshots `ui-1440.png` and `ui-390.png` are saved in the repository as design snapshots. The README and JSON reports contain detailed methods and results.
