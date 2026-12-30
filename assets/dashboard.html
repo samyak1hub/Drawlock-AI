@@ -74,12 +74,48 @@
   const gallery = document.querySelector('.dl .court');
   if (!gallery) return;
   const slides = gallery.querySelector('.slides');
-  // With two looping slides either direction shows the other image.
-  for (const button of gallery.querySelectorAll('.switch button')) {
-    button.onclick = () => slides.scrollTo({
-      left: slides.scrollLeft > slides.clientWidth / 2 ? 0 : slides.clientWidth,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const advance = () => slides.scrollTo({
+    left: slides.scrollLeft > slides.clientWidth / 2 ? 0 : slides.clientWidth,
+    behavior: reduced.matches ? 'instant' : 'smooth'
+  });
+
+  // Streamlit may run this script again on the same gallery.
+  const pause = () => clearTimeout(gallery.slideTimer);
+  function resume() {
+    pause();
+    gallery.slideTimer = setTimeout(() => {
+      if (!slides.isConnected) return;
+      if (!document.hidden && !reduced.matches &&
+          !gallery.querySelector(':focus-visible') && !gallery.matches(':active')) {
+        advance();
+      }
+      resume();
+    }, 5000);
   }
+  let hovering = false;
+  function restart() {
+    if (!hovering) resume();
+  }
+  gallery.onpointerenter = event => {
+    if (event.pointerType === 'mouse') {
+      hovering = true;
+      pause();
+    }
+  };
+  gallery.onpointerleave = () => {
+    hovering = false;
+    resume();
+  };
+  gallery.onpointerdown = pause;
+  gallery.onpointerup = gallery.onpointercancel = restart;
+  slides.onscrollend = restart;
+  for (const button of gallery.querySelectorAll('.switch button')) {
+    button.onclick = () => {
+      advance();
+      restart();
+    };
+  }
+  resume();
 })();
 </script>
