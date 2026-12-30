@@ -50,3 +50,24 @@ def test_natural_langgraph_entrypoint():
     from rules_agent import create_natural_agent
     graph = create_natural_agent(responses({"action": "clarify", "question": "Which court?"}))
     assert graph.invoke({"message": "close a court"})["response"]["question"] == "Which court?"
+
+
+def test_pdf_wrapped_quote_matches_only_whitespace():
+    from rules_agent import retrieve_rules
+    query = "How many points are needed to win a standard game in badminton?"
+    page = next(p for p in retrieve_rules(query) if "scores 21 points" in p["text"])
+    quote = "A game shall be won by the side which first scores 21 points, except as provided"
+    result = natural_request(query, model_call=responses(
+        {"action": "rule", "query": query},
+        {"page": page["page"], "quote": quote}))
+    assert result["citations"][0]["quote"] in page["text"]
+
+
+def test_quote_with_changed_number_is_refused():
+    from rules_agent import retrieve_rules
+    query = "How many points are needed to win a standard game in badminton?"
+    page = next(p for p in retrieve_rules(query) if "scores 21 points" in p["text"])
+    result = natural_request(query, model_call=responses(
+        {"action": "rule", "query": query},
+        {"page": page["page"], "quote": "A game shall be won by the side which first scores 25 points"}))
+    assert result["citations"] == []
