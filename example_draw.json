@@ -1,0 +1,13 @@
+{
+  "date": "2026-07-12", "courts": ["A", "B"], "rest": 60, "horizon": 480,
+  "semifinals": {
+    "MS": [
+      {"side_a": ["Viktor Axelsen"], "side_b": ["Alex"]},
+      {"side_a": ["Ben"], "side_b": ["Dan"]}
+    ],
+    "XD": [
+      {"side_a": ["Alex", "Kim"], "side_b": ["Tom", "Eva"]},
+      {"side_a": ["Ray", "Ada"], "side_b": ["Lee", "Mia"]}
+    ]
+  }
+}

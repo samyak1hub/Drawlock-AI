@@ -1,0 +1,2382 @@
+{
+  "estimated": {
+    "summary": {
+      "editions": 59,
+      "with_conflicts": 15,
+      "changed_starts": 8,
+      "publication": {
+        "better": 0,
+        "tied": 55,
+        "worse": 4,
+        "total_delta": 4
+      },
+      "finish": {
+        "better": 1,
+        "tied": 56,
+        "worse": 2,
+        "total_delta": 1
+      },
+      "invalid": {
+        "better": 0,
+        "tied": 59,
+        "worse": 0,
+        "total_delta": 0
+      }
+    },
+    "pairs": [
+      {
+        "edition": "2025 ALLIANZ Malaysia Super 100 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WS-1": 0,
+            "WS-2": 65,
+            "XD-2": 65,
+            "MD-1": 130,
+            "XD-1": 132,
+            "WD-2": 198,
+            "WD-1": 201,
+            "MS-1": 270,
+            "MS-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 553
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "WS-1": 0,
+            "WS-2": 65,
+            "XD-2": 65,
+            "MD-1": 130,
+            "XD-1": 132,
+            "WD-2": 198,
+            "WD-1": 201,
+            "MS-1": 270,
+            "MS-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 553
+        }
+      },
+      {
+        "edition": "2025 Al Ain Masters 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "MD-2": 0,
+            "WS-2": 64,
+            "MD-1": 65,
+            "XD-2": 129,
+            "WS-1": 131,
+            "MS-1": 196,
+            "WD-2": 199,
+            "MS-2": 268,
+            "WD-1": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "MD-2": 0,
+            "WS-2": 64,
+            "MD-1": 65,
+            "XD-2": 129,
+            "WS-1": 131,
+            "MS-1": 196,
+            "WD-2": 199,
+            "MS-2": 268,
+            "WD-1": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        }
+      },
+      {
+        "edition": "2025 BAOJI China Masters 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "WS-1": 62,
+            "MD-1": 65,
+            "XD-1": 126,
+            "XD-2": 131,
+            "MS-1": 192,
+            "WD-1": 201,
+            "MS-2": 264,
+            "WD-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 550
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-2": 0,
+            "WS-1": 62,
+            "MD-1": 66,
+            "MD-2": 126,
+            "XD-2": 132,
+            "MS-1": 191,
+            "WD-1": 202,
+            "MS-2": 263,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 550
+        }
+      },
+      {
+        "edition": "2025 CLASH OF CLANS Arctic Open 2025 powered by YONEX",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "XD-2": 46,
+            "MD-2": 64,
+            "MS-1": 110,
+            "MD-1": 130,
+            "WS-2": 176,
+            "MS-2": 195,
+            "WD-1": 242,
+            "WD-2": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 530
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "WS-1": 0,
+            "XD-2": 46,
+            "MD-2": 65,
+            "MS-1": 110,
+            "XD-1": 131,
+            "WS-2": 176,
+            "MS-2": 195,
+            "WD-1": 242,
+            "WD-2": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 530
+        }
+      },
+      {
+        "edition": "2025 DAIHATSU Indonesia Masters 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "MD-1": 0,
+            "WS-1": 0,
+            "MD-2": 60,
+            "WS-2": 65,
+            "XD-1": 127,
+            "XD-2": 133,
+            "MS-1": 192,
+            "WD-2": 204,
+            "MS-2": 264,
+            "WD-1": 276
+          },
+          "publication": 276,
+          "invalid": false,
+          "finish": 559
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "WS-1": 0,
+            "MD-2": 60,
+            "WS-2": 65,
+            "XD-1": 127,
+            "XD-2": 133,
+            "MS-1": 192,
+            "WD-2": 204,
+            "MS-2": 264,
+            "WD-1": 276
+          },
+          "publication": 276,
+          "invalid": false,
+          "finish": 559
+        }
+      },
+      {
+        "edition": "2025 DAIHATSU Japan Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "XD-1": 46,
+            "MD-1": 58,
+            "MS-2": 110,
+            "XD-2": 123,
+            "WD-2": 176,
+            "WS-1": 189,
+            "MS-1": 248,
+            "WD-1": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 543
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "XD-1": 46,
+            "MD-1": 58,
+            "MS-2": 110,
+            "XD-2": 123,
+            "WD-2": 176,
+            "WS-1": 189,
+            "MS-1": 248,
+            "WD-1": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 543
+        }
+      },
+      {
+        "edition": "2025 HSBC BWF World Tour Finals 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-2": 0,
+            "MD-1": 57,
+            "WS-1": 59,
+            "XD-2": 118,
+            "MD-2": 124,
+            "MS-2": 183,
+            "WD-1": 195,
+            "WD-2": 255,
+            "MS-1": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 543
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-2": 0,
+            "MD-1": 57,
+            "WS-1": 59,
+            "XD-2": 118,
+            "MD-2": 124,
+            "MS-2": 183,
+            "WD-1": 195,
+            "WD-2": 255,
+            "MS-1": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 543
+        }
+      },
+      {
+        "edition": "2025 HYLO Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "MD-1": 55,
+            "WS-2": 65,
+            "XD-2": 121,
+            "MD-2": 131,
+            "MS-1": 191,
+            "MS-2": 202,
+            "WD-1": 263,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 557
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "MD-1": 55,
+            "WS-2": 65,
+            "XD-2": 121,
+            "MD-2": 131,
+            "MS-1": 191,
+            "MS-2": 202,
+            "WD-1": 263,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 557
+        }
+      },
+      {
+        "edition": "2025 IKSAN VICTOR Korea Masters 2025",
+        "conflicts": 2,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-2": 64,
+            "WS-1": 64,
+            "WD-1": 129,
+            "MD-1": 129,
+            "WS-2": 194,
+            "MS-1": 200,
+            "WD-2": 259,
+            "MS-2": 272
+          },
+          "publication": 272,
+          "invalid": false,
+          "finish": 545
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-2": 64,
+            "WS-1": 64,
+            "WD-1": 129,
+            "MD-1": 129,
+            "WS-2": 194,
+            "MS-1": 200,
+            "WD-2": 259,
+            "MS-2": 272
+          },
+          "publication": 272,
+          "invalid": false,
+          "finish": 545
+        }
+      },
+      {
+        "edition": "2025 KAPAL API Indonesia Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "MD-1": 0,
+            "MD-2": 64,
+            "WS-1": 66,
+            "XD-1": 130,
+            "MS-1": 132,
+            "XD-2": 198,
+            "MS-2": 203,
+            "WD-1": 269,
+            "WD-2": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 550
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "MD-1": 0,
+            "MD-2": 64,
+            "WS-1": 66,
+            "XD-1": 130,
+            "MS-1": 132,
+            "XD-2": 198,
+            "MS-2": 203,
+            "WD-1": 269,
+            "WD-2": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 550
+        }
+      },
+      {
+        "edition": "2025 KFF Singapore Badminton Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "XD-2": 0,
+            "MD-1": 57,
+            "MD-2": 64,
+            "WS-1": 122,
+            "XD-1": 129,
+            "MS-1": 190,
+            "MS-2": 198,
+            "WD-1": 262,
+            "WD-2": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 545
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "XD-2": 0,
+            "MD-1": 57,
+            "MD-2": 64,
+            "WS-1": 122,
+            "XD-1": 129,
+            "MS-1": 190,
+            "MS-2": 198,
+            "WD-1": 262,
+            "WD-2": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 545
+        }
+      },
+      {
+        "edition": "2025 Kumamoto Masters Japan 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "MD-1": 58,
+            "XD-2": 58,
+            "WS-1": 122,
+            "WS-2": 122,
+            "MS-1": 187,
+            "WD-1": 188,
+            "MS-2": 259,
+            "WD-2": 261
+          },
+          "publication": 261,
+          "invalid": false,
+          "finish": 543
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "MD-1": 58,
+            "XD-2": 58,
+            "WS-1": 122,
+            "WS-2": 122,
+            "MS-1": 187,
+            "WD-1": 188,
+            "MS-2": 259,
+            "WD-2": 261
+          },
+          "publication": 261,
+          "invalid": false,
+          "finish": 543
+        }
+      },
+      {
+        "edition": "2025 LI-NING China Masters 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "XD-2": 65,
+            "MD-1": 65,
+            "WS-1": 130,
+            "WS-2": 131,
+            "MS-2": 196,
+            "WD-1": 198,
+            "WD-2": 268,
+            "MS-1": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 546
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "XD-2": 65,
+            "MD-1": 65,
+            "WS-1": 130,
+            "WS-2": 131,
+            "MS-2": 196,
+            "WD-1": 198,
+            "WD-2": 268,
+            "MS-1": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 546
+        }
+      },
+      {
+        "edition": "2025 LI-NING Hong Kong Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-1": 0,
+            "WS-2": 0,
+            "WS-1": 57,
+            "XD-1": 57,
+            "XD-2": 116,
+            "MD-2": 120,
+            "MS-1": 180,
+            "MS-2": 185,
+            "WD-2": 252,
+            "WD-1": 257
+          },
+          "publication": 257,
+          "invalid": false,
+          "finish": 519
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "WS-2": 0,
+            "WS-1": 57,
+            "XD-1": 57,
+            "XD-2": 116,
+            "MD-2": 120,
+            "MS-1": 180,
+            "MS-2": 185,
+            "WD-2": 252,
+            "WD-1": 257
+          },
+          "publication": 257,
+          "invalid": false,
+          "finish": 519
+        }
+      },
+      {
+        "edition": "2025 Odisha Masters 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-2": 65,
+            "WS-1": 65,
+            "WS-2": 131,
+            "MD-1": 131,
+            "MS-2": 197,
+            "WD-2": 201,
+            "MS-1": 269,
+            "WD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 556
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-2": 65,
+            "WS-1": 65,
+            "WS-2": 131,
+            "MD-1": 131,
+            "MS-2": 197,
+            "WD-2": 201,
+            "MS-1": 269,
+            "WD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 556
+        }
+      },
+      {
+        "edition": "2025 Orleans Masters Badminton 2025 presented by VICTOR",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "MD-1": 0,
+            "WS-2": 52,
+            "MD-2": 58,
+            "XD-1": 110,
+            "XD-2": 117,
+            "MS-1": 176,
+            "MS-2": 188
+          },
+          "publication": 188,
+          "invalid": false,
+          "finish": 392
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "MD-1": 0,
+            "WS-2": 52,
+            "MD-2": 58,
+            "XD-1": 110,
+            "XD-2": 117,
+            "MS-1": 176,
+            "MS-2": 188
+          },
+          "publication": 188,
+          "invalid": false,
+          "finish": 392
+        }
+      },
+      {
+        "edition": "2025 PERODUA Malaysia Masters 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "WS-1": 0,
+            "XD-1": 49,
+            "WD-1": 63,
+            "MD-2": 113,
+            "WS-2": 128,
+            "MD-1": 179,
+            "MS-2": 194,
+            "WD-2": 247,
+            "MS-1": 266
+          },
+          "publication": 266,
+          "invalid": false,
+          "finish": 541
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "WS-1": 0,
+            "XD-1": 49,
+            "WD-1": 63,
+            "MD-2": 113,
+            "WS-2": 128,
+            "MD-1": 179,
+            "MS-2": 194,
+            "WD-2": 247,
+            "MS-1": 266
+          },
+          "publication": 266,
+          "invalid": false,
+          "finish": 541
+        }
+      },
+      {
+        "edition": "2025 PETRONAS Malaysia Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 52,
+            "MD-2": 58,
+            "XD-2": 116,
+            "MD-1": 124,
+            "MS-1": 182,
+            "MS-2": 192,
+            "WD-1": 254,
+            "WD-2": 264
+          },
+          "publication": 264,
+          "invalid": false,
+          "finish": 529
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 52,
+            "MD-2": 58,
+            "XD-2": 116,
+            "MD-1": 124,
+            "MS-1": 182,
+            "MS-2": 192,
+            "WD-1": 254,
+            "WD-2": 264
+          },
+          "publication": 264,
+          "invalid": false,
+          "finish": 529
+        }
+      },
+      {
+        "edition": "2025 PRINCESS SIRIVANNAVARI Thailand Masters 2025",
+        "conflicts": 2,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-2": 57,
+            "WS-1": 65,
+            "WS-2": 110,
+            "MD-1": 131,
+            "WD-1": 176,
+            "MS-1": 202,
+            "MS-2": 248,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 557
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "WD-1": 0,
+            "MD-2": 71,
+            "WS-1": 72,
+            "WS-2": 124,
+            "XD-2": 138,
+            "XD-1": 190,
+            "MS-1": 203,
+            "MS-2": 247,
+            "WD-2": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 558
+        }
+      },
+      {
+        "edition": "2025 Ruichang China Masters 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "XD-1": 0,
+            "XD-2": 59,
+            "MD-1": 64,
+            "MD-2": 124,
+            "WS-1": 132,
+            "WD-1": 193,
+            "WD-2": 201,
+            "MS-1": 265,
+            "MS-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 553
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "XD-1": 0,
+            "XD-2": 59,
+            "MD-1": 64,
+            "MD-2": 124,
+            "WS-1": 132,
+            "WD-1": 193,
+            "WD-2": 201,
+            "MS-1": 265,
+            "MS-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 553
+        }
+      },
+      {
+        "edition": "2025 SANDS CHINA LTD Macau Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "MD-2": 0,
+            "WS-2": 46,
+            "XD-2": 65,
+            "MS-2": 112,
+            "XD-1": 132,
+            "MD-1": 180,
+            "MS-1": 202,
+            "WD-1": 251,
+            "WD-2": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 557
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "MD-2": 0,
+            "WS-2": 46,
+            "XD-2": 65,
+            "MS-2": 112,
+            "XD-1": 132,
+            "MD-1": 180,
+            "MS-1": 202,
+            "WD-1": 251,
+            "WD-2": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 557
+        }
+      },
+      {
+        "edition": "2025 SATHIO GROUP Australian Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "MD-2": 41,
+            "XD-2": 64,
+            "MD-1": 106,
+            "WS-2": 130,
+            "MS-2": 173,
+            "WD-1": 199,
+            "WD-2": 245,
+            "MS-1": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "MD-2": 41,
+            "XD-2": 64,
+            "MD-1": 106,
+            "WS-2": 130,
+            "MS-2": 173,
+            "WD-1": 199,
+            "WD-2": 245,
+            "MS-1": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        }
+      },
+      {
+        "edition": "2025 SUWON VICTOR Korea Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "MD-1": 49,
+            "MD-2": 64,
+            "MS-1": 114,
+            "MS-2": 130,
+            "WD-1": 186,
+            "WD-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 413
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "MD-1": 49,
+            "MD-2": 64,
+            "MS-1": 114,
+            "MS-2": 130,
+            "WD-1": 186,
+            "WD-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 413
+        }
+      },
+      {
+        "edition": "2025 SYED MODI India International 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "XD-2": 64,
+            "WS-2": 65,
+            "MD-2": 129,
+            "MD-1": 131,
+            "WD-1": 198,
+            "WD-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 419
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "XD-2": 64,
+            "WS-2": 65,
+            "MD-2": 129,
+            "MD-1": 131,
+            "WD-1": 198,
+            "WD-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 419
+        }
+      },
+      {
+        "edition": "2025 TOYOTA Thailand Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "MD-2": 0,
+            "WS-2": 49,
+            "XD-2": 57,
+            "MD-1": 106,
+            "WS-1": 120,
+            "MS-1": 177,
+            "MS-2": 191,
+            "WD-2": 249,
+            "WD-1": 263
+          },
+          "publication": 263,
+          "invalid": false,
+          "finish": 544
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "MD-2": 0,
+            "WS-2": 49,
+            "XD-2": 57,
+            "MD-1": 106,
+            "WS-1": 120,
+            "MS-1": 177,
+            "MS-2": 191,
+            "WD-2": 249,
+            "WD-1": 263
+          },
+          "publication": 263,
+          "invalid": false,
+          "finish": 544
+        }
+      },
+      {
+        "edition": "2025 TotalEnergies BWF World Championships 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MS-2": 0,
+            "WS-1": 0,
+            "MD-2": 47,
+            "XD-1": 59,
+            "MD-1": 111,
+            "WS-2": 123,
+            "XD-2": 176,
+            "WD-2": 188,
+            "MS-1": 243,
+            "WD-1": 256
+          },
+          "publication": 256,
+          "invalid": false,
+          "finish": 528
+        },
+        "weighted": {
+          "starts": {
+            "MS-2": 0,
+            "WS-1": 0,
+            "MD-2": 47,
+            "XD-1": 59,
+            "MD-1": 111,
+            "WS-2": 123,
+            "XD-2": 176,
+            "WD-2": 188,
+            "MS-1": 243,
+            "WD-1": 256
+          },
+          "publication": 256,
+          "invalid": false,
+          "finish": 528
+        }
+      },
+      {
+        "edition": "2025 VICTOR China Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-1": 58,
+            "MD-2": 64,
+            "MS-2": 124,
+            "WD-1": 130,
+            "WD-2": 193,
+            "MS-1": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 413
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "MD-1": 58,
+            "MD-2": 64,
+            "MS-2": 124,
+            "WD-1": 130,
+            "WD-2": 193,
+            "MS-1": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 413
+        }
+      },
+      {
+        "edition": "2025 VICTOR Denmark Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "MD-1": 60,
+            "XD-2": 64,
+            "WS-2": 125,
+            "MD-2": 129,
+            "WD-1": 191,
+            "MS-2": 200,
+            "MS-1": 263,
+            "WD-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 552
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "MD-1": 60,
+            "XD-2": 64,
+            "WS-2": 125,
+            "MD-2": 129,
+            "WD-1": 191,
+            "MS-2": 200,
+            "MS-1": 263,
+            "WD-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 552
+        }
+      },
+      {
+        "edition": "2025 VICTOR Kaohsiung Masters 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-2": 0,
+            "XD-2": 59,
+            "WS-1": 64,
+            "MD-1": 123,
+            "MD-2": 130,
+            "MS-1": 191,
+            "WD-1": 195,
+            "MS-2": 263,
+            "WD-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 549
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "XD-2": 59,
+            "WS-1": 65,
+            "MD-1": 123,
+            "XD-1": 131,
+            "MS-1": 191,
+            "WD-1": 195,
+            "MS-2": 263,
+            "WD-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 549
+        }
+      },
+      {
+        "edition": "2025 WONDR by BNI Indonesia Masters I 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "WS-2": 64,
+            "MD-2": 65,
+            "MD-1": 129,
+            "XD-2": 131,
+            "WD-1": 198,
+            "MS-1": 201,
+            "MS-2": 270,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 554
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "WS-2": 64,
+            "MD-2": 65,
+            "MD-1": 129,
+            "XD-2": 131,
+            "WD-1": 198,
+            "MS-1": 201,
+            "MS-2": 270,
+            "WD-2": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 554
+        }
+      },
+      {
+        "edition": "2025 WONDR by BNI Indonesia Masters II 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "MD-1": 63,
+            "XD-1": 65,
+            "XD-2": 129,
+            "WS-1": 131,
+            "MS-2": 195,
+            "WD-1": 199,
+            "MS-1": 267,
+            "WD-2": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "MD-1": 63,
+            "XD-1": 65,
+            "XD-2": 129,
+            "WS-1": 131,
+            "MS-2": 195,
+            "WD-1": 199,
+            "MS-1": 267,
+            "WD-2": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        }
+      },
+      {
+        "edition": "2025 YONEX All England Open Badminton Championships 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "MD-2": 0,
+            "WS-2": 58,
+            "XD-1": 64,
+            "WS-1": 122,
+            "MD-1": 128,
+            "MS-2": 187,
+            "MS-1": 195,
+            "WD-1": 258,
+            "WD-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 540
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "MD-2": 0,
+            "WS-2": 58,
+            "XD-1": 64,
+            "WS-1": 122,
+            "MD-1": 128,
+            "MS-2": 187,
+            "MS-1": 195,
+            "WD-1": 258,
+            "WD-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 540
+        }
+      },
+      {
+        "edition": "2025 YONEX Canada Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MS-2": 0,
+            "XD-1": 0,
+            "WS-2": 62,
+            "MD-1": 63,
+            "MD-2": 127,
+            "WS-1": 129,
+            "XD-2": 193,
+            "WD-1": 195,
+            "WD-2": 263,
+            "MS-1": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 546
+        },
+        "weighted": {
+          "starts": {
+            "MS-2": 0,
+            "XD-1": 0,
+            "WS-2": 62,
+            "MD-1": 63,
+            "MD-2": 127,
+            "WS-1": 129,
+            "XD-2": 193,
+            "WD-1": 195,
+            "WD-2": 263,
+            "MS-1": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 546
+        }
+      },
+      {
+        "edition": "2025 YONEX French Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "XD-2": 0,
+            "WD-1": 57,
+            "MD-1": 57,
+            "XD-1": 120,
+            "WS-1": 122,
+            "WS-2": 185,
+            "MS-1": 188,
+            "WD-2": 251,
+            "MS-2": 260
+          },
+          "publication": 260,
+          "invalid": false,
+          "finish": 529
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "XD-2": 0,
+            "WD-1": 57,
+            "MD-1": 57,
+            "XD-1": 120,
+            "WS-1": 122,
+            "WS-2": 185,
+            "MS-1": 188,
+            "WD-2": 251,
+            "MS-2": 260
+          },
+          "publication": 260,
+          "invalid": false,
+          "finish": 529
+        }
+      },
+      {
+        "edition": "2025 YONEX German Open 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "MS-2": 0,
+            "MD-1": 0,
+            "XD-1": 57,
+            "WS-1": 63,
+            "XD-2": 121,
+            "MD-2": 129,
+            "WS-2": 187,
+            "MS-1": 196,
+            "WD-2": 254,
+            "WD-1": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 545
+        },
+        "weighted": {
+          "starts": {
+            "MS-2": 0,
+            "MD-1": 0,
+            "XD-1": 57,
+            "WS-1": 63,
+            "XD-2": 121,
+            "MD-2": 129,
+            "WS-2": 187,
+            "MS-1": 196,
+            "WD-2": 254,
+            "WD-1": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 545
+        }
+      },
+      {
+        "edition": "2025 YONEX SUNRISE Vietnam Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "XD-2": 65,
+            "WS-1": 65,
+            "MD-1": 130,
+            "MS-1": 131,
+            "MS-2": 198,
+            "XD-1": 203,
+            "WD-2": 270,
+            "WD-1": 278
+          },
+          "publication": 278,
+          "invalid": false,
+          "finish": 561
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "XD-2": 65,
+            "WS-1": 65,
+            "MD-1": 130,
+            "MS-1": 131,
+            "MS-2": 198,
+            "XD-1": 203,
+            "WD-2": 270,
+            "WD-1": 278
+          },
+          "publication": 278,
+          "invalid": false,
+          "finish": 561
+        }
+      },
+      {
+        "edition": "2025 YONEX Swiss Open 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "WD-2": 61,
+            "MD-1": 65,
+            "WS-1": 124,
+            "XD-1": 130,
+            "XD-2": 189,
+            "WD-1": 200,
+            "MS-1": 259,
+            "MS-2": 272
+          },
+          "publication": 272,
+          "invalid": false,
+          "finish": 545
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-2": 0,
+            "WD-2": 61,
+            "MD-1": 70,
+            "WS-1": 124,
+            "MD-2": 135,
+            "XD-2": 189,
+            "WD-1": 200,
+            "MS-1": 259,
+            "MS-2": 272
+          },
+          "publication": 272,
+          "invalid": false,
+          "finish": 545
+        }
+      },
+      {
+        "edition": "2025 YONEX Taipei Open 2025",
+        "conflicts": 2,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "WS-1": 0,
+            "XD-1": 65,
+            "MD-1": 72,
+            "WS-2": 130,
+            "MD-2": 138,
+            "MS-1": 196,
+            "MS-2": 205,
+            "WD-1": 268,
+            "WD-2": 277
+          },
+          "publication": 277,
+          "invalid": false,
+          "finish": 561
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "WS-1": 0,
+            "XD-1": 65,
+            "MD-1": 72,
+            "WS-2": 130,
+            "MD-2": 138,
+            "MS-1": 196,
+            "MS-2": 205,
+            "WD-1": 268,
+            "WD-2": 277
+          },
+          "publication": 277,
+          "invalid": false,
+          "finish": 561
+        }
+      },
+      {
+        "edition": "2025 YONEX US Open 2025",
+        "conflicts": 2,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "WS-2": 64,
+            "WS-1": 67,
+            "MD-1": 129,
+            "MD-2": 133,
+            "WD-1": 194,
+            "MS-2": 201,
+            "WD-2": 266,
+            "MS-1": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 550
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "WS-2": 64,
+            "WS-1": 67,
+            "MD-1": 129,
+            "MD-2": 133,
+            "WD-1": 194,
+            "MS-2": 201,
+            "WD-2": 266,
+            "MS-1": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 550
+        }
+      },
+      {
+        "edition": "2025 YONEX-SUNRISE Guwahati Masters 2025",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "XD-2": 0,
+            "WS-2": 64,
+            "WS-1": 64,
+            "MD-1": 130,
+            "MD-2": 131,
+            "MS-2": 195,
+            "WD-2": 199,
+            "MS-1": 268,
+            "WD-1": 274
+          },
+          "publication": 274,
+          "invalid": false,
+          "finish": 559
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "XD-2": 0,
+            "WS-2": 64,
+            "WS-1": 65,
+            "XD-1": 130,
+            "MD-2": 132,
+            "MS-2": 194,
+            "WD-2": 200,
+            "MS-1": 267,
+            "WD-1": 275
+          },
+          "publication": 275,
+          "invalid": false,
+          "finish": 558
+        }
+      },
+      {
+        "edition": "2025 YONEX-SUNRISE India Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "XD-2": 57,
+            "MD-1": 64,
+            "WS-2": 121,
+            "MD-2": 129,
+            "WD-1": 186,
+            "MS-1": 195,
+            "MS-2": 258,
+            "WD-2": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 540
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "XD-2": 57,
+            "MD-1": 64,
+            "WS-2": 121,
+            "MD-2": 129,
+            "WD-1": 186,
+            "MS-1": 195,
+            "MS-2": 258,
+            "WD-2": 268
+          },
+          "publication": 268,
+          "invalid": false,
+          "finish": 540
+        }
+      },
+      {
+        "edition": "2026 All England Open Badminton Championships 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "XD-2": 0,
+            "MD-1": 58,
+            "WS-2": 64,
+            "WS-1": 124,
+            "MS-1": 130,
+            "MS-2": 192,
+            "WD-1": 201,
+            "WD-2": 264,
+            "XD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 551
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "XD-2": 0,
+            "MD-1": 58,
+            "WS-2": 64,
+            "WS-1": 124,
+            "MS-1": 130,
+            "MS-2": 192,
+            "WD-1": 201,
+            "WD-2": 264,
+            "XD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 551
+        }
+      },
+      {
+        "edition": "2026 BAOJI China Masters 2026",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "MD-2": 65,
+            "WS-1": 65,
+            "WS-2": 131,
+            "MD-1": 131,
+            "MS-1": 197,
+            "MS-2": 199,
+            "WD-2": 269,
+            "WD-1": 271
+          },
+          "publication": 271,
+          "invalid": false,
+          "finish": 547
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "XD-1": 0,
+            "MD-2": 65,
+            "WS-1": 68,
+            "XD-2": 131,
+            "WS-2": 134,
+            "MS-1": 196,
+            "MS-2": 200,
+            "WD-2": 268,
+            "WD-1": 272
+          },
+          "publication": 272,
+          "invalid": false,
+          "finish": 548
+        }
+      },
+      {
+        "edition": "2026 DAIHATSU Indonesia Masters 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "WS-2": 0,
+            "XD-2": 58,
+            "MD-1": 64,
+            "XD-1": 122,
+            "MD-2": 129,
+            "WD-2": 187,
+            "MS-1": 195,
+            "WD-1": 257,
+            "MS-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 535
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "WS-2": 0,
+            "XD-2": 58,
+            "MD-1": 64,
+            "XD-1": 122,
+            "MD-2": 129,
+            "WD-2": 187,
+            "MS-1": 195,
+            "WD-1": 257,
+            "MS-2": 267
+          },
+          "publication": 267,
+          "invalid": false,
+          "finish": 535
+        }
+      },
+      {
+        "edition": "2026 KFF Singapore Badminton Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-1": 0,
+            "MD-2": 0,
+            "XD-2": 62,
+            "WS-1": 64,
+            "WS-2": 127,
+            "MS-1": 130,
+            "XD-1": 193,
+            "WD-2": 198,
+            "WD-1": 262,
+            "MS-2": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 544
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "MD-2": 0,
+            "XD-2": 62,
+            "WS-1": 64,
+            "WS-2": 127,
+            "MS-1": 130,
+            "XD-1": 193,
+            "WD-2": 198,
+            "WD-1": 262,
+            "MS-2": 270
+          },
+          "publication": 270,
+          "invalid": false,
+          "finish": 544
+        }
+      },
+      {
+        "edition": "2026 Orleans Masters Badminton 2026 presented by VICTOR",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "WS-1": 57,
+            "WS-2": 58,
+            "MD-1": 122,
+            "MD-2": 124,
+            "MS-2": 189,
+            "WD-1": 191,
+            "WD-2": 261,
+            "MS-1": 263
+          },
+          "publication": 263,
+          "invalid": false,
+          "finish": 534
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "WS-1": 57,
+            "WS-2": 58,
+            "MD-1": 122,
+            "MD-2": 124,
+            "MS-2": 189,
+            "WD-1": 191,
+            "WD-2": 261,
+            "MS-1": 263
+          },
+          "publication": 263,
+          "invalid": false,
+          "finish": 534
+        }
+      },
+      {
+        "edition": "2026 PERODUA Malaysia Masters 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "WD-1": 0,
+            "MD-1": 53,
+            "WS-2": 59,
+            "XD-1": 118,
+            "XD-2": 124,
+            "MD-2": 183,
+            "MS-1": 190,
+            "MS-2": 254,
+            "WD-2": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 536
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "WD-1": 0,
+            "MD-1": 53,
+            "WS-2": 59,
+            "XD-1": 118,
+            "XD-2": 124,
+            "MD-2": 183,
+            "MS-1": 190,
+            "MS-2": 254,
+            "WD-2": 262
+          },
+          "publication": 262,
+          "invalid": false,
+          "finish": 536
+        }
+      },
+      {
+        "edition": "2026 PETRONAS Malaysia Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "XD-2": 57,
+            "WD-1": 57,
+            "MD-1": 115,
+            "MS-2": 121,
+            "WD-2": 182,
+            "MS-1": 193
+          },
+          "publication": 193,
+          "invalid": false,
+          "finish": 407
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "XD-1": 0,
+            "XD-2": 57,
+            "WD-1": 57,
+            "MD-1": 115,
+            "MS-2": 121,
+            "WD-2": 182,
+            "MS-1": 193
+          },
+          "publication": 193,
+          "invalid": false,
+          "finish": 407
+        }
+      },
+      {
+        "edition": "2026 POLYTRON Indonesia Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-1": 0,
+            "WS-1": 0,
+            "WD-1": 57,
+            "XD-1": 57,
+            "WS-2": 116,
+            "XD-2": 121,
+            "MD-2": 181,
+            "MS-1": 186,
+            "WD-2": 250,
+            "MS-2": 258
+          },
+          "publication": 258,
+          "invalid": false,
+          "finish": 531
+        },
+        "weighted": {
+          "starts": {
+            "MD-1": 0,
+            "WS-1": 0,
+            "WD-1": 57,
+            "XD-1": 57,
+            "WS-2": 116,
+            "XD-2": 121,
+            "MD-2": 181,
+            "MS-1": 186,
+            "WD-2": 250,
+            "MS-2": 258
+          },
+          "publication": 258,
+          "invalid": false,
+          "finish": 531
+        }
+      },
+      {
+        "edition": "2026 Ruichang China Masters 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "MD-1": 0,
+            "XD-2": 61,
+            "WD-1": 67,
+            "WD-2": 128,
+            "XD-1": 139
+          },
+          "publication": 139,
+          "invalid": false,
+          "finish": 353
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "MD-1": 0,
+            "XD-2": 61,
+            "WD-1": 67,
+            "WD-2": 128,
+            "XD-1": 139
+          },
+          "publication": 139,
+          "invalid": false,
+          "finish": 353
+        }
+      },
+      {
+        "edition": "2026 SANDS CHINA LTD. Macau Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "WS-2": 58,
+            "MD-1": 65,
+            "XD-2": 123,
+            "WD-1": 131,
+            "MD-2": 190,
+            "MS-1": 201,
+            "MS-2": 261,
+            "WD-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 548
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "WS-2": 58,
+            "MD-1": 65,
+            "XD-2": 123,
+            "WD-1": 131,
+            "MD-2": 190,
+            "MS-1": 201,
+            "MS-2": 261,
+            "WD-2": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 548
+        }
+      },
+      {
+        "edition": "2026 SATHIO GROUP Australian Badminton Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "XD-2": 38,
+            "MD-1": 57,
+            "MD-2": 102,
+            "WD-2": 122,
+            "WS-2": 168,
+            "MS-1": 188,
+            "MS-2": 239,
+            "WD-1": 261
+          },
+          "publication": 261,
+          "invalid": false,
+          "finish": 535
+        },
+        "weighted": {
+          "starts": {
+            "XD-1": 0,
+            "WS-1": 0,
+            "XD-2": 38,
+            "MD-1": 57,
+            "MD-2": 102,
+            "WD-2": 122,
+            "WS-2": 168,
+            "MS-1": 188,
+            "MS-2": 239,
+            "WD-1": 261
+          },
+          "publication": 261,
+          "invalid": false,
+          "finish": 535
+        }
+      },
+      {
+        "edition": "2026 TOYOTA Thailand Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-2": 53,
+            "MD-1": 58,
+            "MD-2": 113,
+            "XD-1": 124,
+            "WD-2": 179,
+            "WD-1": 194
+          },
+          "publication": 194,
+          "invalid": false,
+          "finish": 405
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-2": 53,
+            "MD-1": 58,
+            "MD-2": 113,
+            "XD-1": 124,
+            "WD-2": 179,
+            "WD-1": 194
+          },
+          "publication": 194,
+          "invalid": false,
+          "finish": 405
+        }
+      },
+      {
+        "edition": "2026 Thailand Masters 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "MD-1": 62,
+            "XD-1": 65,
+            "XD-2": 128,
+            "WS-1": 131,
+            "MS-1": 194,
+            "MS-2": 201,
+            "WD-2": 266,
+            "WD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 552
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "MD-2": 0,
+            "MD-1": 62,
+            "XD-1": 65,
+            "XD-2": 128,
+            "WS-1": 131,
+            "MS-1": 194,
+            "MS-2": 201,
+            "WD-2": 266,
+            "WD-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 552
+        }
+      },
+      {
+        "edition": "2026 YONEX Canada Open 2026",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "MD-2": 64,
+            "MD-1": 65,
+            "MS-2": 129,
+            "WD-2": 131,
+            "MS-1": 201,
+            "WD-1": 203
+          },
+          "publication": 203,
+          "invalid": false,
+          "finish": 415
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "XD-1": 0,
+            "MD-2": 64,
+            "MD-1": 65,
+            "MS-2": 129,
+            "WD-2": 131,
+            "MS-1": 201,
+            "WD-1": 203
+          },
+          "publication": 203,
+          "invalid": false,
+          "finish": 415
+        }
+      },
+      {
+        "edition": "2026 YONEX German Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "MD-1": 0,
+            "MD-2": 64,
+            "XD-1": 65,
+            "MS-1": 129,
+            "WD-1": 130,
+            "WD-2": 197,
+            "MS-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 421
+        },
+        "weighted": {
+          "starts": {
+            "XD-2": 0,
+            "MD-1": 0,
+            "MD-2": 64,
+            "XD-1": 65,
+            "MS-1": 129,
+            "WD-1": 130,
+            "WD-2": 197,
+            "MS-2": 202
+          },
+          "publication": 202,
+          "invalid": false,
+          "finish": 421
+        }
+      },
+      {
+        "edition": "2026 YONEX Swiss Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WD-1": 0,
+            "XD-1": 65,
+            "WS-1": 65,
+            "WS-2": 130,
+            "MD-1": 131,
+            "XD-2": 197,
+            "MS-2": 201,
+            "WD-2": 268,
+            "MS-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 558
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "WD-1": 0,
+            "XD-1": 65,
+            "WS-1": 65,
+            "WS-2": 130,
+            "MD-1": 131,
+            "XD-2": 197,
+            "MS-2": 201,
+            "WD-2": 268,
+            "MS-1": 273
+          },
+          "publication": 273,
+          "invalid": false,
+          "finish": 558
+        }
+      },
+      {
+        "edition": "2026 YONEX US Open 2026",
+        "conflicts": 1,
+        "uniform": {
+          "starts": {
+            "XD-2": 0,
+            "WS-2": 0,
+            "MD-1": 65,
+            "MD-2": 65,
+            "WD-1": 131,
+            "WS-1": 131,
+            "XD-1": 197,
+            "WD-2": 205,
+            "MS-1": 267,
+            "MS-2": 277
+          },
+          "publication": 277,
+          "invalid": false,
+          "finish": 556
+        },
+        "weighted": {
+          "starts": {
+            "WD-1": 0,
+            "WS-2": 0,
+            "MD-1": 65,
+            "MD-2": 74,
+            "WS-1": 131,
+            "XD-2": 140,
+            "XD-1": 197,
+            "WD-2": 205,
+            "MS-1": 267,
+            "MS-2": 277
+          },
+          "publication": 277,
+          "invalid": false,
+          "finish": 556
+        }
+      },
+      {
+        "edition": "2026 YONEX-SUNRISE India Open 2026",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "XD-2": 45,
+            "MD-1": 64,
+            "MD-2": 109,
+            "WS-2": 129,
+            "MS-1": 174,
+            "WD-1": 194,
+            "MS-2": 246,
+            "WD-2": 266
+          },
+          "publication": 266,
+          "invalid": false,
+          "finish": 539
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "XD-1": 0,
+            "XD-2": 45,
+            "MD-1": 64,
+            "MD-2": 109,
+            "WS-2": 129,
+            "MS-1": 174,
+            "WD-1": 194,
+            "MS-2": 246,
+            "WD-2": 266
+          },
+          "publication": 266,
+          "invalid": false,
+          "finish": 539
+        }
+      }
+    ]
+  },
+  "measured": {
+    "summary": {
+      "editions": 4,
+      "with_conflicts": 0,
+      "changed_starts": 0,
+      "publication": {
+        "better": 0,
+        "tied": 4,
+        "worse": 0,
+        "total_delta": 0
+      },
+      "finish": {
+        "better": 0,
+        "tied": 4,
+        "worse": 0,
+        "total_delta": 0
+      },
+      "invalid": {
+        "better": 0,
+        "tied": 4,
+        "worse": 0,
+        "total_delta": 0
+      }
+    },
+    "pairs": [
+      {
+        "edition": "2025 KAPAL API Indonesia Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 39,
+            "MS-1": 51,
+            "XD-2": 104,
+            "MS-2": 110
+          },
+          "publication": 110,
+          "invalid": false,
+          "finish": 316
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 39,
+            "MS-1": 51,
+            "XD-2": 104,
+            "MS-2": 110
+          },
+          "publication": 110,
+          "invalid": false,
+          "finish": 316
+        }
+      },
+      {
+        "edition": "2025 PETRONAS Malaysia Open 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 39,
+            "XD-2": 50,
+            "MS-1": 89,
+            "MS-2": 113,
+            "WD-1": 146,
+            "WD-2": 178
+          },
+          "publication": 178,
+          "invalid": true,
+          "finish": 407
+        },
+        "weighted": {
+          "starts": {
+            "WS-2": 0,
+            "WS-1": 0,
+            "XD-1": 39,
+            "XD-2": 50,
+            "MS-1": 89,
+            "MS-2": 113,
+            "WD-1": 146,
+            "WD-2": 178
+          },
+          "publication": 178,
+          "invalid": true,
+          "finish": 407
+        }
+      },
+      {
+        "edition": "2025 SYED MODI India International 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "WS-1": 0,
+            "WS-2": 0,
+            "MD-2": 38,
+            "MD-1": 41,
+            "WD-1": 74,
+            "WD-2": 93
+          },
+          "publication": 93,
+          "invalid": false,
+          "finish": 282
+        },
+        "weighted": {
+          "starts": {
+            "WS-1": 0,
+            "WS-2": 0,
+            "MD-2": 38,
+            "MD-1": 41,
+            "WD-1": 74,
+            "WD-2": 93
+          },
+          "publication": 93,
+          "invalid": false,
+          "finish": 282
+        }
+      },
+      {
+        "edition": "2025 YONEX All England Open Badminton Championships 2025",
+        "conflicts": 0,
+        "uniform": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "WS-1": 48,
+            "MD-1": 59,
+            "WD-1": 96,
+            "WD-2": 118
+          },
+          "publication": 118,
+          "invalid": false,
+          "finish": 305
+        },
+        "weighted": {
+          "starts": {
+            "MD-2": 0,
+            "WS-2": 0,
+            "WS-1": 48,
+            "MD-1": 59,
+            "WD-1": 96,
+            "WD-2": 118
+          },
+          "publication": 118,
+          "invalid": false,
+          "finish": 305
+        }
+      }
+    ]
+  }
+}

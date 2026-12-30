@@ -71,3 +71,47 @@ The extra two minutes are an exploratory sensitivity check chosen after seeing
 the model's average extra reservation. At similar budgets the late counts tie.
 These simulated sessions omit cross-session constraints and actual venue schedules.
 The observed differences do not establish a general advantage or measure winner weighting.
+
+### Forecast a new tournament (backend)
+
+With local matches.csv and trusted duration_models.joblib available, run
+
+```sh
+python tournament_ml.py example_draw.json
+python tournament_ml.py example_draw.json --weighted
+python winner_impact.py
+```
+
+Copy the fictional example draw for an event from 2025 onward. Supply two
+semifinals per included discipline (MS, WS, MD, WD, XD), with consistent player
+names across disciplines. The first listed team is side A. Use the five top-level
+fields shown. This assumes a fresh session without prior play or court closures.
+The CLI fits logistic regression on the training split, reconstructs discipline
+Elo from records strictly before the draw date, and flags unseen names using
+1500 Elo. Check cold starts and history freshness before trusting probabilities.
+Names may collide and aliases are not resolved. Match allowances round predicted
+P80 minutes up. Unknown finals use the longer semifinal allowance as a proxy.
+
+The verified CP-SAT semifinal draft pins the first compatible wave at zero,
+retrying without pins if necessary. Uniform probabilities govern ranking by
+default. Both modes return model forecasts. Pass the returned fixture to
+simulate_event with a separate scenario and explicit policy for dynamic replay.
+The Streamlit setup remains manual.
+
+### Does weighting help?
+
+[Paired results](winner_impact.json) use real test semifinal winners, two
+simulated courts, 60 minutes of rest, a 960-minute horizon and identical
+duration inputs across policies. Only disciplines with two recorded semifinals
+enter, with at least two disciplines per edition. The benchmark compares dynamic
+dispatch in workflow.py, not the subsequent CP-SAT ordering of the CLI draft.
+The measured subset requires timed_matches.csv.
+
+Of 59 editions with model P80 used for both planned and elapsed semifinal
+minutes, 15 had potential shared-player conflicts. Weighting changed the
+opening wave in eight. Finals publication was earlier in zero, unchanged
+in 55 and later in four (four minutes later in aggregate). Planned final
+completion improved once and worsened twice. No publication validity changes.
+All four measured-duration editions tied and had no potential conflicts in
+the eligible draws. These are overlapping samples. More measured conflict
+cases are needed to establish real-world benefit.

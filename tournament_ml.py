@@ -1,0 +1,113 @@
+"""Forecast a new semifinal draw without results or manual probability inputs."""
+import argparse
+from collections import defaultdict
+from datetime import date
+import json
+
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+from feeder import rank_feeders
+from historical_replay import ROOT, forecast_fixture
+from scheduler import schedule
+
+
+def ratings_before(history, day):
+    # The stored gap was frozen before that day's play in build.py.
+    ratings = defaultdict(lambda: 1500.)
+    for row in history[history.date < day].itertuples():
+        delta = 24 * (row.a_won - 1 / (1 + 10 ** (-row.elo_gap / 400)))
+        for team, change in ((row.side_a, delta), (row.side_b, -delta)):
+            for player in team.split('|'):
+                ratings[row.discipline, player] += change
+    return dict(ratings)
+
+
+def fit_winner(history):
+    train = history[history.split == 'train']
+    return LogisticRegression().fit(train[['elo_gap']], train.a_won)
+
+
+def prepare(draw, ratings, model):
+    feeders, features, cold = {}, {}, set()
+    finals = {}
+    for discipline, pairs in draw['semifinals'].items():
+        if discipline not in ('MS', 'WS', 'MD', 'WD', 'XD') or len(pairs) != 2:
+            raise ValueError('Expected two semifinals per supported discipline')
+        size = 1 if discipline.endswith('S') else 2
+        seen, ids = set(), []
+        for n, match in enumerate(pairs, 1):
+            key = f'{discipline}-{n}'
+            ids.append(key)
+            teams, strength = {}, []
+            for side in ('side_a', 'side_b'):
+                players = match[side]
+                if not isinstance(players, list) or len(players) != size:
+                    raise ValueError(f'Incorrect team size for {key}')
+                team = []
+                for name in players:
+                    if not isinstance(name, str) or not name.strip() or '|' in name:
+                        raise ValueError('Use nonempty individual player names')
+                    player = " ".join(name.lower().split())
+                    if player in seen:
+                        raise ValueError(f'Duplicate player in {discipline}')
+                    seen.add(player)
+                    team.append(player)
+                    if (discipline, player) not in ratings:
+                        cold.add((discipline, player))
+                teams[side] = team
+                strength.append(sum(ratings.get((discipline, p), 1500.) for p in team) / size)
+            feeders[key] = teams
+            features[key] = dict(discipline=discipline, round='SF', elo_gap=strength[0]-strength[1])
+        finals[discipline] = dict(feeders=ids)
+    if not feeders:
+        raise ValueError('Empty draw')
+    fixture = {k: draw[k] for k in ('courts', 'rest', 'horizon')}
+    fixture.update(feeders=feeders, finals=finals)
+    fixture = forecast_fixture(fixture, features, model)
+    for final in finals.values():
+        # Finalists are unknown. Use the larger of their two feeder allowances.
+        final['duration'] = max(fixture['feeders'][k]['planned_duration'] for k in final['feeders'])
+    return fixture, sorted(cold)
+
+
+def plan(draw, history, *, weighted=False):
+    if set(draw) != {'date', 'semifinals', 'courts', 'rest', 'horizon'}:
+        raise ValueError('Expected only date, semifinals, courts, rest and horizon')
+    day = date.fromisoformat(draw['date']).isoformat()
+    if day < '2025-01-01':
+        raise ValueError('Use a date after model calibration in 2024')
+    fixture, cold = prepare(draw, ratings_before(history, day), fit_winner(history))
+    ranking_input = fixture['feeders']
+    if not weighted:
+        ranking_input = {k: dict(m, probability_a=.5) for k, m in ranking_input.items()}
+    order = rank_feeders(ranking_input, {d: f['feeders'] for d, f in fixture['finals'].items()})
+    problem = {k: fixture[k] for k in ('courts', 'rest', 'horizon')}
+    problem['matches'] = []
+    for row in order:
+        key = row['feeder_id']
+        m = fixture['feeders'][key]
+        problem['matches'].append(dict(id=key, players=m['side_a'] + m['side_b'],
+                                       duration=m['planned_duration']))
+    # Pin the first compatible wave, retry without those pins if infeasible.
+    busy, wave = set(), []
+    for m in problem['matches']:
+        if len(wave) < len(problem['courts']) and not busy.intersection(m['players']):
+            busy.update(m['players'])
+            wave.append(m['id'])
+    pinned = [dict(m, fixed_start=0) if m['id'] in wave else m for m in problem['matches']]
+    draft = schedule(dict(problem, matches=pinned))
+    fallback = draft['status'] not in ('OPTIMAL', 'FEASIBLE')
+    if fallback:
+        draft = schedule(problem)
+    return dict(policy="weighted" if weighted else "uniform", fixture=fixture, cold_starts=cold, ranking=order, unpinned_retry=fallback,
+                semifinal_draft=draft, history_through=history.loc[history.date < day, 'date'].max())
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('draw', type=argparse.FileType('r'))
+    parser.add_argument('--weighted', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(plan(json.load(args.draw), pd.read_csv(ROOT / 'matches.csv'),
+                          weighted=args.weighted), indent=2))
