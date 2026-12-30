@@ -21,7 +21,7 @@ def simulate_event(fixture, scenario, policy='weighted'):
     invalidate it. Final matches are planned after all results are known; they
     are not played during this replay.
     """
-    if policy not in ('weighted', 'uniform', 'degree', 'bracket'):
+    if policy not in ('weighted', 'uniform', 'degree', 'bracket', 'risk_per_minute'):
         raise ValueError('unknown policy')
     courts = fixture['courts']
     rest, horizon = fixture['rest'], fixture['horizon']
@@ -130,7 +130,8 @@ def simulate_event(fixture, scenario, policy='weighted'):
             if policy == 'uniform':
                 for f in ranking_input.values():
                     f['probability_a'] = .5
-            ranked = [r['feeder_id'] for r in rank_feeders(ranking_input, sources) if r['feeder_id'] in candidates]
+            ranked = [r['feeder_id'] for r in rank_feeders(ranking_input, sources,
+                      duration_aware=policy == 'risk_per_minute') if r['feeder_id'] in candidates]
         for court in courts:
             if court in busy_courts:
                 continue

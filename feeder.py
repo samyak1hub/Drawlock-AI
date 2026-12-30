@@ -47,7 +47,7 @@ def conflict_edges(feeders, finals):
     return edges
 
 
-def rank_feeders(feeders, finals):
+def rank_feeders(feeders, finals, *, duration_aware=False):
     """Return unresolved feeders ranked by expected immediate edge removal.
 
     Ties use shorter planned_duration, then feeder ID. Missing planned duration
@@ -69,8 +69,13 @@ def rank_feeders(feeders, finals):
         duration = match.get('planned_duration')
         if duration is not None and (not isinstance(duration, (int, float)) or not math.isfinite(duration) or duration <= 0):
             raise ValueError(f'Invalid planned duration for {name}')
-        results.append({'feeder_id': name, 'expected_removed': score, 'removed_if_a': removed['a'], 'removed_if_b': removed['b']})
-    return sorted(results, key=lambda row: (-row['expected_removed'], feeders[row['feeder_id']].get('planned_duration') or math.inf, str(row['feeder_id'])))
+        results.append({'feeder_id': name, 'expected_removed': score, 'removed_if_a': removed['a'], 'removed_if_b': removed['b'],
+                        'conflict_per_minute': score / duration if duration_aware and duration is not None else None})
+    if duration_aware and any(feeders[row['feeder_id']].get('planned_duration') is None for row in results):
+        raise ValueError('Duration-aware ranking requires every planned duration')
+    return sorted(results, key=lambda row: (-(row['conflict_per_minute'] if duration_aware else row['expected_removed']),
+                                             -row['expected_removed'], feeders[row['feeder_id']].get('planned_duration') or math.inf,
+                                             str(row['feeder_id'])))
 
 
 def select_wave(feeders, finals, court_capacity, start_time, available_at, occupied_players=()):

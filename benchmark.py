@@ -79,7 +79,7 @@ def run_benchmark(seeds):
         fixture = {'courts': ['A', 'B'], 'rest': 30, 'horizon': 400, 'notice': 0,
                    'feeders': feeders, 'finals': {key: {'feeders': sources, 'duration': 40}
                                                   for key, sources in generated['finals'].items()}}
-        for policy in ('bracket', 'degree', 'uniform', 'weighted'):
+        for policy in ('bracket', 'degree', 'uniform', 'weighted', 'risk_per_minute'):
             result = simulate_event(deepcopy(fixture), deepcopy(scenario), policy=policy)
             publication = result.get('publication')
             draft = result.get('final_draft')
@@ -101,7 +101,7 @@ def main():
         parser.error('--count must be positive')
     rows = run_benchmark(range(args.seed, args.seed + args.count))
     summary = summarize(rows)
-    comparisons = {policy: compare(rows, 'weighted', policy) for policy in ('bracket', 'degree', 'uniform')}
+    comparisons = {policy: compare(rows, 'risk_per_minute', policy) for policy in ('bracket', 'degree', 'uniform', 'weighted')}
     output = {'description': 'Synthetic paired fixtures. Feeder outcomes follow supplied probabilities. '
               'Publication is attempted after all feeders have started; finals are planned, not replayed. '
               'Frozen publication is checked against actual feeder finishes. A cutoff of 150 minutes and horizon of 400 minutes are chosen for this synthetic demonstration.',

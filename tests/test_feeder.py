@@ -11,6 +11,16 @@ def match(a, b, p=0.5, duration=30, winner=None):
 
 
 class FeederTests(unittest.TestCase):
+    def test_duration_aware_rank_can_prefer_faster_conflict_resolution(self):
+        feeders = {'a': match(['P'], ['Q'], p=.8, duration=80),
+                   'b': match(['X'], ['Y']), 'c': match(['P'], ['Z'], p=.5, duration=20),
+                   'd': match(['V'], ['W'])}
+        finals = {'one': ['a', 'b'], 'two': ['c', 'd']}
+        self.assertEqual(rank_feeders(feeders, finals)[0]['feeder_id'], 'c')
+        self.assertEqual(rank_feeders(feeders, finals, duration_aware=True)[0]['feeder_id'], 'c')
+        feeders['a']['planned_duration'] = 5
+        self.assertEqual(rank_feeders(feeders, finals, duration_aware=True)[0]['feeder_id'], 'a')
+
     def test_expected_removal_and_observed_result(self):
         feeders = {'f1': match(['P'], ['Q'], 0.3), 'f2': match(['X'], ['Y']),
                    'f3': match(['P'], ['Z'], 1), 'f4': match(['V'], ['W'])}

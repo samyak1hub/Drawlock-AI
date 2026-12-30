@@ -24,8 +24,8 @@ class BenchmarkTests(unittest.TestCase):
 
         with patch('workflow.simulate_event', side_effect=fake_simulation):
             rows = run_benchmark([42])
-        self.assertEqual(len(rows), 4)
-        self.assertEqual({call[2] for call in calls}, {'bracket', 'degree', 'uniform', 'weighted'})
+        self.assertEqual(len(rows), 5)
+        self.assertEqual({call[2] for call in calls}, {'bracket', 'degree', 'uniform', 'weighted', 'risk_per_minute'})
         self.assertTrue(all(call[:2] == calls[0][:2] for call in calls))
         self.assertTrue(all('actual_winner' not in feeder and 'actual_duration' not in feeder
                             for feeder in calls[0][0]['feeders'].values()))

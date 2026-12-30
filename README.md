@@ -100,6 +100,16 @@ The Streamlit setup remains manual.
 
 ### Does weighting help?
 
+The optional `risk_per_minute` dispatch policy ranks each feeder by expected
+possible conflict edges removed divided by predicted match minutes. It uses
+the same probability and duration inputs as `weighted`. In 50 paired seeded
+synthetic fixtures, mean publication was 140.3 minutes for this policy,
+140.5 for weighted, 140.8 for uniform, 142.9 for bracket order and 146.4
+for degree order. Against weighted it finished earlier once, later once and
+tied 48 times. Its frozen draft was invalidated in 29 of 50 simulations,
+versus 27 for uniform. See [benchmark_risk_results.json](benchmark_risk_results.json).
+This small synthetic result does not justify making it the default.
+
 [Paired results](winner_impact.json) use real test semifinal winners, two
 simulated courts, 60 minutes of rest, a 960-minute horizon and identical
 duration inputs across policies. Only disciplines with two recorded semifinals

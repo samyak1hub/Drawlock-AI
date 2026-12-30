@@ -1,0 +1,2362 @@
+{
+  "description": "Synthetic paired fixtures. Feeder outcomes follow supplied probabilities. Publication is attempted after all feeders have started; finals are planned, not replayed. Frozen publication is checked against actual feeder finishes. A cutoff of 150 minutes and horizon of 400 minutes are chosen for this synthetic demonstration.",
+  "summary": {
+    "bracket": {
+      "fixtures": 50,
+      "published": 50,
+      "not_published": 0,
+      "published_invalidated": 34,
+      "publication_not_verifiable": 0,
+      "published_by_cutoff": 41,
+      "publication_cutoff_minutes": 150,
+      "mean_observed_results_published": 6.04,
+      "mean_final_draft_makespan": 294.5,
+      "mean_publication_minutes_published": 142.9,
+      "status_counts": {
+        "completed": 50
+      }
+    },
+    "degree": {
+      "fixtures": 50,
+      "published": 50,
+      "not_published": 0,
+      "published_invalidated": 35,
+      "publication_not_verifiable": 0,
+      "published_by_cutoff": 38,
+      "publication_cutoff_minutes": 150,
+      "mean_observed_results_published": 6.16,
+      "mean_final_draft_makespan": 301.4,
+      "mean_publication_minutes_published": 146.4,
+      "status_counts": {
+        "completed": 50
+      }
+    },
+    "risk_per_minute": {
+      "fixtures": 50,
+      "published": 50,
+      "not_published": 0,
+      "published_invalidated": 29,
+      "publication_not_verifiable": 0,
+      "published_by_cutoff": 43,
+      "publication_cutoff_minutes": 150,
+      "mean_observed_results_published": 6.02,
+      "mean_final_draft_makespan": 288.8,
+      "mean_publication_minutes_published": 140.3,
+      "status_counts": {
+        "completed": 50
+      }
+    },
+    "uniform": {
+      "fixtures": 50,
+      "published": 50,
+      "not_published": 0,
+      "published_invalidated": 27,
+      "publication_not_verifiable": 0,
+      "published_by_cutoff": 43,
+      "publication_cutoff_minutes": 150,
+      "mean_observed_results_published": 6.02,
+      "mean_final_draft_makespan": 289.0,
+      "mean_publication_minutes_published": 140.8,
+      "status_counts": {
+        "completed": 50
+      }
+    },
+    "weighted": {
+      "fixtures": 50,
+      "published": 50,
+      "not_published": 0,
+      "published_invalidated": 30,
+      "publication_not_verifiable": 0,
+      "published_by_cutoff": 42,
+      "publication_cutoff_minutes": 150,
+      "mean_observed_results_published": 6.02,
+      "mean_final_draft_makespan": 288.7,
+      "mean_publication_minutes_published": 140.5,
+      "status_counts": {
+        "completed": 50
+      }
+    }
+  },
+  "weighted_comparisons": {
+    "bracket": {
+      "jointly_published": 50,
+      "left_earlier": 22,
+      "ties": 14,
+      "right_earlier": 14,
+      "mean_left_minus_right_minutes": -2.6
+    },
+    "degree": {
+      "jointly_published": 50,
+      "left_earlier": 22,
+      "ties": 8,
+      "right_earlier": 20,
+      "mean_left_minus_right_minutes": -6.1
+    },
+    "uniform": {
+      "jointly_published": 50,
+      "left_earlier": 8,
+      "ties": 37,
+      "right_earlier": 5,
+      "mean_left_minus_right_minutes": -0.5
+    },
+    "weighted": {
+      "jointly_published": 50,
+      "left_earlier": 1,
+      "ties": 48,
+      "right_earlier": 1,
+      "mean_left_minus_right_minutes": -0.2
+    }
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 42,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 42,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 42,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 42,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 43,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 43,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 43,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 43,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 43,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 44,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 44,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 44,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 44,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 44,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 45,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 45,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 45,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 45,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 45,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 46,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 330
+    },
+    {
+      "seed": 46,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 46,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 46,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 46,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 47,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 47,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 175,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 365
+    },
+    {
+      "seed": 47,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 47,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 47,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 48,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 48,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 48,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 48,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 48,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 49,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 49,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 49,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 49,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 49,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 50,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 50,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 50,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 50,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 50,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 51,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 51,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 51,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 51,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 51,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 52,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 325
+    },
+    {
+      "seed": 52,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 7,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 52,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 52,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 52,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 53,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 53,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 53,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 325
+    },
+    {
+      "seed": 53,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 330
+    },
+    {
+      "seed": 53,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 330
+    },
+    {
+      "seed": 54,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 54,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 54,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 54,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 54,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 55,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 55,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 55,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 55,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 55,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 56,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 56,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 165,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 56,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 56,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 56,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 57,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 57,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 180,
+      "observed_results": 7,
+      "publication_valid": true,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 57,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 57,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 57,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 58,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 58,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 58,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 58,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 58,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 59,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 59,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 59,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 59,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 59,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 60,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 60,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 110,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 60,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 115,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 60,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 115,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 60,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 115,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 61,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 61,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 61,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 61,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 61,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 62,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 62,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 62,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 62,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 62,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 63,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 330
+    },
+    {
+      "seed": 63,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 63,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 63,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 63,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 64,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 64,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 64,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 64,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 64,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 65,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 65,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 65,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 65,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 65,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 66,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 66,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 66,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 66,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 66,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 67,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 67,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 67,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 67,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 67,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 68,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 340
+    },
+    {
+      "seed": 68,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 68,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 68,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 68,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 125,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 69,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 69,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 335
+    },
+    {
+      "seed": 69,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 69,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 69,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 70,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 70,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 70,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 70,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 70,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 71,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 71,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 245
+    },
+    {
+      "seed": 71,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 245
+    },
+    {
+      "seed": 71,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 245
+    },
+    {
+      "seed": 71,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 245
+    },
+    {
+      "seed": 72,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 325
+    },
+    {
+      "seed": 72,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 72,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 72,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 72,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 73,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 73,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 270,
+      "observed_results": 8,
+      "publication_valid": true,
+      "final_draft_makespan": 380
+    },
+    {
+      "seed": 73,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 73,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 73,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 74,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 74,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 74,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 250
+    },
+    {
+      "seed": 74,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 74,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 255
+    },
+    {
+      "seed": 75,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 165,
+      "observed_results": 7,
+      "publication_valid": true,
+      "final_draft_makespan": 350
+    },
+    {
+      "seed": 75,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 210,
+      "observed_results": 7,
+      "publication_valid": true,
+      "final_draft_makespan": 395
+    },
+    {
+      "seed": 75,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 75,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 75,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 76,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 76,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 340
+    },
+    {
+      "seed": 76,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 76,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 76,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 77,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 325
+    },
+    {
+      "seed": 77,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 310
+    },
+    {
+      "seed": 77,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 77,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 77,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 78,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 78,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 78,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 78,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 78,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 79,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 79,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 79,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 79,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 79,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 80,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 80,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 80,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 295
+    },
+    {
+      "seed": 80,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 80,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 81,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 81,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 170,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 81,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 81,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 81,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 82,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 325
+    },
+    {
+      "seed": 82,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 205,
+      "observed_results": 7,
+      "publication_valid": false,
+      "final_draft_makespan": 375
+    },
+    {
+      "seed": 82,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 82,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 82,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 150,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 83,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 83,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 83,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 83,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 83,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 84,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 84,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 320
+    },
+    {
+      "seed": 84,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 84,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 84,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 85,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 85,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 85,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 85,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 85,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 86,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 86,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 86,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 285
+    },
+    {
+      "seed": 86,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 86,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 87,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 87,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 120,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 280
+    },
+    {
+      "seed": 87,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 275
+    },
+    {
+      "seed": 87,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 87,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 88,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": true,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 88,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 88,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 305
+    },
+    {
+      "seed": 88,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 88,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 315
+    },
+    {
+      "seed": 89,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 89,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 140,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 89,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 89,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 89,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 260
+    },
+    {
+      "seed": 90,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 145,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 90,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 130,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 265
+    },
+    {
+      "seed": 90,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 90,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 90,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 135,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 270
+    },
+    {
+      "seed": 91,
+      "policy": "bracket",
+      "status": "completed",
+      "publication_time": 160,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 91,
+      "policy": "degree",
+      "status": "completed",
+      "publication_time": 165,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 300
+    },
+    {
+      "seed": 91,
+      "policy": "uniform",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 91,
+      "policy": "weighted",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    },
+    {
+      "seed": 91,
+      "policy": "risk_per_minute",
+      "status": "completed",
+      "publication_time": 155,
+      "observed_results": 6,
+      "publication_valid": false,
+      "final_draft_makespan": 290
+    }
+  ]
+}
