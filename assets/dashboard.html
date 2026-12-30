@@ -24,7 +24,7 @@
 .dl a:hover{transform:translateY(-3px)}
 .dl a b{float:right}
 .dl .court{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(125deg,#ff9953,#fc6227 55%,#d84212)}
-.court:before{content:'';position:absolute;inset:-40%;background:repeating-linear-gradient(0deg,#78190370 0 4px,transparent 4px 57px),repeating-linear-gradient(90deg,#78190370 0 4px,transparent 4px 57px);transform:perspective(650px) rotateX(30deg) rotateZ(-15deg);filter:blur(2px)}
+.shuttles:before{content:'';position:absolute;inset:-40%;background:repeating-linear-gradient(0deg,#78190370 0 4px,transparent 4px 57px),repeating-linear-gradient(90deg,#78190370 0 4px,transparent 4px 57px);transform:perspective(650px) rotateX(30deg) rotateZ(-15deg);filter:blur(2px)}
 .court .tag{position:absolute;right:16px;top:16px}
 .dl .stat{position:absolute;bottom:18px;left:18px;background:white;border-radius:16px;overflow:hidden;font-size:12px;padding:14px 16px 0;box-shadow:0 8px 20px #68240033}
 .stat b{display:block;font-size:32px;letter-spacing:-.05em}
@@ -42,6 +42,16 @@
 .stButton button[kind=primary]{background:#101116;border-color:#101116}
 @media(max-width:900px){.dl{grid-template-columns:1fr;gap:18px;padding-top:0}.dl article{min-height:340px;padding:14px;grid-template-columns:41% 59%}.dl aside{padding-right:10px}.dl aside span{font-size:12px}.dl a{padding:12px 8px;font-size:11px}.dl .stat{left:10px;bottom:10px}.dl .court i+i{right:52%;top:37%}.dl details:first-of-type{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.dl *{transition:none!important}}
+
+.dl .slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides>div{position:relative;overflow:hidden;flex:0 0 100%;scroll-snap-align:start}
+.dl .venue{background:#123e30 url("VENUE") center/cover}
+.dl .switch{position:absolute;right:14px;bottom:16px;display:flex;gap:6px}
+.dl .switch button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:white;color:#15151a;cursor:pointer;font:22px Arial;transition:background .2s,color .2s}
+.dl .switch button:hover{background:#111;color:white}
+.dl .court :is(.stat,.tag){pointer-events:none}
+@media(max-width:600px){.dl .switch{bottom:auto;top:12px;left:10px;right:auto}.dl .switch button{width:34px;height:34px}.dl .court .tag{top:auto;bottom:10px;right:8px;padding:8px;font-size:11px}}
+@media(max-width:380px){.dl .court .tag{top:55px;bottom:auto}}
 </style>
 <div class="dl">
 <section><small>DrawLock AI</small>
@@ -51,5 +61,25 @@
 <details name="guide"><summary>Schedule repair</summary><div>Mark matches already started, then describe a delay or court closure. Review the revised draft before approving it.</div></details>
 </section>
 <article><aside><small>Badminton</small><span>Times are in minutes from the start of your event.</span><strong>Today’s<br>match<br>plan</strong><a href="#workspace">Schedule <b>↓</b></a></aside>
-<div class="court"><span class="tag">COURTS</span><i></i><i></i><div class="stat">Matches<b>COUNT</b><footer>APPROVED approved</footer></div></div>
+<div class="court"><div class="slides" tabindex="0" role="region" aria-label="Badminton gallery">
+<div class="shuttles" role="img" aria-label="Two feather shuttlecocks"><i></i><i></i></div>
+<div class="venue" role="img" aria-label="Indoor badminton court"></div>
+</div>
+<span class="tag">COURTS</span>
+<div class="switch"><button type="button" aria-label="Previous image">←</button><button type="button" aria-label="Next image">→</button></div><div class="stat">Matches<b>COUNT</b><footer>APPROVED approved</footer></div></div>
 </article></div><div id="workspace" style="scroll-margin-top:64px"></div>
+
+<script>
+(() => {
+  const gallery = document.querySelector('.dl .court');
+  if (!gallery) return;
+  const slides = gallery.querySelector('.slides');
+  // With two looping slides either direction shows the other image.
+  for (const button of gallery.querySelectorAll('.switch button')) {
+    button.onclick = () => slides.scrollTo({
+      left: slides.scrollLeft > slides.clientWidth / 2 ? 0 : slides.clientWidth,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+})();
+</script>

@@ -51,11 +51,12 @@ problem = st.session_state.problem
 court_count = len(problem["courts"])
 hero = (assets / "dashboard.html").read_text()
 st.html(hero.replace("BIRD", "data:image/webp;base64," + b64encode((assets / "shuttle.webp").read_bytes()).decode())
+        .replace("VENUE", "data:image/webp;base64," + b64encode((assets / "court.webp").read_bytes()).decode())
         .replace("REST", str(problem["rest"]))
         .replace("HORIZON", str(problem["horizon"]))
         .replace("COURTS", f"{court_count} court" + ("s" if court_count != 1 else ""))
         .replace("COUNT", str(len(problem["matches"])))
-        .replace("APPROVED", str(len(st.session_state.published))))
+        .replace("APPROVED", str(len(st.session_state.published))), unsafe_allow_javascript=True)
 
 tabs = st.tabs(["Schedule", "Rules assistant", "Model & evaluation"])
 
