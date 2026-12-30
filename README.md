@@ -145,3 +145,14 @@ local source. Three misses remain. The previous cutoff scored 31/40 and 34/40 re
 Unrelated hotel and payment questions still return no citation. These are
 same-document tests, so they measure retrieval recall and citation integrity,
 not answer correctness or performance on unseen rulebooks.
+
+### Latest live Ollama check
+
+`python live_eval.py` was rerun with local `qwen3:8b` after the retrieval change.
+Three of four cases passed. Schedule creation and started-match repair returned
+verified proposals. The unsupported rule abstained. The 21-point scoring
+question failed because the model returned no supported quote, despite the
+answer appearing in the rulebook. See [live_eval_results.json](live_eval_results.json).
+The local CPU model may take several minutes per rule request. This four-case
+smoke test is too small for an accuracy claim. The failure is retained in the
+report for diagnosis.
