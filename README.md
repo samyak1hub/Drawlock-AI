@@ -148,11 +148,11 @@ not answer correctness or performance on unseen rulebooks.
 
 ### Latest live Ollama check
 
-`python live_eval.py` was rerun with local `qwen3:8b` after the retrieval change.
-Three of four cases passed. Schedule creation and started-match repair returned
-verified proposals. The unsupported rule abstained. The 21-point scoring
-question failed because the model returned no supported quote, despite the
-answer appearing in the rulebook. See [live_eval_results.json](live_eval_results.json).
-The local CPU model may take several minutes per rule request. This four-case
-smoke test is too small for an accuracy claim. The failure is retained in the
-report for diagnosis.
+`python live_eval.py` was rerun with local `qwen3:8b` after reducing the
+rule-answer prompt to short excerpts from the retrieved pages. All four smoke
+cases passed. Schedule creation and started-match repair returned verified
+proposals. The scoring question returned the exact source passage with a page 5
+citation, and the unsupported question abstained. The quote is still checked
+against the full PDF page before it is returned. See
+[live_eval_results.json](live_eval_results.json). The CPU model can take several
+minutes per rule request. Four cases are too few for an accuracy claim.

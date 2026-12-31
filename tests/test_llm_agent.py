@@ -17,6 +17,17 @@ def test_rule_answer_has_verified_quote():
     assert out["citations"][0]["page"] == page["page"]
 
 
+def test_focused_evidence_keeps_scoring_rule_and_citation_check():
+    from rules_agent import focused_evidence, retrieve_rules
+    query = "How many points are needed to win a standard game in badminton?"
+    citations = retrieve_rules(query)
+    excerpts = focused_evidence(query, citations)
+    assert sum(len(item["text"]) for item in excerpts) < 1600
+    assert any("21 points" in item["text"] for item in excerpts)
+    assert all(item["text"] in next(c["text"] for c in citations if c["page"] == item["page"])
+               for item in excerpts)
+
+
 def test_hallucinated_citation_is_refused():
     out = natural_request("How does scoring work?", model_call=responses(
         {"action": "rule", "query": "scoring system 21 points"},

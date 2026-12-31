@@ -35,6 +35,23 @@ def retrieve_rules(query, path=BOOK, limit=3):
             for i in ranked if scores[i] > 0.01]
 
 
+def focused_evidence(query, citations, per_page=4):
+    """Short source excerpts for the model. Full pages remain the citation authority."""
+    evidence = []
+    for page_index, citation in enumerate(citations):
+        lines = citation["text"].splitlines(keepends=True)
+        windows = ["".join(lines[i:i + 6]) for i in range(0, len(lines), 3)]
+        if not windows:
+            continue
+        vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
+        matrix = vectorizer.fit_transform(windows)
+        scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
+        ranked = sorted(range(len(windows)), key=lambda i: (-scores[i], i))[:per_page if page_index == 0 else 1]
+        for index in ranked:
+            evidence.append({"page": citation["page"], "text": windows[index][:220]})
+    return evidence
+
+
 class State(TypedDict, total=False):
     action: str
     query: str
@@ -160,7 +177,7 @@ def natural_request(message, *, context=None, model_call=ollama_json):
             citations = result.get("citations", [])
             if not citations:
                 return {"action": "rule", "answer": "I could not find a supporting rule.", "citations": []}
-            evidence = [{"page": c["page"], "text": c["text"]} for c in citations]
+            evidence = focused_evidence(query, citations)
             response = model_call(
                 "Find a passage that directly answers the question. Return valid JSON only "
                 'as {"page": 3, "quote": "exact text from the page"}. '
