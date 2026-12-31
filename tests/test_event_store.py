@@ -36,3 +36,19 @@ def test_started_match_requires_approved_schedule(tmp_path, monkeypatch):
                'matches':[{'id':'m1','players':['A','B'],'duration':30}]}
     with pytest.raises(ValueError, match='approved'):
         save_snapshot('Invalid', problem, [], ['m1'])
+
+
+def test_backup_round_trip_and_validation():
+    from event_store import parse_backup
+    problem = {'courts':['A'], 'rest':10, 'horizon':120,
+               'matches':[{'id':'m1','players':['A','B'],'duration':30}]}
+    published = schedule(problem)['matches']
+    event = {'version':1, 'problem':problem, 'published':published, 'started':['m1']}
+    assert parse_backup(json.dumps(event).encode()) == event
+    for invalid in (b'{', b'[]', b'\xff', json.dumps(dict(event, version=True)).encode(),
+                    json.dumps(dict(event, started=['missing'])).encode(), b' ' * (2*1024*1024+1)):
+        with pytest.raises(ValueError):
+            parse_backup(invalid)
+    corrupted = dict(event, published=[dict(published[0], end=31)])
+    with pytest.raises(ValueError, match='verification'):
+        parse_backup(json.dumps(corrupted).encode())

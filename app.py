@@ -10,7 +10,7 @@ import streamlit as st
 from scheduler import schedule
 from verifier import verify_schedule
 from rules_agent import natural_agent
-from event_store import list_snapshots, load_snapshot, save_snapshot
+from event_store import list_snapshots, load_snapshot, parse_backup, save_snapshot
 
 st.set_page_config(page_title="DrawLock AI", page_icon="🏸", layout="wide")
 
@@ -102,6 +102,20 @@ with tabs[0]:
                   "published": st.session_state.published, "started": st.session_state.started}
         st.download_button("Download current event JSON", json.dumps(export, indent=2),
                            file_name="drawlock-tournament.json", mime="application/json")
+        uploaded = st.file_uploader("Restore event JSON", type=["json"], help="Choose a previously downloaded DrawLock event.")
+        if uploaded is not None:
+            st.caption("Restoring replaces the current session. Save a snapshot first if you need to keep it.")
+            if st.button("Restore uploaded event"):
+                try:
+                    restored = parse_backup(uploaded.getvalue())
+                    st.session_state.problem = restored["problem"]
+                    st.session_state.published = restored["published"]
+                    st.session_state.started = restored["started"]
+                    st.session_state.pending = None
+                    invalidate_forecast()
+                    st.rerun()
+                except (ValueError, RuntimeError, OverflowError) as exc:
+                    st.error(f"Could not restore event: {exc}")
     with st.form("setup"):
         c1, c2, c3 = st.columns(3)
         courts = c1.text_input("Courts, comma-separated", value=", ".join(problem["courts"]))

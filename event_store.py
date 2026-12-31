@@ -11,6 +11,7 @@ from scheduler import schedule
 from verifier import verify_schedule
 
 DEFAULT_DB = Path(__file__).with_name('tournaments.sqlite3')
+MAX_BACKUP_BYTES = 2 * 1024 * 1024
 
 
 def database_path():
@@ -40,6 +41,22 @@ def validate_state(problem, published, started):
         raise ValueError('Started matches need an approved schedule')
 
 
+def parse_backup(data):
+    """Validate an exported event before allowing it into the current session."""
+    if not isinstance(data, bytes) or len(data) > MAX_BACKUP_BYTES:
+        raise ValueError('Backup must be a JSON file no larger than 2 MB')
+    try:
+        state = json.loads(data.decode('utf-8'))
+        if not isinstance(state, dict) or set(state) != {'version', 'problem', 'published', 'started'}:
+            raise ValueError('Backup must contain version, problem, published and started')
+        if type(state['version']) is not int or state['version'] != 1:
+            raise ValueError('Unsupported backup version')
+        validate_state(state['problem'], state['published'], state['started'])
+    except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f'Invalid backup: {exc}') from exc
+    return deepcopy(state)
+
+
 def save_snapshot(name, problem, published, started):
     if not isinstance(name, str) or not name.strip() or len(name.strip()) > 80:
         raise ValueError('Name must contain 1 to 80 characters')
@@ -63,8 +80,4 @@ def load_snapshot(identifier):
         row = connection.execute('SELECT state FROM snapshots WHERE id = ?', (identifier,)).fetchone()
     if row is None:
         raise ValueError('Saved tournament not found')
-    state = json.loads(row[0])
-    if state.get('version') != 1:
-        raise ValueError('Unsupported snapshot version')
-    validate_state(state['problem'], state['published'], state['started'])
-    return state
+    return parse_backup(row[0].encode('utf-8'))
