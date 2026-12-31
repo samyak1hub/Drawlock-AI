@@ -37,3 +37,23 @@ def test_reject_duplicate_player():
     draw['semifinals']['MS'][1]['side_a'] = [' ALEX ']
     with pytest.raises(ValueError, match='Duplicate'):
         ml.prepare(draw, {}, None)
+
+
+def test_known_round_forecasts_and_schedule(monkeypatch):
+    from verifier import verify_schedule
+    history = pd.DataFrame([
+        dict(date=day, discipline='MS', side_a='alex', side_b='ben', a_won=won,
+             elo_gap=gap, split='train')
+        for day, won, gap in [('2021-01-01', 1, 0), ('2021-01-02', 0, -30)]])
+    draw = json.loads((ml.ROOT / 'example_known_draw.json').read_text())
+    def predict(inputs):
+        assert inputs['round'].tolist() == ['QF', 'R16']
+        return pd.DataFrame({'p50_minutes': [30, 40], 'p80_minutes': [45.1, 55.1]}, index=inputs.index)
+    monkeypatch.setattr(historical_replay, 'predict_duration', predict)
+    result = ml.plan_known(draw, history)
+    assert [m['duration'] for m in result['semifinal_problem']['matches']] == [46, 56]
+    assert not verify_schedule(result['semifinal_problem'], result['semifinal_draft']['matches'])
+    assert ('XD', 'alex') in result['cold_starts']
+    draw['matches'][0]['round'] = 'Unknown'
+    with pytest.raises(ValueError, match='Unsupported'):
+        ml.plan_known(draw, history)

@@ -28,6 +28,51 @@ def fit_winner(history):
     return LogisticRegression().fit(train[['elo_gap']], train.a_won)
 
 
+def plan_known(draw, history):
+    """Forecast and schedule matches whose participants are already known."""
+    if set(draw) != {'date', 'courts', 'rest', 'horizon', 'matches'}:
+        raise ValueError('Expected date, courts, rest, horizon and matches')
+    day = date.fromisoformat(draw['date']).isoformat()
+    if day < '2025-01-01':
+        raise ValueError('Use a date after model calibration in 2024')
+    if not isinstance(draw['matches'], list) or not draw['matches']:
+        raise ValueError('Provide at least one match')
+    ratings, feeders, features, cold = ratings_before(history, day), {}, {}, set()
+    for match in draw['matches']:
+        key = match['id']
+        discipline, round_name = match['discipline'], match['round']
+        if not isinstance(key, str) or not key.strip() or key in feeders:
+            raise ValueError('Match IDs must be unique nonempty strings')
+        if discipline not in ('MS', 'WS', 'MD', 'WD', 'XD') or round_name not in ('R32', 'R16', 'QF', 'SF', 'Final'):
+            raise ValueError('Unsupported discipline or round')
+        size = 1 if discipline.endswith('S') else 2
+        teams, strengths = {}, []
+        for side in ('side_a', 'side_b'):
+            names = match[side]
+            if not isinstance(names, list) or len(names) != size:
+                raise ValueError(f'Incorrect team size for {key}')
+            if any(not isinstance(n, str) or not n.strip() or '|' in n for n in names):
+                raise ValueError('Use nonempty individual player names')
+            team = [' '.join(n.lower().split()) for n in names]
+            teams[side] = team
+            for player in team:
+                if (discipline, player) not in ratings:
+                    cold.add((discipline, player))
+            strengths.append(sum(ratings.get((discipline, p), 1500.) for p in team) / size)
+        if len(set(teams['side_a'] + teams['side_b'])) != 2 * size:
+            raise ValueError(f'Duplicate player in {key}')
+        feeders[key] = teams
+        features[key] = dict(discipline=discipline, round=round_name, elo_gap=strengths[0] - strengths[1])
+    fixture = forecast_fixture({'feeders': feeders}, features, fit_winner(history), include_details=True)
+    problem = {key: draw[key] for key in ('courts', 'rest', 'horizon')}
+    problem['matches'] = [dict(id=key, players=m['side_a'] + m['side_b'], duration=m['planned_duration'])
+                          for key, m in fixture['feeders'].items()]
+    draft = schedule(problem)
+    return dict(policy='known participants', fixture=fixture, cold_starts=sorted(cold),
+                semifinal_problem=problem, semifinal_draft=draft,
+                history_through=history.loc[history.date < day, 'date'].max())
+
+
 def prepare(draw, ratings, model):
     feeders, features, cold = {}, {}, set()
     finals = {}
@@ -110,5 +155,12 @@ if __name__ == '__main__':
     parser.add_argument('draw', type=argparse.FileType('r'))
     parser.add_argument('--weighted', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(plan(json.load(args.draw), pd.read_csv(ROOT / 'matches.csv'),
-                          weighted=args.weighted), indent=2))
+    draw = json.load(args.draw)
+    history = pd.read_csv(ROOT / 'matches.csv')
+    if 'matches' in draw:
+        if args.weighted:
+            parser.error('--weighted is only available for semifinal feeders')
+        result = plan_known(draw, history)
+    else:
+        result = plan(draw, history, weighted=args.weighted)
+    print(json.dumps(result, indent=2))

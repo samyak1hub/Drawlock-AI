@@ -242,31 +242,34 @@ with tabs[2]:
     columns[2].metric("Winner log loss", f"{results['winner']['logistic_elo']['log_loss']:.3f}")
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
     st.divider()
-    st.subheader("Forecast a new semifinal draw")
-    st.caption("Enter two semifinals per discipline. The duration model supplies P80 allowances and the winner model supplies probabilities. Uniform feeder ordering is the default because winner weighting has not shown a historical scheduling gain.")
-    draw_text = st.text_area("Tournament draw JSON", value=Path(__file__).with_name("example_draw.json").read_text(), height=260)
-    use_weighting = st.checkbox("Experiment with winner-weighted feeder ordering")
+    st.subheader("Forecast a tournament draw")
+    mode = st.radio("Draw type", ["Semifinal feeders", "Known participants"], horizontal=True)
+    st.caption("Known participants supports R32, R16, QF, SF and Final. All entered matches are scheduled on one shared timeline without bracket advancement. Semifinal feeders require two matches per discipline and support feeder ordering.")
+    draw_file = "example_draw.json" if mode == "Semifinal feeders" else "example_known_draw.json"
+    draw_text = st.text_area("Tournament draw JSON", value=Path(__file__).with_name(draw_file).read_text(), height=260, key="draw_" + mode)
+    use_weighting = st.checkbox("Experiment with winner-weighted feeder ordering") if mode == "Semifinal feeders" else False
     if st.button("Forecast and verify semifinals"):
         try:
             import tournament_ml
             draw = json.loads(draw_text)
             history = pd.read_csv(Path(__file__).with_name("matches.csv"))
-            forecast = tournament_ml.plan(draw, history, weighted=use_weighting)
+            forecast = (tournament_ml.plan(draw, history, weighted=use_weighting)
+                        if mode == "Semifinal feeders" else tournament_ml.plan_known(draw, history))
             if forecast["semifinal_draft"]["status"] not in ("OPTIMAL", "FEASIBLE"):
                 raise ValueError(f"No feasible semifinal draft: {forecast['semifinal_draft']['status']}")
             violations = verify_schedule(forecast["semifinal_problem"], forecast["semifinal_draft"]["matches"])
             if violations:
                 raise ValueError(f"Draft failed verification: {violations}")
-            st.session_state.ml_forecast = {"draw_text": draw_text, "weighting": use_weighting,
+            st.session_state.ml_forecast = {"draw_text": draw_text, "weighting": use_weighting, "mode": mode,
                                             "published": deepcopy(st.session_state.published),
                                             "problem": deepcopy(st.session_state.problem), "data": forecast}
         except (ValueError, KeyError, FileNotFoundError, OSError, TypeError) as exc:
             st.session_state.pop("ml_forecast", None)
             st.error(f"Forecast unavailable: {exc}")
     forecast_record = st.session_state.get("ml_forecast")
-    if forecast_record and forecast_record["draw_text"] == draw_text and forecast_record["weighting"] == use_weighting:
+    if forecast_record and forecast_record["draw_text"] == draw_text and forecast_record["weighting"] == use_weighting and forecast_record.get("mode") == mode:
         forecast = forecast_record["data"]
-        st.caption(f"Historical results available through {forecast['history_through']}. Unseen players use 1500 Elo. These are estimates for semifinals only.")
+        st.caption(f"Historical results available through {forecast['history_through']}. Unseen players use 1500 Elo. These are estimates for the entered matches.")
         if forecast["cold_starts"]:
             st.warning("No prior rating for " + ", ".join(f"{discipline}: {player}" for discipline, player in forecast["cold_starts"]))
         rows = [{"Match": key, "First team win probability": round(match["probability_a"], 3),

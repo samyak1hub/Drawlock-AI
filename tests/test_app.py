@@ -171,3 +171,16 @@ def test_reopening_snapshot_clears_stale_forecast(tmp_path, monkeypatch):
     button(app, 'Open snapshot').click().run()
     assert 'ml_forecast' not in app.session_state
     assert not any(b.label == 'Use forecast as draft' for b in app.button)
+
+
+def test_known_round_forecast_review_and_approval():
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    next(r for r in app.radio if r.label == 'Draw type').set_value('Known participants').run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    assert not app.exception
+    forecast = app.session_state['ml_forecast']['data']
+    assert {m['id'] for m in forecast['semifinal_problem']['matches']} == {'QF1', 'R16-1'}
+    button(app, 'Use forecast as draft').click().run()
+    assert not app.session_state['published']
+    button(app, 'Approve draft').click().run()
+    assert {m['id'] for m in app.session_state['published']} == {'QF1', 'R16-1'}

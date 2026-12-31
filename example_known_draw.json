@@ -1,0 +1,7 @@
+{
+  "date": "2026-07-12", "courts": ["A", "B"], "rest": 60, "horizon": 480,
+  "matches": [
+    {"id": "QF1", "discipline": "MS", "round": "QF", "side_a": ["Viktor Axelsen"], "side_b": ["Alex"]},
+    {"id": "R16-1", "discipline": "XD", "round": "R16", "side_a": ["Alex", "Kim"], "side_b": ["Tom", "Eva"]}
+  ]
+}

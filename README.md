@@ -171,3 +171,7 @@ The two failed cases passed on separate live retests. See
 [live_extra_results.json](live_extra_results.json) for the latest response to
 each of the four cases. This is a small, development-guided set, not an
 independent estimate of model accuracy.
+
+### Known-participant forecasts
+
+Use the Known participants option in the model tab or run `python tournament_ml.py example_known_draw.json`. Enter named teams, a discipline and one of R32, R16, QF, SF or Final for each match. The model calculates pre-match Elo and duration forecasts, and the scheduler produces a draft for review. All entered matches share one event timeline. Unknown future opponents and automatic bracket progression are not modeled. Feeder ordering remains available in the separate semifinal feeder mode.
