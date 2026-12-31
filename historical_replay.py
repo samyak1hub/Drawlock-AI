@@ -14,7 +14,7 @@ from workflow import simulate_event
 ROOT = Path(__file__).resolve().parent
 
 
-def forecast_fixture(fixture, features, winner_model):
+def forecast_fixture(fixture, features, winner_model, *, include_details=False):
     """Populate a copy of the fixture from pre-match feeder features only."""
     ids = list(fixture["feeders"])
     inputs = pd.DataFrame.from_dict(features, orient="index").loc[ids]
@@ -25,6 +25,10 @@ def forecast_fixture(fixture, features, winner_model):
                   planned_duration=max(1, math.ceil(durations.at[key, "p80_minutes"])))
         for key, probability in zip(ids, probabilities)
     }
+    if include_details:
+        for key in ids:
+            feeders[key]['median_duration'] = float(durations.at[key, 'p50_minutes'])
+            feeders[key]['elo_gap'] = float(inputs.at[key, 'elo_gap'])
     return dict(fixture, feeders=feeders)
 
 

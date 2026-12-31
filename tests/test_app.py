@@ -104,6 +104,10 @@ def test_ml_forecast_can_be_reviewed_and_approved():
     assert forecast['semifinal_draft']['status'] in ('OPTIMAL', 'FEASIBLE')
     assert all(0 <= feeder['probability_a'] <= 1 for feeder in forecast['fixture']['feeders'].values())
     assert all(feeder['planned_duration'] > 0 for feeder in forecast['fixture']['feeders'].values())
+    forecast_tables = [table.value for table in app.dataframe if 'Median duration (min)' in table.value.columns]
+    assert len(forecast_tables) == 1
+    assert 'Elo difference (first − second)' in forecast_tables[0].columns
+    assert all(forecast_tables[0]['Median duration (min)'] <= forecast_tables[0]['P80 duration (min)'])
     assert app.session_state['pending'] is None
     button(app, 'Use forecast as draft').click().run()
     assert app.session_state['pending']['matches'] == forecast['semifinal_draft']['matches']

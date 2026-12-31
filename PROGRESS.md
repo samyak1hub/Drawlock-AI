@@ -7,7 +7,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 - Verified OR-Tools scheduling and repair with an independent verifier.
 - Feeder ordering with uniform, probability weighted, degree and expected conflict reduction per predicted minute policies. The duration-aware policy remains experimental.
-- Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts are available in the Streamlit model tab as reviewed semifinal drafts. The manual match editor does not populate ML fields automatically.
+- Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts are available in the Streamlit model tab as reviewed semifinal drafts, showing median and P80 durations, Elo differences, probabilities and cold starts. The manual match editor does not populate ML fields automatically.
 - Local BWF rulebook retrieval, a LangGraph agent and local Ollama integration.
 - A Streamlit dashboard with the shuttle and court carousel, setup editor, schedule approval, rules assistant, local SQLite snapshots and JSON backup download and restore. Forecasts are cleared when reopening or changing a tournament, and setup replacement is blocked while matches are marked started.
 
@@ -23,7 +23,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 ## Remaining work
 
 1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
-2. Add clearer forecast uncertainty and integrate predictions into the editable match workflow where useful.
+2. Extend forecasts to additional rounds and integrate predictions into the editable match workflow where useful.
 3. Add authenticated shared storage and automated backup if the app is deployed beyond a single organizer.
 4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.
 5. Revisit UI polish when requested.

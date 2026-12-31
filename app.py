@@ -270,9 +270,12 @@ with tabs[2]:
         if forecast["cold_starts"]:
             st.warning("No prior rating for " + ", ".join(f"{discipline}: {player}" for discipline, player in forecast["cold_starts"]))
         rows = [{"Match": key, "First team win probability": round(match["probability_a"], 3),
+                 "Elo difference (first − second)": round(match["elo_gap"]),
+                 "Median duration (min)": round(match["median_duration"], 1),
                  "P80 duration (min)": match["planned_duration"]}
                 for key, match in forecast["fixture"]["feeders"].items()]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        st.caption("Median is the model's halfway duration estimate. P80 is the planning allowance, rounded up; it is not a guaranteed upper limit. Elo compares the first team with the second and is discipline-specific. Missing player history uses 1500 Elo.")
         show_schedule(forecast["semifinal_draft"]["matches"])
         if st.session_state.published:
             st.warning("Approving this new draw will replace the current approved schedule. Save a snapshot first if needed.")

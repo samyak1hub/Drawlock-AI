@@ -64,7 +64,7 @@ def prepare(draw, ratings, model):
         raise ValueError('Empty draw')
     fixture = {k: draw[k] for k in ('courts', 'rest', 'horizon')}
     fixture.update(feeders=feeders, finals=finals)
-    fixture = forecast_fixture(fixture, features, model)
+    fixture = forecast_fixture(fixture, features, model, include_details=True)
     for final in finals.values():
         # Finalists are unknown. Use the larger of their two feeder allowances.
         final['duration'] = max(fixture['feeders'][k]['planned_duration'] for k in final['feeders'])

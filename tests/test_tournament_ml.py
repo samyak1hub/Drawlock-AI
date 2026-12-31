@@ -17,13 +17,15 @@ def test_automatic_draft(monkeypatch):
 
     def predict(inputs):
         assert set(inputs) == {'discipline', 'round', 'elo_gap'}
-        return pd.DataFrame({'p80_minutes': 43.1}, index=inputs.index)
+        return pd.DataFrame({'p50_minutes': 32.0, 'p80_minutes': 43.1}, index=inputs.index)
 
     monkeypatch.setattr(historical_replay, 'predict_duration', predict)
     result = ml.plan(draw, history)
     assert result == ml.plan(draw, history.iloc[:2])
     assert ('XD', 'alex') in result['cold_starts']
     assert ('MS', 'alex') not in result['cold_starts']
+    assert all(m['median_duration'] == 32.0 and isinstance(m['elo_gap'], float)
+               for m in result['fixture']['feeders'].values())
     draft = result['semifinal_draft']
     assert draft['status'] == 'OPTIMAL'
     assert all(m['end'] - m['start'] == 44 for m in draft['matches'])
