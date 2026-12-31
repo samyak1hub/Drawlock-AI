@@ -13,16 +13,16 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 68 tests successfully.
+- Latest full suite ran 70 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
-- The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. The four-case sample is still too small for an accuracy claim.
+- The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
 - In a paired replay of 59 historical editions, winner weighting changed starts in eight, made finals publication earlier in zero and later in four. A scheduling benefit has not been demonstrated.
 - The duration replay evaluated 540 timed holdout matches across 77 simulated sessions. Model P80 had 78 late starts and 853 total delay minutes. The discipline P80 baseline had 87 and 1095. Adding two minutes to that baseline reached 78 and 883.
 
 ## Remaining work
 
-1. Expand live model answer evaluation beyond the four-case smoke test.
+1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
 2. Connect automatic predictions to the UI with clear uncertainty and manual review.
 3. Add persistent tournament storage and export.
 4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.

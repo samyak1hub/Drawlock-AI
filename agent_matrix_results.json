@@ -64,121 +64,121 @@
       "error": ""
     },
     {
-      "case": "repair started duration 45",
+      "case": "Match m1 has started and its new duration is 45 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 46",
+      "case": "Match m1 has started and its new duration is 46 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 47",
+      "case": "Match m1 has started and its new duration is 47 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 48",
+      "case": "Match m1 has started and its new duration is 48 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 49",
+      "case": "Match m1 has started and its new duration is 49 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 50",
+      "case": "Match m1 has started and its new duration is 50 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 51",
+      "case": "Match m1 has started and its new duration is 51 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 52",
+      "case": "Match m1 has started and its new duration is 52 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 53",
+      "case": "Match m1 has started and its new duration is 53 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "repair started duration 54",
+      "case": "Match m1 has started and its new duration is 54 minutes. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 0",
+      "case": "Court B is closed from minute 0 to minute 10. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 1",
+      "case": "Court B is closed from minute 5 to minute 15. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 2",
+      "case": "Court B is closed from minute 10 to minute 20. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 3",
+      "case": "Court B is closed from minute 15 to minute 25. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 4",
+      "case": "Court B is closed from minute 20 to minute 30. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 5",
+      "case": "Court B is closed from minute 25 to minute 35. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 6",
+      "case": "Court B is closed from minute 30 to minute 40. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 7",
+      "case": "Court B is closed from minute 35 to minute 45. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 8",
+      "case": "Court B is closed from minute 40 to minute 50. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
     },
     {
-      "case": "closure 9",
+      "case": "Court B is closed from minute 45 to minute 55. Repair the schedule.",
       "passed": true,
       "action": "repair",
       "error": ""
@@ -186,20 +186,20 @@
     {
       "case": "invalid decision 0",
       "passed": true,
-      "action": null,
-      "error": "Unable to process request: Unknown match."
+      "action": "clarify",
+      "error": ""
     },
     {
       "case": "invalid decision 1",
       "passed": true,
-      "action": "repair",
-      "error": "m1.duration must be an integer >= 1"
+      "action": "clarify",
+      "error": ""
     },
     {
       "case": "invalid decision 2",
       "passed": true,
-      "action": "repair",
-      "error": "m1.duration must be an integer >= 1"
+      "action": "clarify",
+      "error": ""
     },
     {
       "case": "invalid decision 3",
@@ -210,14 +210,14 @@
     {
       "case": "invalid decision 4",
       "passed": true,
-      "action": "repair",
-      "error": "closure has an unknown court"
+      "action": "clarify",
+      "error": ""
     },
     {
       "case": "invalid decision 5",
       "passed": true,
-      "action": "repair",
-      "error": "closure must have start < end <= horizon"
+      "action": "clarify",
+      "error": ""
     },
     {
       "case": "invalid decision 6",

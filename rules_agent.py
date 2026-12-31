@@ -22,13 +22,14 @@ def retrieve_rules(query, path=BOOK, limit=3):
         pages = [page.get_text().strip() for page in document]
     if not query.strip() or not any(page.strip() for page in pages):
         return []
+    search_query = re.sub(r"\bstandard\b", "", query, flags=re.I)
     vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
     matrix = vectorizer.fit_transform(pages)
     general = {"badminton", "player", "players", "match", "matches", "court", "courts", "shuttle", "shuttlecock", "shuttlecocks", "rule", "rules", "law", "laws"}
     specific = set(re.findall(r"\b[a-zA-Z]{3,}\b", query.lower())) - general
     if not specific.intersection(vectorizer.vocabulary_):
         return []
-    scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
+    scores = (matrix @ vectorizer.transform([search_query]).T).toarray().ravel()
     ranked = sorted(range(len(scores)), key=lambda i: -scores[i])[:limit]
     return [{"title": "BWF Laws of Badminton, 26 April 2025 V5.0",
              "page": i + 1, "url": SOURCE, "text": pages[i], "score": float(scores[i])}
@@ -45,7 +46,8 @@ def focused_evidence(query, citations, per_page=4):
             continue
         vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
         matrix = vectorizer.fit_transform(windows)
-        scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
+        search_query = re.sub(r"\bstandard\b", "", query, flags=re.I)
+        scores = (matrix @ vectorizer.transform([search_query]).T).toarray().ravel()
         ranked = sorted(range(len(windows)), key=lambda i: (-scores[i], i))[:per_page if page_index == 0 else 1]
         for index in ranked:
             evidence.append({"page": citation["page"], "text": windows[index][:220]})
@@ -201,6 +203,8 @@ def natural_request(message, *, context=None, model_call=ollama_json):
             if match is None:
                 return {"action": "rule", "answer": "I could not find a supported answer.", "citations": []}
             exact_quote = match.group()
+            if any(phrase in query.lower() for phrase in ("how many", "how long", "how high")) and not re.search(r"\d", exact_quote):
+                return {"action": "rule", "answer": "I could not find a supported answer.", "citations": []}
             return {"action": "rule", "answer": exact_quote.strip(), "citations": [
                 {"title": source["title"], "page": page, "url": source["url"], "quote": exact_quote}]}
         if action not in ("schedule", "repair"):
@@ -217,10 +221,23 @@ def natural_request(message, *, context=None, model_call=ollama_json):
             if change.get("kind") == "closure":
                 if set(change) != {"kind", "court", "start", "end"}:
                     raise ValueError("Invalid closure.")
+                import re
+                explicit_numbers = {int(x) for x in re.findall(r"(?<!\w)\d+(?!\w)", message)}
+                if (not isinstance(change["court"], str)
+                    or not re.search(r"(?<!\w)" + re.escape(change["court"]) + r"(?!\w)", message, re.I)
+                    or type(change["start"]) is not int or type(change["end"]) is not int
+                    or change["start"] not in explicit_numbers or change["end"] not in explicit_numbers):
+                    return {"action": "clarify", "question": "Which court is closed, and what are its start and end times in minutes?"}
                 problem.setdefault("closures", []).append({k: change[k] for k in ("court", "start", "end")})
             elif change.get("kind") == "duration":
                 if set(change) != {"kind", "id", "duration"}:
                     raise ValueError("Invalid duration change.")
+                import re
+                if (not isinstance(change["id"], str)
+                    or not re.search(r"(?<!\w)" + re.escape(change["id"]) + r"(?!\w)", message, re.I)
+                    or type(change["duration"]) is not int
+                    or change["duration"] not in {int(x) for x in re.findall(r"(?<!\w)\d+(?!\w)", message)}):
+                    return {"action": "clarify", "question": "Which match changed, and what is its new duration in minutes?"}
                 matches = [match for match in problem.get("matches", []) if match["id"] == change["id"]]
                 if len(matches) != 1:
                     raise ValueError("Unknown match.")

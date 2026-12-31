@@ -1,0 +1,27 @@
+{
+  "passed": 1,
+  "total": 1,
+  "cases": [
+    {
+      "case": "rule_service",
+      "prompt": "How high can the shuttle be when struck during a standard service?",
+      "checks": {
+        "expected_answer": true,
+        "exact_source_quote": true
+      },
+      "passed": true,
+      "response": {
+        "action": "rule",
+        "answer": "the whole shuttle shall be below 1.15 metres from the surface of the \ncourt at the instant of being hit by the server\u2019s racket;",
+        "citations": [
+          {
+            "title": "BWF Laws of Badminton, 26 April 2025 V5.0",
+            "page": 6,
+            "url": "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%2026%20April%202025%20V5.0%20(2)%20.pdf",
+            "quote": "the whole shuttle shall be below 1.15 metres from the surface of the \ncourt at the instant of being hit by the server\u2019s racket;"
+          }
+        ]
+      }
+    }
+  ]
+}

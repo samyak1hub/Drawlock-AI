@@ -1,0 +1,32 @@
+{
+  "passed": 1,
+  "total": 2,
+  "cases": [
+    {
+      "case": "rule_service",
+      "prompt": "How high can the shuttle be when struck during a standard service?",
+      "checks": {
+        "expected_answer": false,
+        "exact_source_quote": false
+      },
+      "passed": false,
+      "response": {
+        "action": "rule",
+        "answer": "I could not find a supported answer.",
+        "citations": []
+      }
+    },
+    {
+      "case": "clarify_closure",
+      "prompt": "A court is closed. Repair my published schedule.",
+      "checks": {
+        "clarifies_without_proposal": true
+      },
+      "passed": true,
+      "response": {
+        "action": "clarify",
+        "question": "Which court is closed, and what are its start and end times in minutes?"
+      }
+    }
+  ]
+}

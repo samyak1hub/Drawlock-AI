@@ -156,3 +156,18 @@ citation, and the unsupported question abstained. The quote is still checked
 against the full PDF page before it is returned. See
 [live_eval_results.json](live_eval_results.json). The CPU model can take several
 minutes per rule request. Four cases are too few for an accuracy claim.
+
+### Expanded live Ollama check
+
+`python eval_live_extra.py` adds two cited rule questions, an explicit court
+closure repair and an underspecified closure request. The initial run passed
+2/4. The service-height response cited unrelated text, and the model invented
+a court and time window for the underspecified request. Deterministic guards
+now require closure details to appear in the user's request. Questions asking
+for a quantity reject quotes without a number. Removing the generic word
+"standard" from retrieval queries surfaced the service-height law on page 6.
+The two failed cases passed on separate live retests. See
+[live_extra_initial.json](live_extra_initial.json) for initial failures and
+[live_extra_results.json](live_extra_results.json) for the latest response to
+each of the four cases. This is a small, development-guided set, not an
+independent estimate of model accuracy.

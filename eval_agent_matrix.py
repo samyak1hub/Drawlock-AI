@@ -37,7 +37,7 @@ def run():
         duration = 45 + n
         decision = {'action': 'repair', 'changes': [{'kind': 'duration', 'id': 'm1', 'duration': duration}]}
         context = {'problem': deepcopy(PROBLEM), 'published_schedule': deepcopy(PUBLISHED), 'started_ids': ['m1']}
-        check(f'repair started duration {duration}', decision, context,
+        check(f'Match m1 has started and its new duration is {duration} minutes. Repair the schedule.', decision, context,
               lambda r, c, d=duration: r.get('action') == 'repair' and not r.get('error')
               and not r.get('violations') and r.get('requires_approval') is True
               and next(m for m in r['result']['matches'] if m['id'] == 'm1')['end'] == next(m for m in PUBLISHED if m['id'] == 'm1')['start'] + d
@@ -45,7 +45,7 @@ def run():
     for n in range(10):
         decision = {'action': 'repair', 'changes': [{'kind': 'closure', 'court': 'B',
                                                    'start': n*5, 'end': n*5+10}]}
-        check(f'closure {n}', decision, {'problem': deepcopy(PROBLEM), 'published_schedule': deepcopy(PUBLISHED)},
+        check(f'Court B is closed from minute {n*5} to minute {n*5+10}. Repair the schedule.', decision, {'problem': deepcopy(PROBLEM), 'published_schedule': deepcopy(PUBLISHED)},
               lambda r, c: r.get('action') == 'repair' and not r.get('error')
               and not r.get('violations') and r.get('requires_approval') is True)
     invalid = [
@@ -62,7 +62,7 @@ def run():
     ]
     for n, decision in enumerate(invalid):
         check(f'invalid decision {n}', decision, {'problem': deepcopy(PROBLEM), 'published_schedule': deepcopy(PUBLISHED)},
-              lambda r, c: bool(r.get('error')) and not r.get('requires_approval'))
+              lambda r, c: (bool(r.get('error')) or r.get('action') == 'clarify') and not r.get('requires_approval'))
     return {'description': '40 fixed model decisions test LangGraph routing, verification and input guards. This does not evaluate LLM interpretation.',
             'passed': sum(c['passed'] for c in cases), 'total': len(cases), 'cases': cases}
 

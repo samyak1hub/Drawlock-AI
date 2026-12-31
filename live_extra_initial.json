@@ -1,0 +1,133 @@
+{
+  "passed": 2,
+  "total": 4,
+  "cases": [
+    {
+      "case": "rule_interval",
+      "prompt": "How long is the interval when the leading score reaches 11 points?",
+      "checks": {
+        "expected_answer": true,
+        "exact_source_quote": true
+      },
+      "passed": true,
+      "response": {
+        "action": "rule",
+        "answer": "not exceeding 60 seconds during each game when the leading score \nreaches 11 points, except Handicap matches (BWF Statutes, Section \n4.1.3)",
+        "citations": [
+          {
+            "title": "BWF Laws of Badminton, 26 April 2025 V5.0",
+            "page": 10,
+            "url": "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%2026%20April%202025%20V5.0%20(2)%20.pdf",
+            "quote": "not exceeding 60 seconds during each game when the leading score \nreaches 11 points, except Handicap matches (BWF Statutes, Section \n4.1.3)"
+          }
+        ]
+      }
+    },
+    {
+      "case": "rule_service",
+      "prompt": "How high can the shuttle be when struck during a standard service?",
+      "checks": {
+        "expected_answer": false,
+        "exact_source_quote": true
+      },
+      "passed": false,
+      "response": {
+        "action": "rule",
+        "answer": "due to either altitude or climate make the standard shuttle unsuitable.",
+        "citations": [
+          {
+            "title": "BWF Laws of Badminton, 26 April 2025 V5.0",
+            "page": 3,
+            "url": "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%2026%20April%202025%20V5.0%20(2)%20.pdf",
+            "quote": "due to either altitude or climate make the standard shuttle unsuitable."
+          }
+        ]
+      }
+    },
+    {
+      "case": "repair_closure",
+      "prompt": "Court B is closed from minute 90 to minute 140. Repair the published schedule.",
+      "checks": {
+        "explicit_closure": true,
+        "verified_proposal": true
+      },
+      "passed": true,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "B",
+            "start": 90,
+            "end": 140
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "A",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "m2",
+              "court": "A",
+              "start": 100,
+              "end": 130
+            }
+          ],
+          "makespan": 130,
+          "changed_matches": 1,
+          "best_bound": 431.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      }
+    },
+    {
+      "case": "clarify_closure",
+      "prompt": "A court is closed. Repair my published schedule.",
+      "checks": {
+        "clarifies_without_proposal": false
+      },
+      "passed": false,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "A",
+            "start": 90,
+            "end": 120
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "A",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 100,
+              "end": 130
+            }
+          ],
+          "makespan": 130,
+          "changed_matches": 0,
+          "best_bound": 130.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      }
+    }
+  ]
+}

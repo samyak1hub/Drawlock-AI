@@ -82,3 +82,25 @@ def test_quote_with_changed_number_is_refused():
         {"action": "rule", "query": query},
         {"page": page["page"], "quote": "A game shall be won by the side which first scores 25 points"}))
     assert result["citations"] == []
+
+
+def test_numeric_question_refuses_unrelated_source_quote():
+    from rules_agent import retrieve_rules
+    query = "How high can the shuttle be when struck during a standard service?"
+    page = next(p for p in retrieve_rules(query) if p["page"] == 6)
+    quote = "the server and the receiver shall stand within diagonally opposite service courts"
+    result = natural_request(query, model_call=responses(
+        {"action": "rule", "query": query}, {"page": page["page"], "quote": quote}))
+    assert result["citations"] == []
+
+
+def test_model_cannot_invent_court_closure():
+    context = {"problem": {"courts": ["A"], "rest": 60, "horizon": 200,
+                           "matches": [{"id": "m1", "players": ["p"], "duration": 30}]},
+               "published_schedule": [{"id": "m1", "court": "A", "start": 0, "end": 30}]}
+    result = natural_request("A court is closed. Repair the schedule.", context=context,
+        model_call=responses({"action": "repair", "changes": [
+            {"kind": "closure", "court": "A", "start": 90, "end": 120}]}))
+    assert result["action"] == "clarify"
+    assert not result.get("requires_approval")
+    assert context["problem"].get("closures") is None
