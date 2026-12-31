@@ -184,3 +184,21 @@ def test_known_round_forecast_review_and_approval():
     assert not app.session_state['published']
     button(app, 'Approve draft').click().run()
     assert {m['id'] for m in app.session_state['published']} == {'QF1', 'R16-1'}
+
+
+def test_finals_preview_from_recorded_semifinals(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example = json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Completed semifinals', example['problem'], example['published'], [])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    button(app, 'Create finals preview').click().run()
+    assert not app.exception
+    preview = app.session_state['finals_preview']['output']
+    assert preview['draft']['status'] in ('OPTIMAL', 'FEASIBLE')
+    assert {m['id'] for m in preview['problem']['matches']} == {'single', 'mixed'}
+    assert app.session_state['published'] == example['published']
+    next(t for t in app.text_area if t.label == 'Confirmed winners and finish times JSON').set_value('{}').run()
+    assert not any(b.label == 'Download finals event JSON' for b in app.get('download_button'))

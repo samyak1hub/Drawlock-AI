@@ -1,0 +1,66 @@
+"""Build a finals draft from recorded semifinal outcomes and actual finish times."""
+from copy import deepcopy
+from scheduler import schedule
+from verifier import verify_schedule
+
+
+def advance_finals(problem, published, fixture, results, now):
+    if type(now) is not int or now < 0:
+        raise ValueError('Current time must be a non-negative integer')
+    feeders, finals = fixture['feeders'], fixture['finals']
+    if not isinstance(results, dict) or set(results) != set(feeders):
+        raise ValueError('Record a result for every feeder before planning finals')
+    definitions = {m['id']: m for m in problem['matches']}
+    slots = {m['id']: m for m in published}
+    if set(feeders) != set(definitions) or set(feeders) != set(slots) or len(slots) != len(published):
+        raise ValueError('Approved schedule must contain exactly the forecast feeders')
+    actual_problem = deepcopy(problem)
+    actual_schedule, prior, blocked = [], [], []
+    for match in actual_problem['matches']:
+        key = match['id']
+        feeder, slot, result = feeders[key], slots[key], results[key]
+        if set(match['players']) != set(feeder['side_a'] + feeder['side_b']):
+            raise ValueError(f'Participants changed for {key}')
+        if set(result) != {'winner', 'end'} or result['winner'] not in ('a', 'b') or type(result['end']) is not int:
+            raise ValueError(f'Invalid result for {key}')
+        if result['end'] <= slot['start'] or result['end'] > now:
+            raise ValueError(f'Invalid or future finish time for {key}')
+        match['duration'] = result['end'] - slot['start']
+        actual_schedule.append(dict(slot, end=result['end']))
+        prior.append({'players': match['players'], 'end': result['end']})
+        blocked.append({'court': slot['court'], 'start': slot['start'], 'end': result['end']})
+    # Actual intervals must satisfy the same courts, player rest and closures.
+    violations = verify_schedule(actual_problem, actual_schedule, started_ids=list(feeders))
+    if violations:
+        raise ValueError(f'Recorded semifinals conflict: {violations}')
+    final_matches, used = [], []
+    for final_id, final in finals.items():
+        sources = final['feeders']
+        if len(sources) != 2 or any(k not in feeders for k in sources):
+            raise ValueError('Each final needs two valid feeders')
+        used.extend(sources)
+        players = [p for key in sources for p in feeders[key]['side_' + results[key]['winner']]]
+        if len(players) != len(set(players)):
+            raise ValueError(f'Duplicate finalist in {final_id}')
+        final_matches.append({'id':final_id, 'players':players, 'duration':final['duration']})
+    if len(used) != len(set(used)) or set(used) != set(feeders):
+        raise ValueError('Each feeder must belong to exactly one final')
+    final_problem = {'courts':deepcopy(problem['courts']), 'rest':problem['rest'],
+                     'horizon':problem['horizon'], 'notice':now,
+                     'closures':deepcopy(problem.get('closures', [])) + blocked,
+                     'prior':deepcopy(problem.get('prior', [])) + prior, 'matches':final_matches}
+    draft = schedule(final_problem)
+    if draft['status'] in ('OPTIMAL','FEASIBLE') and verify_schedule(final_problem, draft['matches']):
+        raise RuntimeError('Final draft failed verification')
+    return {'problem':final_problem, 'draft':draft}
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description='Create a finals draft from confirmed semifinal results')
+    parser.add_argument('input', type=argparse.FileType('r'), help='JSON with problem, published, fixture, results and now')
+    args = parser.parse_args()
+    source = json.load(args.input)
+    print(json.dumps(advance_finals(source['problem'], source['published'], source['fixture'],
+                                   source['results'], source['now']), indent=2))

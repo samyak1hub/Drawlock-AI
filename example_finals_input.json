@@ -1,0 +1,34 @@
+{
+  "problem": {
+    "courts": ["A", "B"], "rest": 10, "horizon": 200,
+    "matches": [
+      {"id": "a", "players": ["alice", "amy"], "duration": 20},
+      {"id": "b", "players": ["bob", "ben"], "duration": 20},
+      {"id": "c", "players": ["alice", "cara"], "duration": 20},
+      {"id": "d", "players": ["dan", "dee"], "duration": 20}
+    ]
+  },
+  "published": [
+    {"id": "a", "court": "A", "start": 0, "end": 20},
+    {"id": "b", "court": "B", "start": 0, "end": 20},
+    {"id": "c", "court": "A", "start": 30, "end": 50},
+    {"id": "d", "court": "B", "start": 30, "end": 50}
+  ],
+  "fixture": {
+    "feeders": {
+      "a": {"side_a": ["alice"], "side_b": ["amy"]},
+      "b": {"side_a": ["bob"], "side_b": ["ben"]},
+      "c": {"side_a": ["alice"], "side_b": ["cara"]},
+      "d": {"side_a": ["dan"], "side_b": ["dee"]}
+    },
+    "finals": {
+      "single": {"feeders": ["a", "b"], "duration": 20},
+      "mixed": {"feeders": ["c", "d"], "duration": 20}
+    }
+  },
+  "results": {
+    "a": {"winner": "a", "end": 20}, "b": {"winner": "a", "end": 20},
+    "c": {"winner": "a", "end": 50}, "d": {"winner": "a", "end": 50}
+  },
+  "now": 50
+}

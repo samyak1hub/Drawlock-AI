@@ -175,3 +175,17 @@ independent estimate of model accuracy.
 ### Known-participant forecasts
 
 Use the Known participants option in the model tab or run `python tournament_ml.py example_known_draw.json`. Enter named teams, a discipline and one of R32, R16, QF, SF or Final for each match. The model calculates pre-match Elo and duration forecasts, and the scheduler produces a draft for review. All entered matches share one event timeline. Unknown future opponents and automatic bracket progression are not modeled. Feeder ordering remains available in the separate semifinal feeder mode.
+
+### Confirmed semifinals to finals
+
+The model tab can preview finals from an approved semifinal schedule, fixture,
+confirmed winners and actual finish times. Every feeder must have finished and
+its recorded court occupancy and player rest must verify. The resulting finals
+problem accounts for those actual matches, existing closures, player rest and
+the supplied current time. Review the preview, save the semifinal event, then
+download and restore the finals setup. Generate and approve a finals schedule
+in the Schedule tab. The restored setup is unapproved, and the separately
+regenerated draft may differ from the preview. The fixture and results are
+entered manually as JSON and cover a single semifinal-to-final stage.
+
+For the backend example, run `python advance_finals.py example_finals_input.json`.

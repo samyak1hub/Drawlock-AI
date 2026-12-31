@@ -27,6 +27,7 @@ def initialize():
 
 def invalidate_forecast():
     st.session_state.pop("ml_forecast", None)
+    st.session_state.pop("finals_preview", None)
 
 
 def propose(problem, result):
@@ -293,6 +294,35 @@ with tabs[2]:
                 st.rerun()
     elif forecast_record:
         st.info("Draw inputs changed. Forecast again before using the draft.")
+    st.divider()
+    st.subheader("Plan finals from confirmed results")
+    st.caption("Enter the semifinal fixture and actual results. All feeders must be present in the approved schedule and finished by the current time. This creates a separate finals event for review.")
+    final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
+    fixture_text = st.text_area("Semifinal fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220)
+    results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
+    finals_now = st.number_input("Current time in event minutes", min_value=0, value=50)
+    if st.button("Create finals preview"):
+        try:
+            from advance_finals import advance_finals
+            output = advance_finals(st.session_state.problem, st.session_state.published,
+                                    json.loads(fixture_text), json.loads(results_text), finals_now)
+            if output['draft']['status'] not in ('OPTIMAL', 'FEASIBLE'):
+                raise ValueError(f"No feasible finals draft: {output['draft']['status']}")
+            st.session_state.finals_preview = {'output': output, 'fixture': fixture_text, 'results': results_text,
+                                               'now': finals_now, 'problem': deepcopy(st.session_state.problem),
+                                               'published': deepcopy(st.session_state.published)}
+        except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+            st.session_state.pop('finals_preview', None)
+            st.error(f"Could not plan finals: {exc}")
+    preview = st.session_state.get('finals_preview')
+    if (preview and preview['fixture'] == fixture_text and preview['results'] == results_text
+        and preview['now'] == finals_now and preview['problem'] == st.session_state.problem
+        and preview['published'] == st.session_state.published):
+        finals = preview['output']
+        st.caption("Preview only. Download the finals setup and restore it after saving your semifinal event. Generate and approve a finals draft in the Schedule tab.")
+        show_schedule(finals['draft']['matches'])
+        backup = {'version': 1, 'problem': finals['problem'], 'published': [], 'started': []}
+        st.download_button("Download finals event JSON", json.dumps(backup, indent=2), file_name="drawlock-finals.json", mime="application/json")
     st.divider()
     st.subheader("Estimate a match duration")
     st.caption("Use ratings available before the match. Enter the first team's Elo minus the second team's Elo.")
