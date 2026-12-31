@@ -114,3 +114,56 @@ def test_ml_forecast_can_be_reviewed_and_approved():
     app.multiselect[0].set_value([first_match]).run()
     button(app, 'Forecast and verify semifinals').click().run()
     assert button(app, 'Use forecast as draft').disabled
+
+
+def test_forecast_save_reopen_repair_and_started_guard(tmp_path, monkeypatch):
+    from copy import deepcopy
+    from scheduler import schedule
+    from verifier import verify_schedule
+
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'state.sqlite3'))
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    button(app, 'Use forecast as draft').click().run()
+    button(app, 'Approve draft').click().run()
+    original = deepcopy(app.session_state['published'])
+    started = original[0]['id']
+    app.multiselect[0].set_value([started]).run()
+    button(app, 'Save snapshot').click().run()
+    fresh = AppTest.from_file(APP, default_timeout=90).run()
+    button(fresh, 'Open snapshot').click().run()
+    assert fresh.session_state['published'] == original
+    assert fresh.session_state['started'] == [started]
+    button(fresh, 'Save setup').click().run()
+    assert fresh.session_state['published'] == original
+    assert fresh.session_state['started'] == [started]
+    assert any('Cannot replace' in error.value for error in fresh.error)
+    problem = deepcopy(fresh.session_state['problem'])
+    match = next(m for m in problem['matches'] if m['id'] == started)
+    match['duration'] += 10
+    result = schedule(problem, published_schedule=original, started_ids=[started])
+    request = f'Match {started} duration is {match["duration"]} minutes. Repair the schedule.'
+    fresh.text_area[0].set_value(request).run()
+    response = {'action':'repair', 'changes':[{'kind':'duration','id':started,'duration':match['duration']}],
+                'result':result, 'violations':[], 'error':'', 'requires_approval':True}
+    with patch('rules_agent.natural_agent.invoke', return_value={'response':response}):
+        button(fresh, 'Ask DrawLock').click().run()
+    assert fresh.session_state['published'] == original
+    button(fresh, 'Approve draft').click().run()
+    repaired = fresh.session_state['published']
+    before = next(m for m in original if m['id'] == started)
+    after = next(m for m in repaired if m['id'] == started)
+    assert (after['start'],after['court']) == (before['start'],before['court'])
+    assert not verify_schedule(fresh.session_state['problem'], repaired, started_ids=[started])
+    assert not fresh.exception
+
+
+def test_reopening_snapshot_clears_stale_forecast(tmp_path, monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'state.sqlite3'))
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    button(app, 'Save snapshot').click().run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    assert app.session_state['ml_forecast']
+    button(app, 'Open snapshot').click().run()
+    assert 'ml_forecast' not in app.session_state
+    assert not any(b.label == 'Use forecast as draft' for b in app.button)

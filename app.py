@@ -25,6 +25,10 @@ def initialize():
         st.session_state.started = []
 
 
+def invalidate_forecast():
+    st.session_state.pop("ml_forecast", None)
+
+
 def propose(problem, result):
     if result.get("status") not in ("OPTIMAL", "FEASIBLE"):
         st.error(f"Schedule unavailable: {result.get('status', 'unknown')}")
@@ -90,6 +94,7 @@ with tabs[0]:
                     st.session_state.published = restored["published"]
                     st.session_state.started = restored["started"]
                     st.session_state.pending = None
+                    invalidate_forecast()
                     st.rerun()
                 except (ValueError, OSError, KeyError) as exc:
                     st.error(f"Could not open tournament: {exc}")
@@ -109,6 +114,8 @@ with tabs[0]:
         saved = st.form_submit_button("Save setup")
     if saved:
         try:
+            if st.session_state.started:
+                raise ValueError("Cannot replace the setup while matches are marked started.")
             court_list = [x.strip() for x in courts.split(",") if x.strip()]
             matches = []
             original = {m["id"]: m for m in problem["matches"]}
@@ -130,6 +137,7 @@ with tabs[0]:
             st.session_state.published = []
             st.session_state.pending = None
             st.session_state.started = []
+            invalidate_forecast()
             st.success("Setup saved. Generate a new schedule.")
             st.rerun()
         except (ValueError, TypeError, KeyError, OverflowError) as exc:
@@ -192,6 +200,7 @@ with tabs[0]:
                     st.session_state.problem = deepcopy(pending["problem"])
                     st.session_state.published = deepcopy(pending["matches"])
                     st.session_state.pending = None
+                    invalidate_forecast()
                     st.success("Schedule approved.")
                     st.rerun()
 
@@ -235,7 +244,8 @@ with tabs[2]:
             if violations:
                 raise ValueError(f"Draft failed verification: {violations}")
             st.session_state.ml_forecast = {"draw_text": draw_text, "weighting": use_weighting,
-                                            "published": deepcopy(st.session_state.published), "data": forecast}
+                                            "published": deepcopy(st.session_state.published),
+                                            "problem": deepcopy(st.session_state.problem), "data": forecast}
         except (ValueError, KeyError, FileNotFoundError, OSError, TypeError) as exc:
             st.session_state.pop("ml_forecast", None)
             st.error(f"Forecast unavailable: {exc}")
@@ -255,6 +265,7 @@ with tabs[2]:
         if st.session_state.started:
             st.warning("A match is marked started. Finish or reopen the current tournament before replacing its draw.")
         if st.button("Use forecast as draft", disabled=(forecast_record["published"] != st.session_state.published
+                                                    or forecast_record["problem"] != st.session_state.problem
                                                     or bool(st.session_state.started))):
             st.session_state.started = []
             propose(forecast["semifinal_problem"], forecast["semifinal_draft"])
