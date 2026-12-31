@@ -78,3 +78,19 @@ def test_duration_and_feeder_controls():
     button(app, "Rank feeders").click().run()
     assert not app.exception
     assert any("expected_removed" in dataframe.value.columns for dataframe in app.dataframe)
+
+
+def test_snapshot_reopens_approved_schedule(tmp_path, monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'tournaments.sqlite3'))
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Generate schedule').click().run()
+    button(app, 'Approve draft').click().run()
+    published = list(app.session_state['published'])
+    button(app, 'Save snapshot').click().run()
+    assert not app.exception
+    fresh = AppTest.from_file(APP, default_timeout=30).run()
+    assert fresh.session_state['published'] == []
+    button(fresh, 'Open snapshot').click().run()
+    assert not fresh.exception
+    assert fresh.session_state['published'] == published
+    assert fresh.session_state['pending'] is None

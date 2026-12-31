@@ -9,11 +9,11 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 - Feeder ordering with uniform, probability weighted, degree and expected conflict reduction per predicted minute policies. The duration-aware policy remains experimental.
 - Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts have not been connected to the Streamlit match editor.
 - Local BWF rulebook retrieval, a LangGraph agent and local Ollama integration.
-- A Streamlit dashboard with the shuttle and court carousel, setup editor, schedule approval and rules assistant.
+- A Streamlit dashboard with the shuttle and court carousel, setup editor, schedule approval, rules assistant, local SQLite snapshots and JSON download.
 
 ## Evidence
 
-- Latest full suite ran 70 tests successfully.
+- Latest full suite ran 73 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -24,14 +24,14 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
 2. Connect automatic predictions to the UI with clear uncertainty and manual review.
-3. Add persistent tournament storage and export.
+3. Add authenticated shared storage and automated backup if the app is deployed beyond a single organizer.
 4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.
 5. Revisit UI polish when requested.
 
 ## Local resources and restart
 
-The Git repository excludes `matches.csv`, `timed_matches.csv`, source ZIPs, `duration_models.joblib`, `rulebook.pdf`, the virtual environment and Ollama model files. They currently exist in this Cloud workspace, but a fresh checkout does not contain them. Data provenance and rebuild commands are in README.md. Do not assume a clone alone will reproduce every run.
+The Git repository excludes local `tournaments.sqlite3` snapshots as well as `matches.csv`, `timed_matches.csv`, source ZIPs, `duration_models.joblib`, `rulebook.pdf`, the virtual environment and Ollama model files. They currently exist in this Cloud workspace, but a fresh checkout does not contain them. Data provenance and rebuild commands are in README.md. Do not assume a clone alone will reproduce every run.
 
-From this project directory, use `.venv/bin/python -m pytest -q` for tests and `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000` for the interface. Ollama serves the local `qwen3:8b` model on port 11434. The private Cloud preview requires a running environment and may not persist between sessions.
+From this project directory, use `.venv/bin/python -m pytest -q` for tests and `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000` for the interface. Ollama serves the local `qwen3:8b` model on port 11434. The private Cloud preview requires a running environment and may not persist between sessions. Saved snapshots live on this Cloud computer and need backup before replacing the environment.
 
 The UI screenshots `ui-1440.png` and `ui-390.png` are saved in the repository as design snapshots. The README and JSON reports contain detailed methods and results.

@@ -1,0 +1,70 @@
+"""Local SQLite snapshots for one organizer's tournament workspace."""
+from copy import deepcopy
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import sqlite3
+from uuid import uuid4
+
+from scheduler import schedule
+from verifier import verify_schedule
+
+DEFAULT_DB = Path(__file__).with_name('tournaments.sqlite3')
+
+
+def database_path():
+    return Path(os.environ.get('DRAWLOCK_DB_PATH', DEFAULT_DB))
+
+
+def connect():
+    path = database_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(path, timeout=10)
+    connection.execute('CREATE TABLE IF NOT EXISTS snapshots (id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at TEXT NOT NULL, state TEXT NOT NULL)')
+    return connection
+
+
+def validate_state(problem, published, started):
+    if not isinstance(problem, dict) or not isinstance(published, list) or not isinstance(started, list):
+        raise ValueError('Invalid tournament state')
+    schedule(problem, time_limit_seconds=1)
+    ids = {m['id'] for m in published}
+    if len(ids) != len(published) or len(set(started)) != len(started) or not set(started) <= ids:
+        raise ValueError('Started matches must be unique and approved')
+    if published:
+        violations = verify_schedule(problem, published, started_ids=started)
+        if violations:
+            raise ValueError(f'Approved schedule failed verification: {violations}')
+    elif started:
+        raise ValueError('Started matches need an approved schedule')
+
+
+def save_snapshot(name, problem, published, started):
+    if not isinstance(name, str) or not name.strip() or len(name.strip()) > 80:
+        raise ValueError('Name must contain 1 to 80 characters')
+    validate_state(problem, published, started)
+    identifier = uuid4().hex
+    state = {'version': 1, 'problem': deepcopy(problem), 'published': deepcopy(published), 'started': list(started)}
+    with connect() as connection:
+        connection.execute('INSERT INTO snapshots VALUES (?, ?, ?, ?)',
+                           (identifier, name.strip(), datetime.now(timezone.utc).isoformat(), json.dumps(state)))
+    return identifier
+
+
+def list_snapshots():
+    with connect() as connection:
+        rows = connection.execute('SELECT id, name, created_at FROM snapshots ORDER BY created_at DESC, id DESC').fetchall()
+    return [dict(id=row[0], name=row[1], created_at=row[2]) for row in rows]
+
+
+def load_snapshot(identifier):
+    with connect() as connection:
+        row = connection.execute('SELECT state FROM snapshots WHERE id = ?', (identifier,)).fetchone()
+    if row is None:
+        raise ValueError('Saved tournament not found')
+    state = json.loads(row[0])
+    if state.get('version') != 1:
+        raise ValueError('Unsupported snapshot version')
+    validate_state(state['problem'], state['published'], state['started'])
+    return state

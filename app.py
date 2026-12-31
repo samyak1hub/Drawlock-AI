@@ -10,6 +10,7 @@ import streamlit as st
 from scheduler import schedule
 from verifier import verify_schedule
 from rules_agent import natural_agent
+from event_store import list_snapshots, load_snapshot, save_snapshot
 
 st.set_page_config(page_title="DrawLock AI", page_icon="🏸", layout="wide")
 
@@ -68,6 +69,34 @@ with tabs[0]:
         st.caption("An example event is loaded. Update the matches and save the setup before generating a draft.")
     with right:
         st.metric("Approved matches", len(st.session_state.published))
+    with st.expander("Save or reopen a tournament"):
+        st.caption("Snapshots are stored on this Cloud computer. Save after approving changes.")
+        snapshot_name = st.text_input("Snapshot name", value="My tournament")
+        if st.button("Save snapshot"):
+            try:
+                save_snapshot(snapshot_name, st.session_state.problem,
+                              st.session_state.published, st.session_state.started)
+                st.success("Tournament saved.")
+            except (ValueError, OSError) as exc:
+                st.error(f"Could not save tournament: {exc}")
+        snapshots = list_snapshots()
+        if snapshots:
+            choices = {f"{item['name']} · {item['created_at']}": item['id'] for item in snapshots}
+            selected = st.selectbox("Saved tournaments", list(choices))
+            if st.button("Open snapshot"):
+                try:
+                    restored = load_snapshot(choices[selected])
+                    st.session_state.problem = restored["problem"]
+                    st.session_state.published = restored["published"]
+                    st.session_state.started = restored["started"]
+                    st.session_state.pending = None
+                    st.rerun()
+                except (ValueError, OSError, KeyError) as exc:
+                    st.error(f"Could not open tournament: {exc}")
+        export = {"version": 1, "problem": st.session_state.problem,
+                  "published": st.session_state.published, "started": st.session_state.started}
+        st.download_button("Download current event JSON", json.dumps(export, indent=2),
+                           file_name="drawlock-tournament.json", mime="application/json")
     with st.form("setup"):
         c1, c2, c3 = st.columns(3)
         courts = c1.text_input("Courts, comma-separated", value=", ".join(problem["courts"]))

@@ -46,7 +46,7 @@ Outputs with `requires_approval` are proposals. Review the changes and verified 
 
 Run `.venv/bin/streamlit run app.py` from the project directory. The example tournament is loaded initially. Save edited setup, generate and independently verify a draft, then approve it. Mark started matches before requesting repairs. The rule assistant uses the local Ollama server and the separately downloaded rulebook. The model tab offers a duration estimate and a feeder ranking for supplied winner probabilities.
 
-Event state is kept only for the current Streamlit session. Export or persistent storage is not implemented yet. Feeder probabilities are supplied manually, and forecasts are not applied automatically to the match list. Review the policy, model inputs, citations and schedule before using them at an event.
+Use Save snapshot after approving a schedule, then Open snapshot to restore it in a new Streamlit session. The app stores named, immutable snapshots in a local SQLite file and can download the current event as JSON. Pending drafts are not saved. This is a local single-organizer store without user accounts, cloud backup or automatic saving. Feeder probabilities are supplied manually, and forecasts are not applied automatically to the match list. Review the policy, model inputs, citations and schedule before using them at an event.
 
 ### Scheduling delays on held-out durations
 

@@ -1,0 +1,38 @@
+import json
+import sqlite3
+
+import pytest
+
+from event_store import list_snapshots, load_snapshot, save_snapshot
+from scheduler import schedule
+
+
+def test_snapshot_round_trip_and_rejects_corruption(tmp_path, monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'tournaments.sqlite3'))
+    problem = {'courts':['A'], 'rest':20, 'horizon':120,
+               'matches':[{'id':'m1','players':['A','B'],'duration':30}]}
+    published = schedule(problem)['matches']
+    identifier = save_snapshot('Day one', problem, published, ['m1'])
+    problem['matches'][0]['duration'] = 99
+    assert list_snapshots()[0]['id'] == identifier
+    restored = load_snapshot(identifier)
+    assert restored['problem']['matches'][0]['duration'] == 30
+    assert restored['published'] == published
+    assert restored['started'] == ['m1']
+    second = save_snapshot('Day one', restored['problem'], restored['published'], [])
+    assert second != identifier
+    assert len(list_snapshots()) == 2
+    with sqlite3.connect(tmp_path/'tournaments.sqlite3') as connection:
+        bad = dict(restored)
+        bad['published'] = [dict(published[0], end=31)]
+        connection.execute('UPDATE snapshots SET state = ? WHERE id = ?', (json.dumps(bad), identifier))
+    with pytest.raises(ValueError, match='verification'):
+        load_snapshot(identifier)
+
+
+def test_started_match_requires_approved_schedule(tmp_path, monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'tournaments.sqlite3'))
+    problem = {'courts':['A'], 'rest':0, 'horizon':100,
+               'matches':[{'id':'m1','players':['A','B'],'duration':30}]}
+    with pytest.raises(ValueError, match='approved'):
+        save_snapshot('Invalid', problem, [], ['m1'])
