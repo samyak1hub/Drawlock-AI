@@ -46,7 +46,7 @@ Outputs with `requires_approval` are proposals. Review the changes and verified 
 
 Run `.venv/bin/streamlit run app.py` from the project directory. The example tournament is loaded initially. Save edited setup, generate and independently verify a draft, then approve it. Mark started matches before requesting repairs. The rule assistant uses the local Ollama server and the separately downloaded rulebook. The model tab offers a duration estimate and a feeder ranking for supplied winner probabilities.
 
-Use Save snapshot after approving a schedule, then Open snapshot to restore it in a new Streamlit session. The app stores named, immutable snapshots in a local SQLite file and can download the current event as JSON. Pending drafts are not saved. This is a local single-organizer store without user accounts, cloud backup or automatic saving. Feeder probabilities are supplied manually, and forecasts are not applied automatically to the match list. Review the policy, model inputs, citations and schedule before using them at an event.
+Use Save snapshot after approving a schedule, then Open snapshot to restore it in a new Streamlit session. The app stores named, immutable snapshots in a local SQLite file and can download the current event as JSON. Pending drafts are not saved. This is a local single-organizer store without user accounts, cloud backup or automatic saving. The manual feeder ranking tool still accepts supplied probabilities. The new semifinal forecast panel accepts draw JSON, predicts winner probabilities and P80 durations, then creates an independently verified draft. It needs the local match CSV and duration model artifact. Review the forecast, cold-start warnings, policy, citations and schedule before using them at an event. A forecast replaces the current tournament only after draft approval and cannot replace a tournament with started matches.
 
 ### Scheduling delays on held-out durations
 
@@ -96,7 +96,7 @@ The verified CP-SAT semifinal draft pins the first compatible wave at zero,
 retrying without pins if necessary. Uniform probabilities govern ranking by
 default. Both modes return model forecasts. Pass the returned fixture to
 simulate_event with a separate scenario and explicit policy for dynamic replay.
-The Streamlit setup remains manual.
+The Streamlit match editor remains manual. The model tab can also turn this draw into a reviewed draft for approval.
 
 ### Does weighting help?
 

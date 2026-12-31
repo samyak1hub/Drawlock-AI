@@ -7,13 +7,13 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 - Verified OR-Tools scheduling and repair with an independent verifier.
 - Feeder ordering with uniform, probability weighted, degree and expected conflict reduction per predicted minute policies. The duration-aware policy remains experimental.
-- Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts have not been connected to the Streamlit match editor.
+- Trained winner and match duration models, historical replay and an automatic new tournament forecast command. New tournament forecasts are available in the Streamlit model tab as reviewed semifinal drafts. The manual match editor does not populate ML fields automatically.
 - Local BWF rulebook retrieval, a LangGraph agent and local Ollama integration.
 - A Streamlit dashboard with the shuttle and court carousel, setup editor, schedule approval, rules assistant, local SQLite snapshots and JSON download.
 
 ## Evidence
 
-- Latest full suite ran 73 tests successfully.
+- Latest full suite ran 74 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -23,7 +23,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 ## Remaining work
 
 1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
-2. Connect automatic predictions to the UI with clear uncertainty and manual review.
+2. Add clearer forecast uncertainty and integrate predictions into the editable match workflow where useful.
 3. Add authenticated shared storage and automated backup if the app is deployed beyond a single organizer.
 4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.
 5. Revisit UI polish when requested.

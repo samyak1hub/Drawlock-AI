@@ -94,3 +94,23 @@ def test_snapshot_reopens_approved_schedule(tmp_path, monkeypatch):
     assert not fresh.exception
     assert fresh.session_state['published'] == published
     assert fresh.session_state['pending'] is None
+
+
+def test_ml_forecast_can_be_reviewed_and_approved():
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    assert not app.exception
+    forecast = app.session_state['ml_forecast']['data']
+    assert forecast['semifinal_draft']['status'] in ('OPTIMAL', 'FEASIBLE')
+    assert all(0 <= feeder['probability_a'] <= 1 for feeder in forecast['fixture']['feeders'].values())
+    assert all(feeder['planned_duration'] > 0 for feeder in forecast['fixture']['feeders'].values())
+    assert app.session_state['pending'] is None
+    button(app, 'Use forecast as draft').click().run()
+    assert app.session_state['pending']['matches'] == forecast['semifinal_draft']['matches']
+    button(app, 'Approve draft').click().run()
+    assert app.session_state['published'] == forecast['semifinal_draft']['matches']
+    assert not app.exception
+    first_match = app.session_state['published'][0]['id']
+    app.multiselect[0].set_value([first_match]).run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    assert button(app, 'Use forecast as draft').disabled

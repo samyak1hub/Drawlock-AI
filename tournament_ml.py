@@ -101,7 +101,8 @@ def plan(draw, history, *, weighted=False):
     if fallback:
         draft = schedule(problem)
     return dict(policy="weighted" if weighted else "uniform", fixture=fixture, cold_starts=cold, ranking=order, unpinned_retry=fallback,
-                semifinal_draft=draft, history_through=history.loc[history.date < day, 'date'].max())
+                semifinal_problem=problem, semifinal_draft=draft,
+                history_through=history.loc[history.date < day, 'date'].max())
 
 
 if __name__ == '__main__':
