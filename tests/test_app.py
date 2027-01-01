@@ -370,3 +370,37 @@ def test_trial_upload_evaluates_against_approved_event():
         upload.write(b'id,court,actual_start,actual_end\n')
         app.run()
         assert not any(b.label=='Download trial report JSON' for b in app.get('download_button'))
+
+
+def test_trial_uses_uploaded_original_schedule(tmp_path,monkeypatch):
+    import csv,json
+    from copy import deepcopy
+    from io import BytesIO,StringIO
+    import streamlit as st
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'events.sqlite3'))
+    example=json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    reference={'version':1,'problem':example['problem'],'published':example['published'],'started':[]}
+    repaired=deepcopy(reference)
+    for slot in repaired['published']:
+        slot['start']+=20;slot['end']+=20
+    save_snapshot('Repaired',repaired['problem'],repaired['published'],[])
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Open snapshot').click().run()
+    log=StringIO();writer=csv.DictWriter(log,fieldnames=['id','court','actual_start','actual_end']);writer.writeheader()
+    for slot in reference['published']:
+        writer.writerow({'id':slot['id'],'court':slot['court'],'actual_start':slot['start']+5,'actual_end':slot['end']+5})
+    files={'Actual timing log CSV':BytesIO(log.getvalue().encode()),
+           'Original approved event JSON (optional)':BytesIO(json.dumps(reference).encode())}
+    uploader=st.file_uploader
+    with patch('streamlit.file_uploader',side_effect=lambda label,*a,**k: files[label] if label in files else uploader(label,*a,**k)):
+        app.run()
+        button(app,'Evaluate actual timings').click().run()
+        report=app.session_state['trial_report']['report']
+        assert report['late_starts']==4 and report['total_late_minutes']==20
+        assert report['reference_event']['published']==reference['published']
+        assert app.session_state['published']==repaired['published']
+        assert not app.exception
+        files['Original approved event JSON (optional)']=BytesIO(b'{}')
+        app.run()
+        assert not any(b.label=='Download trial report JSON' for b in app.get('download_button'))

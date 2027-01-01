@@ -53,6 +53,8 @@ def evaluate(event, rows):
             'duration_allowance_mae_minutes':sum(abs(r['actual_duration']-r['planned_duration']) for r in details)/len(details),
             'court_changes':sum(r['court_changed'] for r in details),
             'violations':violations,'details':details,
+            'reference_event':{'problem':deepcopy(event['problem']), 'published':deepcopy(approved),
+                               'started':list(event.get('started',[]))},
             'note':'Describes the supplied observed log against one approved schedule. Does not establish forecast superiority or a causal scheduling benefit. Check how and when the schedule was frozen.'}
 
 
