@@ -260,6 +260,17 @@ with tabs[0]:
             if pending.get('next_round'):
                 st.caption('Next-round draft. Approval saves a local snapshot of the completed round and results, then replaces the active schedule.')
             show_schedule(pending["matches"])
+            if pending['published'] and not pending.get('next_round'):
+                from schedule_review import compare_schedules
+                review = compare_schedules(pending['published'], pending['matches'])
+                counts = review['counts']
+                st.caption(f"Compared with the approved schedule: {counts['changed']} changed, {counts['unchanged']} unchanged, {counts['added']} added and {counts['removed']} removed matches.")
+                st.caption(f"{counts['start_changes']} start changes, {counts['court_changes']} court changes and {counts['duration_changes']} duration changes. Total absolute start shift: {review['total_absolute_start_shift_minutes']} minutes.")
+                if review['changes']:
+                    st.dataframe(pd.DataFrame(review['changes']), hide_index=True, width='stretch')
+                st.caption(review['note'])
+                st.download_button('Download draft comparison JSON', json.dumps(review, indent=2),
+                                   file_name='drawlock-draft-comparison.json', mime='application/json')
             if st.button("Approve draft", type="primary"):
                 transition = pending.get('next_round', False)
                 if (pending["started"] != st.session_state.started or pending["published"] != st.session_state.published

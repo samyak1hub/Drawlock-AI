@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 161 tests successfully.
+- Latest full suite ran 165 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 112 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 161 tests.
+A GitHub Actions workflow now defines the 115 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 165 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -75,3 +75,5 @@ Setup-table conversion now rejects fractional minutes, missing identifiers and i
 Deterministic repair controls now support court closures, duration updates and current event time without LLM calls. They retain started court/start positions and require verified draft approval. Invalid or infeasible repair proposals clear an old pending draft while keeping the approved schedule.
 
 The setup checker now also checks both evaluation JSON files required by the interface and distinguishes empty files from present resources. The current dependency/resource check passed 24/24 without probing Ollama.
+
+Repair draft review now shows before/after slots, changed/unchanged/added/removed match counts, start/court/duration change counts and total absolute start shift. A downloadable JSON preserves both schedules. It describes proposed changes rather than measured delays; next-round advancement remains separate.

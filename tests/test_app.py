@@ -662,3 +662,24 @@ def test_invalid_manual_repair_clears_old_draft_and_keeps_approved_schedule():
     assert app.session_state['pending'] is None
     assert app.session_state['published']==original
     assert any('Could not repair' in x.value for x in app.error)
+
+
+def test_repair_draft_displays_frozen_before_and_after_comparison():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+    next(x for x in app.number_input if x.label=='Updated match duration (minutes)').set_value(45)
+    button(app,'Propose manual repair').click().run()
+    assert not app.exception
+    pending=app.session_state['pending']
+    from schedule_review import compare_schedules
+    review=compare_schedules(pending['published'],pending['matches'])
+    assert review['counts']['duration_changes']==1
+    comparisons=[x.value for x in app.dataframe if 'previous_court' in x.value.columns]
+    assert len(comparisons)==1
+    assert set(comparisons[0]['id'])=={r['id'] for r in review['changes']}
+    assert any(x.label=='Download draft comparison JSON' for x in app.get('download_button'))
+    button(app,'Approve draft').click().run()
+    assert not any(x.label=='Download draft comparison JSON' for x in app.get('download_button'))
+    assert not app.exception

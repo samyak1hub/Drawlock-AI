@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 112 core tests cover scheduling, independent verification, feeder ranking,
+The 115 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 161 tests and also requires excluded resources.
+The full workspace suite has 165 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -357,3 +357,11 @@ that minute; mark already-started matches first. Current time cannot precede
 the existing notice time. A failed proposal clears an older pending draft so
 it cannot be mistaken for the attempted repair. These controls use supplied
 organizer constraints and do not infer tournament rest policy.
+
+Repair drafts now include a before-and-after comparison against the approved
+schedule captured when the draft was created. It lists changed court, start and
+end values and counts start, court and duration changes separately. Added and
+removed IDs have no inferred start shift. Download the comparison JSON while
+reviewing the draft. It records proposed slot changes, not observed delays, and
+does not prove that the solver found minimum disruption. Initial schedules and
+next-round advancement use their normal review flow.
