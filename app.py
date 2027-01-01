@@ -296,33 +296,45 @@ with tabs[2]:
         st.info("Draw inputs changed. Forecast again before using the draft.")
     st.divider()
     st.subheader("Plan the next round from confirmed results")
-    st.caption("Enter the fixture and confirmed results. All feeders must be present in the approved schedule. Partial rounds can be previewed when unfinished matches have not started.")
+    st.caption("Enter the fixture and confirmed results. For a partial preview, provide projected finish times for running matches.")
     final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
     fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220)
     results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
     finals_now = st.number_input("Current time in event minutes", min_value=0, value=50)
     partial_mode = st.checkbox("Preview while the round is incomplete")
+    running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100,
+                                help='For example {"SF1": 75}. Use event minutes and include every marked started match without a result.') if partial_mode else "{}"
     if st.button("Create next-round preview"):
         try:
             from advance_finals import advance_stage, preview_partial_stage
             planner = preview_partial_stage if partial_mode else advance_stage
-            output = planner(st.session_state.problem, st.session_state.published,
-                                    json.loads(fixture_text), json.loads(results_text), finals_now)
+            parsed_results = json.loads(results_text)
+            running = json.loads(running_text)
+            if partial_mode:
+                if not set(st.session_state.started) - set(parsed_results) <= set(running):
+                    raise ValueError("Provide projected end times for all marked started matches without results.")
+                output = planner(st.session_state.problem, st.session_state.published,
+                                 json.loads(fixture_text), parsed_results, finals_now, running=running)
+            else:
+                output = planner(st.session_state.problem, st.session_state.published,
+                                 json.loads(fixture_text), parsed_results, finals_now)
             if output['draft']['status'] not in ('OPTIMAL', 'FEASIBLE'):
                 raise ValueError(f"No feasible next-round draft: {output['draft']['status']}")
             st.session_state.finals_preview = {'output': output, 'fixture': fixture_text, 'results': results_text,
-                                               'now': finals_now, 'partial': partial_mode, 'problem': deepcopy(st.session_state.problem),
+                                               'now': finals_now, 'partial': partial_mode, 'running': running_text,
+                                               'started': deepcopy(st.session_state.started), 'problem': deepcopy(st.session_state.problem),
                                                'published': deepcopy(st.session_state.published)}
         except (ValueError, KeyError, TypeError, RuntimeError) as exc:
             st.session_state.pop('finals_preview', None)
             st.error(f"Could not plan next round: {exc}")
     preview = st.session_state.get('finals_preview')
     if (preview and preview['fixture'] == fixture_text and preview['results'] == results_text
-        and preview['now'] == finals_now and preview['partial'] == partial_mode and preview['problem'] == st.session_state.problem
+        and preview['now'] == finals_now and preview['partial'] == partial_mode and preview['running'] == running_text
+        and preview['started'] == st.session_state.started and preview['problem'] == st.session_state.problem
         and preview['published'] == st.session_state.published):
         finals = preview['output']
         if partial_mode:
-            st.warning("Exploratory preview only. Unfinished matches retain their planned times. An overrun can invalidate this preview. Record results and rerun when the round is complete.")
+            st.warning("Exploratory preview only. Running matches use projected finish times and other unfinished matches retain planned times. An overrun can invalidate this preview. Record results and rerun when the round is complete.")
             st.write("Awaiting results for: " + ", ".join(finals['deferred']))
         else:
             st.caption("Preview only. Download the next-round setup and restore it after saving the completed event. Generate and approve a draft in the Schedule tab.")

@@ -221,3 +221,29 @@ def test_incomplete_round_is_preview_only(tmp_path, monkeypatch):
     assert app.session_state['finals_preview']['output']['preview_only']
     assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
     assert app.session_state['published'] == example['published']
+
+
+def test_running_feeder_preview_requires_explicit_projection(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example = json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Running', example['problem'], example['published'], ['c','d'])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    results = {k:v for k,v in example['results'].items() if k in ('a','b')}
+    next(t for t in app.text_area if t.label == 'Confirmed winners and finish times JSON').set_value(json.dumps(results)).run()
+    next(n for n in app.number_input if n.label == 'Current time in event minutes').set_value(35).run()
+    next(c for c in app.checkbox if c.label == 'Preview while the round is incomplete').check().run()
+    button(app, 'Create next-round preview').click().run()
+    assert any('projected end times' in e.value for e in app.error)
+    next(t for t in app.text_area if t.label == 'Running feeder projected end times JSON').set_value('{"c": 55, "d": 50}').run()
+    button(app, 'Create next-round preview').click().run()
+    assert not app.exception
+    output=app.session_state['finals_preview']['output']
+    assert output['preview_only']
+    assert next(m for m in output['draft']['matches'] if m['id']=='c')['end']==55
+    assert app.session_state['published']==example['published']
+    assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
+    next(t for t in app.text_area if t.label == 'Running feeder projected end times JSON').set_value('{"c": 60, "d": 50}').run()
+    assert not any('Exploratory preview only' in w.value for w in app.warning)

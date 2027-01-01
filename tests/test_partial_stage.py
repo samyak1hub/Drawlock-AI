@@ -48,3 +48,31 @@ def test_partial_rejects_unsafe_brackets_and_missing_matches():
         preview_partial_stage(p,s,f,{},20)
     with pytest.raises(ValueError,match='exactly the feeders'):
         preview_partial_stage(p,s[:-1],f,r,20)
+
+
+def test_running_projection_preserves_start_court_and_rest():
+    p,s,f,r=example()
+    output=preview_partial_stage(p,s,f,r,45,running={'c':65,'d':60})
+    entries={m['id']:m for m in output['draft']['matches']}
+    assert (entries['c']['start'],entries['c']['court'],entries['c']['end']) == (40,'A',65)
+    assert (entries['d']['start'],entries['d']['court'],entries['d']['end']) == (40,'B',60)
+    assert entries['final1']['start'] >= 75
+    assert not verify_schedule(output['problem'],output['draft']['matches'],started_ids=['c','d'])
+    assert output['preview_only'] and output['deferred'] == ['final2']
+
+
+def test_running_requires_valid_explicit_future_estimate():
+    p,s,f,r=example()
+    for running in ({'c':45,'d':60},{'c':True,'d':60},{'c':60},{'a':60,'c':60,'d':60},
+                    {'unknown':60}, {'c':250,'d':60}):
+        with pytest.raises(ValueError):
+            preview_partial_stage(p,s,f,r,45,running=running)
+    with pytest.raises(ValueError,match='Invalid projected end'):
+        preview_partial_stage(p,s,f,r,20,running={'c':60})
+
+
+def test_running_overrun_conflicting_with_reserved_feeder_is_refused():
+    p,s,f,r=example()
+    s[3] = dict(s[3], court='A', start=70, end=90)
+    with pytest.raises(ValueError,match='conflict'):
+        preview_partial_stage(p,s,f,r,45,running={'c':75})

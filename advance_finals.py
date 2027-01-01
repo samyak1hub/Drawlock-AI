@@ -72,11 +72,11 @@ def advance_stage(problem, published, fixture, results, now):
     return {'problem':final_problem, 'draft':draft}
 
 
-def preview_partial_stage(problem, published, fixture, results, now):
+def preview_partial_stage(problem, published, fixture, results, now, *, running=None):
     """Preview known next matches while preserving future scheduled feeders.
 
-    This is a point-estimate preview. Unfinished feeders must not have started,
-    and use their approved planned end times. No approval is implied.
+    Running maps feeder IDs to projected end minutes. Other unfinished feeders
+    must not have started and use approved planned end times. No approval is implied.
     """
     if type(now) is not int or now < 0:
         raise ValueError('Current time must be a non-negative integer')
@@ -88,12 +88,16 @@ def preview_partial_stage(problem, published, fixture, results, now):
         raise ValueError('Feeders and next matches are required')
     if not isinstance(results, dict) or not results or not set(results) < set(feeders):
         raise ValueError('Provide some, but not all, feeder results')
+    if running is None:
+        running = {}
+    if not isinstance(running, dict) or not set(running) <= (set(feeders) - set(results)):
+        raise ValueError('Running matches must be unfinished feeder IDs')
     definitions = {m['id']: m for m in problem['matches']}
     slots = {m['id']: m for m in published}
     if set(feeders) != set(definitions) or set(feeders) != set(slots) or len(slots) != len(published):
         raise ValueError('Approved schedule must contain exactly the feeders')
     actual_problem = deepcopy(problem)
-    actual_schedule, prior, blocked, unfinished = [], [], [], []
+    actual_schedule, prior, blocked, unfinished, running_slots = [], [], [], [], []
     for match in actual_problem['matches']:
         key = match['id']
         feeder, slot = feeders[key], slots[key]
@@ -110,9 +114,18 @@ def preview_partial_stage(problem, published, fixture, results, now):
             prior.append({'players':match['players'], 'end':result['end']})
             blocked.append({'court':slot['court'], 'start':slot['start'], 'end':result['end']})
         else:
-            if slot['start'] < now:
+            if key in running:
+                projected_end = running[key]
+                if type(projected_end) is not int or slot['start'] > now or projected_end <= now:
+                    raise ValueError(f'Invalid projected end for running feeder {key}')
+                match['duration'] = projected_end - slot['start']
+                adjusted_slot = dict(slot, end=projected_end)
+                running_slots.append(adjusted_slot)
+            elif slot['start'] < now:
                 raise ValueError(f'Unfinished feeder {key} has started or is overdue; record or repair it first')
-            actual_schedule.append(slot)
+            else:
+                adjusted_slot = slot
+            actual_schedule.append(adjusted_slot)
             fixed = deepcopy(match)
             fixed['fixed_start'], fixed['fixed_court'] = slot['start'], slot['court']
             fixed['predecessors'] = [p for p in fixed.get('predecessors', []) if p not in results]
@@ -153,8 +166,8 @@ def preview_partial_stage(problem, published, fixture, results, now):
         'horizon':problem['horizon'], 'notice':now,
         'closures':deepcopy(problem.get('closures',[])) + blocked,
         'prior':deepcopy(problem.get('prior',[])) + prior, 'matches':unfinished + known}
-    draft = schedule(preview_problem)
-    if draft['status'] in ('OPTIMAL','FEASIBLE') and verify_schedule(preview_problem,draft['matches']):
+    draft = schedule(preview_problem, published_schedule=running_slots, started_ids=list(running))
+    if draft['status'] in ('OPTIMAL','FEASIBLE') and verify_schedule(preview_problem,draft['matches'], started_ids=list(running)):
         raise RuntimeError('Partial preview failed verification')
     return {'problem':preview_problem,'draft':draft,'deferred':deferred,'preview_only':True}
 

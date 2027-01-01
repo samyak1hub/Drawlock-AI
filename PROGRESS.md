@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 90 tests successfully.
+- Latest full suite ran 94 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -23,7 +23,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 ## Remaining work
 
 1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
-2. Support in-progress feeders and matches with two byes, then integrate predictions into the editable match workflow where useful. Partial-round preview now supports unstarted feeders with fixed planned times.
+2. Support matches with two byes and integrate predictions into the editable match workflow where useful. Partial-round preview supports running feeders with explicit projected end times.
 3. Add authenticated shared storage and automated backup if the app is deployed beyond a single organizer.
 4. Evaluate feeder decisions on more measured conflict cases, then finalize academic report and demo.
 5. Revisit UI polish when requested.
