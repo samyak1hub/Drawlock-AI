@@ -580,3 +580,45 @@ def test_result_mode_change_clears_next_round_but_not_normal_drafts(tmp_path, mo
     next(x for x in app.checkbox if x.label == 'Enter results in a table').uncheck().run()
     assert app.session_state['pending'] == ordinary
     assert not app.exception
+
+
+def test_fractional_setup_does_not_replace_approved_event():
+    from copy import deepcopy
+    import streamlit as st
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Generate schedule').click().run()
+    button(app, 'Approve draft').click().run()
+    original = deepcopy(app.session_state['problem'])
+    approved = deepcopy(app.session_state['published'])
+    editor = st.data_editor
+    def fractional(data, **kwargs):
+        if 'duration' in data and 'earliest' in data:
+            data = data.copy()
+            data['duration'] = data['duration'].astype(float)
+            data.loc[0,'duration'] = 30.5
+            return data
+        return editor(data, **kwargs)
+    with patch('streamlit.data_editor', side_effect=fractional):
+        button(app, 'Save setup').click().run()
+    assert not app.exception
+    assert app.session_state['problem'] == original
+    assert app.session_state['published'] == approved
+    assert any('whole number' in x.value for x in app.error)
+
+
+def test_snapshot_storage_errors_keep_backup_and_current_state_available():
+    import sqlite3
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Generate schedule').click().run()
+    button(app, 'Approve draft').click().run()
+    approved = list(app.session_state['published'])
+    with patch('event_store.list_snapshots', side_effect=sqlite3.OperationalError('read unavailable')):
+        app.run()
+        assert not app.exception
+        assert any('Local snapshots unavailable' in x.value for x in app.warning)
+        assert any(x.label == 'Download current event JSON' for x in app.get('download_button'))
+        with patch('event_store.save_snapshot', side_effect=sqlite3.OperationalError('write unavailable')):
+            button(app, 'Save snapshot').click().run()
+        assert not app.exception
+        assert any('Could not save tournament' in x.value for x in app.error)
+    assert app.session_state['published'] == approved

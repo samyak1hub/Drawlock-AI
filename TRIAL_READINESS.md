@@ -1,8 +1,8 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 115 tests, and the current GitHub workflow
-runs 81 checks without the excluded datasets or local LLM. These checks establish
+The latest full local suite passed 156 tests, and the current GitHub workflow
+runs 109 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 
 ## Supported demonstration
@@ -15,7 +15,9 @@ software regression coverage, not tournament forecast reliability.
 - Record completed results in a table. Save and reopen snapshots containing
   the fixture and recorded results, or export and restore a JSON backup.
 - Advance one completed bracket stage at a time, including singles or doubles
-  byes paired with one completed feeder. Review and approve the new event.
+  byes paired with one completed feeder or another bye team. Use the verified
+  preview as a draft; approval archives the completed round locally before
+  activating the next schedule. Corrected inputs invalidate pending advancement.
 - Explore a partial round using projected finishes. Optional future-match
   repairs remain previews with no publication path.
 - Ask the local rule assistant for cited passages and inspect the original PDF.

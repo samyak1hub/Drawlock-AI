@@ -5,7 +5,7 @@ trained artifact and installed Ollama model available. Use a fresh sample
 session so demonstration changes do not overwrite a live tournament.
 
 1. Run `.venv/bin/python check_setup.py --ollama` and `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
-   115 tests and identify any changes since that run.
+   156 tests and identify any changes since that run.
 2. Start Ollama and the app using the workspace runtime instructions. Launch
    `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000`.
 3. Generate the example schedule, review it, and approve the draft. Explain
@@ -21,11 +21,20 @@ session so demonstration changes do not overwrite a live tournament.
 7. Ask the scoring question and inspect its page 5 source quote. Explain that
    provenance checking is separate from semantic correctness.
 8. Demonstrate completed-round advancement with example_finals_input.json via
-   the command line, then show the app's results table and manual fixture mappings. Save and reopen a snapshot containing recorded results.
+   the command line, then show the app's results table and manual fixture mappings.
+   Create a completed-round preview and use it as a draft. Confirm the old round
+   stays active until approval and the completed round and results are archived.
+   Correct a result before approval and show that a fresh preview is required.
+   Optional ML next-round forecasts need discipline and round on every target.
    Partial-round previews use projected durations and have no publication path.
-9. Present EVALUATION_REPORT.md. Include the adjusted duration baseline and the
-   absence of demonstrated historical gains from winner weighting.
-10. Finish by saving a new snapshot or restoring the original demonstration
+9. Download a trial pack from the evaluation panel. Show the original approved
+   event and timing template with blank observed times. Explain how a completed
+   log is compared with that original schedule after play.
+10. Present EVALUATION_REPORT.md and both baseline comparison expanders. Explain
+    that discipline-plus-round has lower median MAE, while model P80 has lower
+    simulated delay at higher reserved time than its padded baseline. Include
+    the absence of demonstrated historical gains from winner weighting.
+11. Finish by saving a new snapshot or restoring the original demonstration
     snapshot. Preserve downloaded backups outside the Cloud environment.
 
 Useful commands for reproducing stored evidence include

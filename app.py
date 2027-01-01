@@ -118,9 +118,13 @@ with tabs[0]:
                 save_snapshot(snapshot_name, st.session_state.problem,
                               st.session_state.published, st.session_state.started, result_entry=recorded_entry())
                 st.success("Tournament saved.")
-            except (ValueError, OSError) as exc:
+            except (ValueError, OSError, sqlite3.Error) as exc:
                 st.error(f"Could not save tournament: {exc}")
-        snapshots = list_snapshots()
+        try:
+            snapshots = list_snapshots()
+        except (ValueError, OSError, sqlite3.Error) as exc:
+            snapshots = []
+            st.warning(f'Local snapshots unavailable. Download the current event JSON for backup: {exc}')
         if snapshots:
             choices = {f"{item['name']} · {item['created_at']}": item['id'] for item in snapshots}
             selected = st.selectbox("Saved tournaments", list(choices))
@@ -134,7 +138,7 @@ with tabs[0]:
                     invalidate_forecast()
                     restore_result_entry(restored)
                     st.rerun()
-                except (ValueError, OSError, KeyError) as exc:
+                except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
                     st.error(f"Could not open tournament: {exc}")
         export = {"version": 1, "problem": st.session_state.problem,
                   "published": st.session_state.published, "started": st.session_state.started}
@@ -171,21 +175,8 @@ with tabs[0]:
         try:
             if st.session_state.started:
                 raise ValueError("Cannot replace the setup while matches are marked started.")
-            court_list = [x.strip() for x in courts.split(",") if x.strip()]
-            matches = []
-            original = {m["id"]: m for m in problem["matches"]}
-            for row in edited.to_dict("records"):
-                match = deepcopy(original.get(str(row["id"]), {}))
-                match.update(id=str(row["id"]).strip(), players=[p.strip() for p in str(row["players"]).split(",") if p.strip()],
-                             duration=int(row["duration"]), earliest=int(row["earliest"]))
-                fixed = str(row.get("fixed_court") or "").strip()
-                if fixed:
-                    match["fixed_court"] = fixed
-                else:
-                    match.pop("fixed_court", None)
-                matches.append(match)
-            updated = deepcopy(problem)
-            updated.update(courts=court_list, rest=int(rest), horizon=int(horizon), matches=matches)
+            from setup_entry import updated_problem
+            updated = updated_problem(problem, edited.to_dict('records'), courts, rest, horizon)
             # The scheduler validates the full input before state is changed.
             schedule(updated, time_limit_seconds=1)
             st.session_state.problem = updated

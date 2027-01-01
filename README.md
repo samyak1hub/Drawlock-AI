@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 106 core tests cover scheduling, independent verification, feeder ranking,
+The 109 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 151 tests and also requires excluded resources.
+The full workspace suite has 156 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -337,3 +337,10 @@ Sessions share only four editions and are not independent trials. These are
 reused historical durations in simulated sessions, not real venue observations
 or a statistical-significance or causal scheduling claim. The evaluation tab
 provides both the duration comparison and this scheduling replay for download.
+
+Setup-table entry rejects fractional, missing and nonfinite minute values instead
+of rounding them. Match IDs and players must be text. Surrounding ID whitespace
+is trimmed before looking up existing constraints, preserving fields such as
+fixed starts and latest starts. The scheduler validates the resulting setup
+before replacing session state. If local snapshot reads or writes fail, the app
+shows the error while retaining the active event and its JSON backup download.
