@@ -132,3 +132,23 @@ partition; empirical baselines here use training rows alone. This adds a
 comparison on reused evidence, not a new independent holdout. Per-edition
 results are descriptive and span only four editions. No scheduling or
 statistical-significance claim follows from these duration metrics.
+
+## Stronger baseline scheduling replay
+
+The unchanged 540-match chronological holdout was replayed in 77 simulated
+two-court sessions with six allowance policies. Every initial and replayed
+schedule was independently verified. Training-only discipline-plus-round P80
+produced 85 late starts, 1157 delay minutes and 32,129 reserved match-minutes.
+Adding two minutes produced 78 late starts, 949 delay minutes and 33,209
+reserved match-minutes. Model P80 produced 78 late starts, 853 delay minutes
+and 33,764 reserved match-minutes. Thus the model's 96 fewer delay minutes
+versus the stronger padded baseline cost 555 additional reserved match-minutes.
+
+`delay_results.json` includes per-edition totals and paired session counts.
+Methods may produce different court assignments and orderings, so this assesses
+the complete forecast-plus-scheduler policy, not only forecast errors. Finish
+time totals sum separate sessions and are not one tournament's completion time.
+Sessions share only four editions and are not independent trials. These are
+reused historical durations in simulated sessions, not real venue observations
+or a statistical-significance or causal scheduling claim. The evaluation tab
+provides both the duration comparison and this scheduling replay for download.

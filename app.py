@@ -304,6 +304,18 @@ with tabs[2]:
         st.caption(comparison['limitations'])
         st.download_button('Download duration baseline comparison', json.dumps(comparison, indent=2),
                            file_name='duration-comparison.json', mime='application/json')
+    with st.expander('Duration policies in simulated scheduling'):
+        replay = json.loads(Path(__file__).with_name('delay_results.json').read_text())
+        st.caption(f"{replay['session_count']} simulated sessions. Compare late starts and delay together with reserved minutes.")
+        st.dataframe(pd.DataFrame([dict(Policy=name, **{key: values[key] for key in
+                        ('matches', 'late_starts', 'delay_minutes', 'reserved_minutes')})
+                        for name, values in replay['totals'].items()]), hide_index=True, width='stretch')
+        st.dataframe(pd.DataFrame([dict(Baseline=name, **values)
+                                  for name, values in replay['paired_model_p80'].items()]),
+                     hide_index=True, width='stretch')
+        st.caption(replay['limitations'])
+        st.download_button('Download scheduling replay comparison', json.dumps(replay, indent=2),
+                           file_name='scheduling-replay.json', mime='application/json')
     with st.expander("Compare an actual timing log with this event"):
         st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
         if st.session_state.published:

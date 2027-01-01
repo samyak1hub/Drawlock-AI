@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 104 core tests cover scheduling, independent verification, feeder ranking,
+The 106 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 149 tests and also requires excluded resources.
+The full workspace suite has 151 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -317,3 +317,23 @@ stronger baseline gives coverage 441/540 with 61.43 average allowance.
 Results by edition and limitations are included in the JSON and available
 from Model & evaluation. This is reused historical evidence, with four test
 editions, and does not demonstrate a causal scheduling benefit.
+
+## Stronger baseline scheduling replay
+
+The unchanged 540-match chronological holdout was replayed in 77 simulated
+two-court sessions with six allowance policies. Every initial and replayed
+schedule was independently verified. Training-only discipline-plus-round P80
+produced 85 late starts, 1157 delay minutes and 32,129 reserved match-minutes.
+Adding two minutes produced 78 late starts, 949 delay minutes and 33,209
+reserved match-minutes. Model P80 produced 78 late starts, 853 delay minutes
+and 33,764 reserved match-minutes. Thus the model's 96 fewer delay minutes
+versus the stronger padded baseline cost 555 additional reserved match-minutes.
+
+`delay_results.json` includes per-edition totals and paired session counts.
+Methods may produce different court assignments and orderings, so this assesses
+the complete forecast-plus-scheduler policy, not only forecast errors. Finish
+time totals sum separate sessions and are not one tournament's completion time.
+Sessions share only four editions and are not independent trials. These are
+reused historical durations in simulated sessions, not real venue observations
+or a statistical-significance or causal scheduling claim. The evaluation tab
+provides both the duration comparison and this scheduling replay for download.

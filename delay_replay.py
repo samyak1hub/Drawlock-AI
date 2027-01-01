@@ -40,10 +40,21 @@ def simulate_delays(problem, plan, actual):
 def evaluate(data):
     train = data[data.split.eq("train")]
     test = data[data.split.eq("test")].copy()
+    if train.empty or test.empty:
+        raise ValueError('Nonempty training and test partitions are required')
+    if pd.to_datetime(train.date).max() >= pd.to_datetime(test.date).min():
+        raise ValueError('Training records must precede the test period')
     forecasts = predict_duration(test[["discipline", "round", "elo_gap"]])
-    methods = ["discipline_p80", "discipline_plus_two", "model_p50", "model_p80"]
+    if not forecasts.index.equals(test.index):
+        raise ValueError('Predictions must retain test row indexes')
+    methods = ["discipline_p80", "discipline_plus_two", "discipline_round_p80",
+               "discipline_round_plus_two", "model_p50", "model_p80"]
     test["discipline_p80"] = test.discipline.map(train.groupby("discipline").duration_minutes.quantile(.8))
     test["discipline_plus_two"] = test.discipline_p80 + 2
+    grouped = train.groupby(['discipline', 'round']).duration_minutes.quantile(.8)
+    test['discipline_round_p80'] = [grouped.get((r.discipline, r.round), r.discipline_p80)
+                                    for r in test.itertuples()]
+    test['discipline_round_plus_two'] = test.discipline_round_p80 + 2
     test["model_p50"] = forecasts.p50_minutes
     test["model_p80"] = forecasts.p80_minutes
     sessions = []
@@ -66,7 +77,24 @@ def evaluate(data):
                        for key in sessions[0]["results"][method]} for method in methods}
     if any(t["matches"] != len(test) for t in totals.values()):
         raise ValueError("Incomplete holdout coverage")
-    return dict(session_count=len(sessions), totals=totals, sessions=sessions)
+    editions = {}
+    for edition in sorted(test.edition.unique()):
+        subset = [s for s in sessions if s['edition'] == edition]
+        editions[str(edition)] = {method: {key: sum(s['results'][method][key] for s in subset)
+                                          for key in totals[method]} for method in methods}
+    paired = {}
+    for baseline in methods:
+        if baseline == 'model_p80':
+            continue
+        deltas = [s['results']['model_p80']['delay_minutes'] - s['results'][baseline]['delay_minutes']
+                  for s in sessions]
+        paired[baseline] = dict(model_lower_delay_sessions=sum(d < 0 for d in deltas),
+                                equal_delay_sessions=sum(d == 0 for d in deltas),
+                                model_higher_delay_sessions=sum(d > 0 for d in deltas),
+                                model_minus_baseline_delay_minutes=sum(deltas))
+    return dict(session_count=len(sessions), totals=totals, sessions=sessions,
+                editions=editions, paired_model_p80=paired,
+                limitations='Reused historical holdout grouped into simulated sessions of up to eight matches by edition and round. Each method can produce a different verified schedule. Recorded durations are replayed with fixed announced court/order and delayed starts. No venue disruptions or complete event timelines are modeled. Session outcomes share editions and are not independent samples. All total fields, including finish times, sum across separate sessions. Baselines use training rows only; frozen model calibration is unchanged. No causal or significance claim.')
 
 
 if __name__ == "__main__":

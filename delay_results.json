@@ -17,6 +17,22 @@
       "planned_finish": 17208,
       "actual_finish": 16670
     },
+    "discipline_round_p80": {
+      "matches": 540,
+      "late_starts": 85,
+      "delay_minutes": 1157,
+      "reserved_minutes": 32129,
+      "planned_finish": 16358,
+      "actual_finish": 16336
+    },
+    "discipline_round_plus_two": {
+      "matches": 540,
+      "late_starts": 78,
+      "delay_minutes": 949,
+      "reserved_minutes": 33209,
+      "planned_finish": 16906,
+      "actual_finish": 16642
+    },
     "model_p50": {
       "matches": 540,
       "late_starts": 228,
@@ -55,6 +71,22 @@
           "reserved_minutes": 245,
           "planned_finish": 125,
           "actual_finish": 148
+        },
+        "discipline_round_p80": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 24,
+          "reserved_minutes": 249,
+          "planned_finish": 130,
+          "actual_finish": 144
+        },
+        "discipline_round_plus_two": {
+          "matches": 4,
+          "late_starts": 1,
+          "delay_minutes": 22,
+          "reserved_minutes": 257,
+          "planned_finish": 134,
+          "actual_finish": 146
         },
         "model_p50": {
           "matches": 4,
@@ -95,6 +127,22 @@
           "planned_finish": 239,
           "actual_finish": 222
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 476,
+          "planned_finish": 240,
+          "actual_finish": 234
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 492,
+          "planned_finish": 248,
+          "actual_finish": 240
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -134,6 +182,22 @@
           "planned_finish": 263,
           "actual_finish": 256
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 538,
+          "planned_finish": 274,
+          "actual_finish": 272
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 554,
+          "planned_finish": 282,
+          "actual_finish": 278
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 6,
@@ -169,6 +233,22 @@
           "matches": 8,
           "late_starts": 1,
           "delay_minutes": 15,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 262
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 21,
+          "reserved_minutes": 464,
+          "planned_finish": 232,
+          "actual_finish": 258
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 19,
           "reserved_minutes": 480,
           "planned_finish": 240,
           "actual_finish": 262
@@ -212,6 +292,22 @@
           "planned_finish": 254,
           "actual_finish": 236
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 487,
+          "planned_finish": 244,
+          "actual_finish": 225
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 503,
+          "planned_finish": 252,
+          "actual_finish": 231
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -251,6 +347,22 @@
           "planned_finish": 233,
           "actual_finish": 245
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 52,
+          "reserved_minutes": 454,
+          "planned_finish": 227,
+          "actual_finish": 241
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 44,
+          "reserved_minutes": 470,
+          "planned_finish": 235,
+          "actual_finish": 243
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 6,
@@ -288,6 +400,22 @@
           "delay_minutes": 80,
           "reserved_minutes": 531,
           "planned_finish": 268,
+          "actual_finish": 263
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 5,
+          "delay_minutes": 116,
+          "reserved_minutes": 498,
+          "planned_finish": 250,
+          "actual_finish": 263
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 98,
+          "reserved_minutes": 514,
+          "planned_finish": 258,
           "actual_finish": 263
         },
         "model_p50": {
@@ -329,6 +457,22 @@
           "planned_finish": 69,
           "actual_finish": 49
         },
+        "discipline_round_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 130,
+          "planned_finish": 65,
+          "actual_finish": 49
+        },
+        "discipline_round_plus_two": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 134,
+          "planned_finish": 67,
+          "actual_finish": 49
+        },
         "model_p50": {
           "matches": 2,
           "late_starts": 0,
@@ -367,6 +511,22 @@
           "reserved_minutes": 504,
           "planned_finish": 254,
           "actual_finish": 252
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 24,
+          "reserved_minutes": 449,
+          "planned_finish": 226,
+          "actual_finish": 221
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 18,
+          "reserved_minutes": 465,
+          "planned_finish": 234,
+          "actual_finish": 227
         },
         "model_p50": {
           "matches": 8,
@@ -407,6 +567,22 @@
           "planned_finish": 254,
           "actual_finish": 223
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 456,
+          "planned_finish": 229,
+          "actual_finish": 231
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 472,
+          "planned_finish": 237,
+          "actual_finish": 237
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 1,
@@ -445,6 +621,22 @@
           "reserved_minutes": 498,
           "planned_finish": 250,
           "actual_finish": 243
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 457,
+          "planned_finish": 230,
+          "actual_finish": 212
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 473,
+          "planned_finish": 238,
+          "actual_finish": 218
         },
         "model_p50": {
           "matches": 8,
@@ -485,6 +677,22 @@
           "planned_finish": 245,
           "actual_finish": 253
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 39,
+          "reserved_minutes": 450,
+          "planned_finish": 226,
+          "actual_finish": 267
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 33,
+          "reserved_minutes": 466,
+          "planned_finish": 234,
+          "actual_finish": 271
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -523,6 +731,22 @@
           "reserved_minutes": 499,
           "planned_finish": 251,
           "actual_finish": 254
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 25,
+          "reserved_minutes": 465,
+          "planned_finish": 234,
+          "actual_finish": 250
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 17,
+          "reserved_minutes": 481,
+          "planned_finish": 242,
+          "actual_finish": 252
         },
         "model_p50": {
           "matches": 8,
@@ -563,6 +787,22 @@
           "planned_finish": 255,
           "actual_finish": 239
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 464,
+          "planned_finish": 233,
+          "actual_finish": 235
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 480,
+          "planned_finish": 241,
+          "actual_finish": 229
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 1,
@@ -601,6 +841,22 @@
           "reserved_minutes": 501,
           "planned_finish": 251,
           "actual_finish": 273
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 39,
+          "reserved_minutes": 461,
+          "planned_finish": 231,
+          "actual_finish": 250
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 4,
+          "delay_minutes": 29,
+          "reserved_minutes": 477,
+          "planned_finish": 239,
+          "actual_finish": 254
         },
         "model_p50": {
           "matches": 8,
@@ -641,6 +897,22 @@
           "planned_finish": 257,
           "actual_finish": 258
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 21,
+          "reserved_minutes": 460,
+          "planned_finish": 230,
+          "actual_finish": 259
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 17,
+          "reserved_minutes": 476,
+          "planned_finish": 238,
+          "actual_finish": 263
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 4,
@@ -679,6 +951,22 @@
           "reserved_minutes": 178,
           "planned_finish": 117,
           "actual_finish": 102
+        },
+        "discipline_round_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 164,
+          "planned_finish": 108,
+          "actual_finish": 99
+        },
+        "discipline_round_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 170,
+          "planned_finish": 112,
+          "actual_finish": 101
         },
         "model_p50": {
           "matches": 3,
@@ -719,6 +1007,22 @@
           "planned_finish": 250,
           "actual_finish": 267
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 24,
+          "reserved_minutes": 533,
+          "planned_finish": 267,
+          "actual_finish": 286
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 19,
+          "reserved_minutes": 549,
+          "planned_finish": 275,
+          "actual_finish": 290
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -757,6 +1061,22 @@
           "reserved_minutes": 314,
           "planned_finish": 178,
           "actual_finish": 189
+        },
+        "discipline_round_p80": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 18,
+          "reserved_minutes": 324,
+          "planned_finish": 168,
+          "actual_finish": 201
+        },
+        "discipline_round_plus_two": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 16,
+          "reserved_minutes": 334,
+          "planned_finish": 174,
+          "actual_finish": 203
         },
         "model_p50": {
           "matches": 5,
@@ -797,6 +1117,22 @@
           "planned_finish": 246,
           "actual_finish": 231
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 500,
+          "planned_finish": 257,
+          "actual_finish": 244
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 516,
+          "planned_finish": 265,
+          "actual_finish": 250
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -836,6 +1172,22 @@
           "planned_finish": 268,
           "actual_finish": 267
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 552,
+          "planned_finish": 278,
+          "actual_finish": 287
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 568,
+          "planned_finish": 286,
+          "actual_finish": 293
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 6,
@@ -873,6 +1225,22 @@
           "delay_minutes": 0,
           "reserved_minutes": 116,
           "planned_finish": 58,
+          "actual_finish": 52
+        },
+        "discipline_round_p80": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 106,
+          "planned_finish": 53,
+          "actual_finish": 52
+        },
+        "discipline_round_plus_two": {
+          "matches": 2,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 110,
+          "planned_finish": 55,
           "actual_finish": 52
         },
         "model_p50": {
@@ -914,6 +1282,22 @@
           "planned_finish": 240,
           "actual_finish": 241
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 47,
+          "reserved_minutes": 464,
+          "planned_finish": 232,
+          "actual_finish": 235
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 41,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 237
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 4,
@@ -953,6 +1337,22 @@
           "planned_finish": 252,
           "actual_finish": 250
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 464,
+          "planned_finish": 233,
+          "actual_finish": 237
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 480,
+          "planned_finish": 241,
+          "actual_finish": 243
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 2,
@@ -990,6 +1390,22 @@
           "delay_minutes": 90,
           "reserved_minutes": 540,
           "planned_finish": 270,
+          "actual_finish": 313
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 120,
+          "reserved_minutes": 502,
+          "planned_finish": 251,
+          "actual_finish": 313
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 108,
+          "reserved_minutes": 518,
+          "planned_finish": 259,
           "actual_finish": 313
         },
         "model_p50": {
@@ -1031,6 +1447,22 @@
           "planned_finish": 254,
           "actual_finish": 244
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 27,
+          "reserved_minutes": 492,
+          "planned_finish": 246,
+          "actual_finish": 240
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 508,
+          "planned_finish": 254,
+          "actual_finish": 246
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -1069,6 +1501,22 @@
           "reserved_minutes": 243,
           "planned_finish": 127,
           "actual_finish": 99
+        },
+        "discipline_round_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 239,
+          "planned_finish": 123,
+          "actual_finish": 95
+        },
+        "discipline_round_plus_two": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 247,
+          "planned_finish": 127,
+          "actual_finish": 97
         },
         "model_p50": {
           "matches": 4,
@@ -1109,6 +1557,22 @@
           "planned_finish": 250,
           "actual_finish": 264
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 86,
+          "reserved_minutes": 453,
+          "planned_finish": 227,
+          "actual_finish": 231
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 6,
+          "delay_minutes": 63,
+          "reserved_minutes": 469,
+          "planned_finish": 235,
+          "actual_finish": 231
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 4,
@@ -1147,6 +1611,22 @@
           "reserved_minutes": 506,
           "planned_finish": 253,
           "actual_finish": 262
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 19,
+          "reserved_minutes": 464,
+          "planned_finish": 234,
+          "actual_finish": 247
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 15,
+          "reserved_minutes": 480,
+          "planned_finish": 242,
+          "actual_finish": 251
         },
         "model_p50": {
           "matches": 8,
@@ -1187,6 +1667,22 @@
           "planned_finish": 256,
           "actual_finish": 267
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 6,
+          "reserved_minutes": 464,
+          "planned_finish": 233,
+          "actual_finish": 251
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 480,
+          "planned_finish": 241,
+          "actual_finish": 255
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -1224,6 +1720,22 @@
           "delay_minutes": 3,
           "reserved_minutes": 506,
           "planned_finish": 253,
+          "actual_finish": 247
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 464,
+          "planned_finish": 234,
+          "actual_finish": 241
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 480,
+          "planned_finish": 242,
           "actual_finish": 247
         },
         "model_p50": {
@@ -1265,6 +1777,22 @@
           "planned_finish": 254,
           "actual_finish": 244
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 17,
+          "reserved_minutes": 460,
+          "planned_finish": 230,
+          "actual_finish": 243
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 476,
+          "planned_finish": 238,
+          "actual_finish": 232
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 2,
@@ -1303,6 +1831,22 @@
           "reserved_minutes": 484,
           "planned_finish": 244,
           "actual_finish": 237
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 6,
+          "reserved_minutes": 443,
+          "planned_finish": 223,
+          "actual_finish": 200
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 459,
+          "planned_finish": 231,
+          "actual_finish": 206
         },
         "model_p50": {
           "matches": 8,
@@ -1343,6 +1887,22 @@
           "planned_finish": 256,
           "actual_finish": 273
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 26,
+          "reserved_minutes": 468,
+          "planned_finish": 234,
+          "actual_finish": 239
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 24,
+          "reserved_minutes": 484,
+          "planned_finish": 242,
+          "actual_finish": 243
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -1381,6 +1941,22 @@
           "reserved_minutes": 489,
           "planned_finish": 245,
           "actual_finish": 218
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 446,
+          "planned_finish": 223,
+          "actual_finish": 228
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 462,
+          "planned_finish": 231,
+          "actual_finish": 234
         },
         "model_p50": {
           "matches": 8,
@@ -1421,6 +1997,22 @@
           "planned_finish": 120,
           "actual_finish": 96
         },
+        "discipline_round_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 175,
+          "planned_finish": 112,
+          "actual_finish": 105
+        },
+        "discipline_round_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 181,
+          "planned_finish": 116,
+          "actual_finish": 107
+        },
         "model_p50": {
           "matches": 3,
           "late_starts": 0,
@@ -1460,6 +2052,22 @@
           "planned_finish": 255,
           "actual_finish": 269
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 533,
+          "planned_finish": 267,
+          "actual_finish": 289
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 549,
+          "planned_finish": 275,
+          "actual_finish": 295
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 6,
@@ -1497,6 +2105,22 @@
           "delay_minutes": 0,
           "reserved_minutes": 58,
           "planned_finish": 58,
+          "actual_finish": 50
+        },
+        "discipline_round_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 69,
+          "planned_finish": 69,
+          "actual_finish": 50
+        },
+        "discipline_round_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 71,
+          "planned_finish": 71,
           "actual_finish": 50
         },
         "model_p50": {
@@ -1538,6 +2162,22 @@
           "planned_finish": 128,
           "actual_finish": 118
         },
+        "discipline_round_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 262,
+          "planned_finish": 132,
+          "actual_finish": 133
+        },
+        "discipline_round_plus_two": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 270,
+          "planned_finish": 136,
+          "actual_finish": 135
+        },
         "model_p50": {
           "matches": 4,
           "late_starts": 1,
@@ -1576,6 +2216,22 @@
           "reserved_minutes": 527,
           "planned_finish": 264,
           "actual_finish": 241
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 555,
+          "planned_finish": 281,
+          "actual_finish": 257
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 571,
+          "planned_finish": 289,
+          "actual_finish": 263
         },
         "model_p50": {
           "matches": 8,
@@ -1616,6 +2272,22 @@
           "planned_finish": 238,
           "actual_finish": 245
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 462,
+          "planned_finish": 234,
+          "actual_finish": 240
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 11,
+          "reserved_minutes": 478,
+          "planned_finish": 242,
+          "actual_finish": 246
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -1653,6 +2325,22 @@
           "delay_minutes": 0,
           "reserved_minutes": 61,
           "planned_finish": 61,
+          "actual_finish": 33
+        },
+        "discipline_round_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 61,
+          "planned_finish": 61,
+          "actual_finish": 33
+        },
+        "discipline_round_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 63,
+          "planned_finish": 63,
           "actual_finish": 33
         },
         "model_p50": {
@@ -1694,6 +2382,22 @@
           "planned_finish": 257,
           "actual_finish": 230
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 502,
+          "planned_finish": 251,
+          "actual_finish": 224
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 518,
+          "planned_finish": 259,
+          "actual_finish": 230
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 1,
@@ -1732,6 +2436,22 @@
           "reserved_minutes": 500,
           "planned_finish": 250,
           "actual_finish": 224
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 480,
+          "planned_finish": 240,
+          "actual_finish": 219
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 496,
+          "planned_finish": 248,
+          "actual_finish": 225
         },
         "model_p50": {
           "matches": 8,
@@ -1772,6 +2492,22 @@
           "planned_finish": 264,
           "actual_finish": 227
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 502,
+          "planned_finish": 251,
+          "actual_finish": 262
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 518,
+          "planned_finish": 259,
+          "actual_finish": 268
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -1810,6 +2546,22 @@
           "reserved_minutes": 487,
           "planned_finish": 245,
           "actual_finish": 236
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 471,
+          "planned_finish": 237,
+          "actual_finish": 235
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 487,
+          "planned_finish": 245,
+          "actual_finish": 241
         },
         "model_p50": {
           "matches": 8,
@@ -1850,6 +2602,22 @@
           "planned_finish": 120,
           "actual_finish": 95
         },
+        "discipline_round_p80": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 222,
+          "planned_finish": 116,
+          "actual_finish": 91
+        },
+        "discipline_round_plus_two": {
+          "matches": 4,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 230,
+          "planned_finish": 120,
+          "actual_finish": 93
+        },
         "model_p50": {
           "matches": 4,
           "late_starts": 0,
@@ -1888,6 +2656,22 @@
           "reserved_minutes": 487,
           "planned_finish": 244,
           "actual_finish": 208
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 29,
+          "reserved_minutes": 439,
+          "planned_finish": 220,
+          "actual_finish": 204
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 23,
+          "reserved_minutes": 455,
+          "planned_finish": 228,
+          "actual_finish": 210
         },
         "model_p50": {
           "matches": 8,
@@ -1928,6 +2712,22 @@
           "planned_finish": 244,
           "actual_finish": 215
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 7,
+          "reserved_minutes": 450,
+          "planned_finish": 227,
+          "actual_finish": 225
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 466,
+          "planned_finish": 235,
+          "actual_finish": 231
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -1966,6 +2766,22 @@
           "reserved_minutes": 520,
           "planned_finish": 260,
           "actual_finish": 233
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 5,
+          "reserved_minutes": 475,
+          "planned_finish": 238,
+          "actual_finish": 211
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 491,
+          "planned_finish": 246,
+          "actual_finish": 222
         },
         "model_p50": {
           "matches": 8,
@@ -2006,6 +2822,22 @@
           "planned_finish": 246,
           "actual_finish": 251
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 450,
+          "planned_finish": 226,
+          "actual_finish": 207
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 13,
+          "reserved_minutes": 466,
+          "planned_finish": 234,
+          "actual_finish": 213
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 2,
@@ -2044,6 +2876,22 @@
           "reserved_minutes": 506,
           "planned_finish": 253,
           "actual_finish": 224
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 460,
+          "planned_finish": 230,
+          "actual_finish": 210
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 476,
+          "planned_finish": 238,
+          "actual_finish": 216
         },
         "model_p50": {
           "matches": 8,
@@ -2084,6 +2932,22 @@
           "planned_finish": 253,
           "actual_finish": 241
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 468,
+          "planned_finish": 234,
+          "actual_finish": 251
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 484,
+          "planned_finish": 242,
+          "actual_finish": 257
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -2122,6 +2986,22 @@
           "reserved_minutes": 510,
           "planned_finish": 255,
           "actual_finish": 219
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 460,
+          "planned_finish": 230,
+          "actual_finish": 211
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 476,
+          "planned_finish": 238,
+          "actual_finish": 217
         },
         "model_p50": {
           "matches": 8,
@@ -2162,6 +3042,22 @@
           "planned_finish": 247,
           "actual_finish": 213
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 446,
+          "planned_finish": 223,
+          "actual_finish": 202
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 462,
+          "planned_finish": 231,
+          "actual_finish": 208
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 2,
@@ -2200,6 +3096,22 @@
           "reserved_minutes": 518,
           "planned_finish": 262,
           "actual_finish": 250
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 471,
+          "planned_finish": 237,
+          "actual_finish": 214
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 487,
+          "planned_finish": 245,
+          "actual_finish": 218
         },
         "model_p50": {
           "matches": 8,
@@ -2240,6 +3152,22 @@
           "planned_finish": 180,
           "actual_finish": 185
         },
+        "discipline_round_p80": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 17,
+          "reserved_minutes": 282,
+          "planned_finish": 164,
+          "actual_finish": 180
+        },
+        "discipline_round_plus_two": {
+          "matches": 5,
+          "late_starts": 1,
+          "delay_minutes": 15,
+          "reserved_minutes": 292,
+          "planned_finish": 170,
+          "actual_finish": 182
+        },
         "model_p50": {
           "matches": 5,
           "late_starts": 1,
@@ -2278,6 +3206,22 @@
           "reserved_minutes": 502,
           "planned_finish": 252,
           "actual_finish": 232
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 526,
+          "planned_finish": 265,
+          "actual_finish": 249
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 542,
+          "planned_finish": 273,
+          "actual_finish": 255
         },
         "model_p50": {
           "matches": 8,
@@ -2318,6 +3262,22 @@
           "planned_finish": 127,
           "actual_finish": 178
         },
+        "discipline_round_p80": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 46,
+          "reserved_minutes": 243,
+          "planned_finish": 124,
+          "actual_finish": 165
+        },
+        "discipline_round_plus_two": {
+          "matches": 4,
+          "late_starts": 2,
+          "delay_minutes": 42,
+          "reserved_minutes": 251,
+          "planned_finish": 128,
+          "actual_finish": 165
+        },
         "model_p50": {
           "matches": 4,
           "late_starts": 2,
@@ -2356,6 +3316,22 @@
           "reserved_minutes": 479,
           "planned_finish": 240,
           "actual_finish": 230
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 3,
+          "reserved_minutes": 477,
+          "planned_finish": 241,
+          "actual_finish": 232
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 1,
+          "reserved_minutes": 493,
+          "planned_finish": 249,
+          "actual_finish": 238
         },
         "model_p50": {
           "matches": 8,
@@ -2396,6 +3372,22 @@
           "planned_finish": 263,
           "actual_finish": 262
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 538,
+          "planned_finish": 274,
+          "actual_finish": 264
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 554,
+          "planned_finish": 282,
+          "actual_finish": 270
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 2,
@@ -2433,6 +3425,22 @@
           "delay_minutes": 0,
           "reserved_minutes": 58,
           "planned_finish": 58,
+          "actual_finish": 39
+        },
+        "discipline_round_p80": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 53,
+          "planned_finish": 53,
+          "actual_finish": 39
+        },
+        "discipline_round_plus_two": {
+          "matches": 1,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 55,
+          "planned_finish": 55,
           "actual_finish": 39
         },
         "model_p50": {
@@ -2474,6 +3482,22 @@
           "planned_finish": 256,
           "actual_finish": 258
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 29,
+          "reserved_minutes": 472,
+          "planned_finish": 236,
+          "actual_finish": 242
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 25,
+          "reserved_minutes": 488,
+          "planned_finish": 244,
+          "actual_finish": 248
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -2511,6 +3535,22 @@
           "delay_minutes": 25,
           "reserved_minutes": 482,
           "planned_finish": 242,
+          "actual_finish": 228
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 29,
+          "reserved_minutes": 474,
+          "planned_finish": 242,
+          "actual_finish": 224
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 25,
+          "reserved_minutes": 490,
+          "planned_finish": 250,
           "actual_finish": 228
         },
         "model_p50": {
@@ -2552,6 +3592,22 @@
           "planned_finish": 262,
           "actual_finish": 247
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 12,
+          "reserved_minutes": 498,
+          "planned_finish": 249,
+          "actual_finish": 234
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 10,
+          "reserved_minutes": 514,
+          "planned_finish": 257,
+          "actual_finish": 240
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -2590,6 +3646,22 @@
           "reserved_minutes": 506,
           "planned_finish": 254,
           "actual_finish": 235
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 489,
+          "planned_finish": 246,
+          "actual_finish": 230
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 505,
+          "planned_finish": 254,
+          "actual_finish": 236
         },
         "model_p50": {
           "matches": 8,
@@ -2630,6 +3702,22 @@
           "planned_finish": 116,
           "actual_finish": 114
         },
+        "discipline_round_p80": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 174,
+          "planned_finish": 116,
+          "actual_finish": 114
+        },
+        "discipline_round_plus_two": {
+          "matches": 3,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 180,
+          "planned_finish": 120,
+          "actual_finish": 116
+        },
         "model_p50": {
           "matches": 3,
           "late_starts": 1,
@@ -2668,6 +3756,22 @@
           "reserved_minutes": 495,
           "planned_finish": 248,
           "actual_finish": 257
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 12,
+          "reserved_minutes": 454,
+          "planned_finish": 227,
+          "actual_finish": 241
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 9,
+          "reserved_minutes": 470,
+          "planned_finish": 235,
+          "actual_finish": 247
         },
         "model_p50": {
           "matches": 8,
@@ -2708,6 +3812,22 @@
           "planned_finish": 254,
           "actual_finish": 240
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 456,
+          "planned_finish": 230,
+          "actual_finish": 209
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 472,
+          "planned_finish": 238,
+          "actual_finish": 215
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -2746,6 +3866,22 @@
           "reserved_minutes": 470,
           "planned_finish": 235,
           "actual_finish": 234
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 4,
+          "reserved_minutes": 440,
+          "planned_finish": 220,
+          "actual_finish": 222
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 1,
+          "delay_minutes": 2,
+          "reserved_minutes": 456,
+          "planned_finish": 228,
+          "actual_finish": 228
         },
         "model_p50": {
           "matches": 8,
@@ -2786,6 +3922,22 @@
           "planned_finish": 265,
           "actual_finish": 271
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 27,
+          "reserved_minutes": 470,
+          "planned_finish": 236,
+          "actual_finish": 223
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 21,
+          "reserved_minutes": 486,
+          "planned_finish": 244,
+          "actual_finish": 229
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 1,
@@ -2824,6 +3976,22 @@
           "reserved_minutes": 512,
           "planned_finish": 256,
           "actual_finish": 240
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 472,
+          "planned_finish": 238,
+          "actual_finish": 237
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 488,
+          "planned_finish": 246,
+          "actual_finish": 243
         },
         "model_p50": {
           "matches": 8,
@@ -2864,6 +4032,22 @@
           "planned_finish": 252,
           "actual_finish": 238
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 449,
+          "planned_finish": 226,
+          "actual_finish": 251
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 465,
+          "planned_finish": 234,
+          "actual_finish": 257
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 3,
@@ -2902,6 +4086,22 @@
           "reserved_minutes": 502,
           "planned_finish": 252,
           "actual_finish": 248
+        },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 64,
+          "reserved_minutes": 453,
+          "planned_finish": 227,
+          "actual_finish": 255
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 56,
+          "reserved_minutes": 469,
+          "planned_finish": 235,
+          "actual_finish": 257
         },
         "model_p50": {
           "matches": 8,
@@ -2942,6 +4142,22 @@
           "planned_finish": 254,
           "actual_finish": 228
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 12,
+          "reserved_minutes": 464,
+          "planned_finish": 233,
+          "actual_finish": 222
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 8,
+          "reserved_minutes": 480,
+          "planned_finish": 241,
+          "actual_finish": 226
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 4,
@@ -2980,6 +4196,22 @@
           "reserved_minutes": 373,
           "planned_finish": 187,
           "actual_finish": 194
+        },
+        "discipline_round_p80": {
+          "matches": 6,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 346,
+          "planned_finish": 175,
+          "actual_finish": 183
+        },
+        "discipline_round_plus_two": {
+          "matches": 6,
+          "late_starts": 0,
+          "delay_minutes": 0,
+          "reserved_minutes": 358,
+          "planned_finish": 181,
+          "actual_finish": 187
         },
         "model_p50": {
           "matches": 6,
@@ -3020,6 +4252,22 @@
           "planned_finish": 252,
           "actual_finish": 251
         },
+        "discipline_round_p80": {
+          "matches": 8,
+          "late_starts": 3,
+          "delay_minutes": 19,
+          "reserved_minutes": 526,
+          "planned_finish": 265,
+          "actual_finish": 267
+        },
+        "discipline_round_plus_two": {
+          "matches": 8,
+          "late_starts": 2,
+          "delay_minutes": 14,
+          "reserved_minutes": 542,
+          "planned_finish": 273,
+          "actual_finish": 271
+        },
         "model_p50": {
           "matches": 8,
           "late_starts": 5,
@@ -3038,5 +4286,240 @@
         }
       }
     }
-  ]
+  ],
+  "editions": {
+    "2025 KAPAL API Indonesia Open 2025": {
+      "discipline_p80": {
+        "matches": 129,
+        "late_starts": 25,
+        "delay_minutes": 357,
+        "reserved_minutes": 7807,
+        "planned_finish": 3945,
+        "actual_finish": 3971
+      },
+      "discipline_plus_two": {
+        "matches": 129,
+        "late_starts": 22,
+        "delay_minutes": 285,
+        "reserved_minutes": 8065,
+        "planned_finish": 4075,
+        "actual_finish": 4045
+      },
+      "discipline_round_p80": {
+        "matches": 129,
+        "late_starts": 29,
+        "delay_minutes": 391,
+        "reserved_minutes": 7655,
+        "planned_finish": 3876,
+        "actual_finish": 3996
+      },
+      "discipline_round_plus_two": {
+        "matches": 129,
+        "late_starts": 25,
+        "delay_minutes": 318,
+        "reserved_minutes": 7913,
+        "planned_finish": 4006,
+        "actual_finish": 4054
+      },
+      "model_p50": {
+        "matches": 129,
+        "late_starts": 65,
+        "delay_minutes": 1549,
+        "reserved_minutes": 5541,
+        "planned_finish": 2792,
+        "actual_finish": 3606
+      },
+      "model_p80": {
+        "matches": 129,
+        "late_starts": 28,
+        "delay_minutes": 310,
+        "reserved_minutes": 7943,
+        "planned_finish": 4020,
+        "actual_finish": 3953
+      }
+    },
+    "2025 PETRONAS Malaysia Open 2025": {
+      "discipline_p80": {
+        "matches": 135,
+        "late_starts": 24,
+        "delay_minutes": 368,
+        "reserved_minutes": 8218,
+        "planned_finish": 4199,
+        "actual_finish": 4241
+      },
+      "discipline_plus_two": {
+        "matches": 135,
+        "late_starts": 21,
+        "delay_minutes": 313,
+        "reserved_minutes": 8488,
+        "planned_finish": 4337,
+        "actual_finish": 4313
+      },
+      "discipline_round_p80": {
+        "matches": 135,
+        "late_starts": 24,
+        "delay_minutes": 406,
+        "reserved_minutes": 8082,
+        "planned_finish": 4127,
+        "actual_finish": 4228
+      },
+      "discipline_round_plus_two": {
+        "matches": 135,
+        "late_starts": 23,
+        "delay_minutes": 339,
+        "reserved_minutes": 8352,
+        "planned_finish": 4265,
+        "actual_finish": 4285
+      },
+      "model_p50": {
+        "matches": 135,
+        "late_starts": 65,
+        "delay_minutes": 1634,
+        "reserved_minutes": 5800,
+        "planned_finish": 2965,
+        "actual_finish": 3661
+      },
+      "model_p80": {
+        "matches": 135,
+        "late_starts": 21,
+        "delay_minutes": 240,
+        "reserved_minutes": 8408,
+        "planned_finish": 4302,
+        "actual_finish": 4189
+      }
+    },
+    "2025 SYED MODI India International 2025": {
+      "discipline_p80": {
+        "matches": 142,
+        "late_starts": 15,
+        "delay_minutes": 116,
+        "reserved_minutes": 8639,
+        "planned_finish": 4379,
+        "actual_finish": 4022
+      },
+      "discipline_plus_two": {
+        "matches": 142,
+        "late_starts": 14,
+        "delay_minutes": 84,
+        "reserved_minutes": 8923,
+        "planned_finish": 4523,
+        "actual_finish": 4120
+      },
+      "discipline_round_p80": {
+        "matches": 142,
+        "late_starts": 11,
+        "delay_minutes": 103,
+        "reserved_minutes": 8444,
+        "planned_finish": 4297,
+        "actual_finish": 4058
+      },
+      "discipline_round_plus_two": {
+        "matches": 142,
+        "late_starts": 11,
+        "delay_minutes": 79,
+        "reserved_minutes": 8728,
+        "planned_finish": 4441,
+        "actual_finish": 4163
+      },
+      "model_p50": {
+        "matches": 142,
+        "late_starts": 41,
+        "delay_minutes": 665,
+        "reserved_minutes": 6361,
+        "planned_finish": 3229,
+        "actual_finish": 3398
+      },
+      "model_p80": {
+        "matches": 142,
+        "late_starts": 9,
+        "delay_minutes": 46,
+        "reserved_minutes": 9129,
+        "planned_finish": 4629,
+        "actual_finish": 4286
+      }
+    },
+    "2025 YONEX All England Open Badminton Championships 2025": {
+      "discipline_p80": {
+        "matches": 134,
+        "late_starts": 23,
+        "delay_minutes": 254,
+        "reserved_minutes": 8134,
+        "planned_finish": 4137,
+        "actual_finish": 4104
+      },
+      "discipline_plus_two": {
+        "matches": 134,
+        "late_starts": 21,
+        "delay_minutes": 201,
+        "reserved_minutes": 8402,
+        "planned_finish": 4273,
+        "actual_finish": 4192
+      },
+      "discipline_round_p80": {
+        "matches": 134,
+        "late_starts": 21,
+        "delay_minutes": 257,
+        "reserved_minutes": 7948,
+        "planned_finish": 4058,
+        "actual_finish": 4054
+      },
+      "discipline_round_plus_two": {
+        "matches": 134,
+        "late_starts": 19,
+        "delay_minutes": 213,
+        "reserved_minutes": 8216,
+        "planned_finish": 4194,
+        "actual_finish": 4140
+      },
+      "model_p50": {
+        "matches": 134,
+        "late_starts": 57,
+        "delay_minutes": 1231,
+        "reserved_minutes": 5712,
+        "planned_finish": 2900,
+        "actual_finish": 3582
+      },
+      "model_p80": {
+        "matches": 134,
+        "late_starts": 20,
+        "delay_minutes": 257,
+        "reserved_minutes": 8284,
+        "planned_finish": 4204,
+        "actual_finish": 4078
+      }
+    }
+  },
+  "paired_model_p80": {
+    "discipline_p80": {
+      "model_lower_delay_sessions": 36,
+      "equal_delay_sessions": 23,
+      "model_higher_delay_sessions": 18,
+      "model_minus_baseline_delay_minutes": -242
+    },
+    "discipline_plus_two": {
+      "model_lower_delay_sessions": 30,
+      "equal_delay_sessions": 28,
+      "model_higher_delay_sessions": 19,
+      "model_minus_baseline_delay_minutes": -30
+    },
+    "discipline_round_p80": {
+      "model_lower_delay_sessions": 32,
+      "equal_delay_sessions": 27,
+      "model_higher_delay_sessions": 18,
+      "model_minus_baseline_delay_minutes": -304
+    },
+    "discipline_round_plus_two": {
+      "model_lower_delay_sessions": 30,
+      "equal_delay_sessions": 23,
+      "model_higher_delay_sessions": 24,
+      "model_minus_baseline_delay_minutes": -96
+    },
+    "model_p50": {
+      "model_lower_delay_sessions": 66,
+      "equal_delay_sessions": 10,
+      "model_higher_delay_sessions": 1,
+      "model_minus_baseline_delay_minutes": -4226
+    }
+  },
+  "limitations": "Reused historical holdout grouped into simulated sessions of up to eight matches by edition and round. Each method can produce a different verified schedule. Recorded durations are replayed with fixed announced court/order and delayed starts. No venue disruptions or complete event timelines are modeled. Session outcomes share editions and are not independent samples. All total fields, including finish times, sum across separate sessions. Baselines use training rows only; frozen model calibration is unchanged. No causal or significance claim."
 }
