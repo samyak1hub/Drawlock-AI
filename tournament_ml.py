@@ -150,6 +150,39 @@ def plan(draw, history, *, weighted=False):
                 history_through=history.loc[history.date < day, 'date'].max())
 
 
+def plan_next_stage(problem, published, fixture, results, now, day, history):
+    """Forecast confirmed next-round teams while retaining advancement constraints."""
+    from copy import deepcopy
+    from advance_finals import advance_stage, next_match_teams
+    from verifier import verify_schedule
+
+    prepared = deepcopy(fixture)
+    targets = prepared.get('next_matches', prepared.get('finals', {}))
+    for target in targets.values():
+        if target.get('discipline') not in ('MS', 'WS', 'MD', 'WD', 'XD') or target.get('round') not in ('R32', 'R16', 'QF', 'SF', 'Final'):
+            raise ValueError('ML next matches require a supported discipline and round')
+        # The learned allowance replaces this temporary value below.
+        target['duration'] = 1
+    advanced = advance_stage(problem, published, prepared, results, now)
+    matches = []
+    for key, target in targets.items():
+        teams = next_match_teams(target, prepared['feeders'], results)
+        matches.append(dict(id=key, discipline=target['discipline'], round=target['round'],
+                            side_a=teams[0], side_b=teams[1]))
+    draw = dict(date=day, courts=problem['courts'], rest=problem['rest'],
+                horizon=problem['horizon'], matches=matches)
+    forecast = plan_known(draw, history)
+    estimates = forecast['fixture']['feeders']
+    next_problem = advanced['problem']
+    for match in next_problem['matches']:
+        match['duration'] = estimates[match['id']]['planned_duration']
+    draft = schedule(next_problem)
+    if draft['status'] in ('OPTIMAL', 'FEASIBLE') and verify_schedule(next_problem, draft['matches']):
+        raise RuntimeError('ML next-round draft failed verification')
+    return dict(problem=next_problem, draft=draft, forecasts=estimates,
+                cold_starts=forecast['cold_starts'], history_through=forecast['history_through'])
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('draw', type=argparse.FileType('r'))

@@ -443,6 +443,10 @@ with tabs[2]:
     running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100,
                                 help='For example {"SF1": 75}. Use event minutes and include every marked started match without a result.') if partial_mode else "{}"
     repair_future = st.checkbox("Repair future feeder times if needed") if partial_mode else False
+    next_ml = st.checkbox('Use ML forecasts for confirmed next-round matches') if not partial_mode else False
+    next_day = st.text_input('Next-round event date (YYYY-MM-DD)', value='2026-07-12') if next_ml else ''
+    if next_ml:
+        st.caption('Each next-match definition needs discipline and round. ML replaces its duration with a P80 allowance. Ratings use history before the event date, without updating from this round.')
     if st.button("Create next-round preview"):
         try:
             from advance_finals import advance_stage, preview_partial_stage
@@ -461,6 +465,11 @@ with tabs[2]:
                 output = planner(st.session_state.problem, st.session_state.published,
                                  json.loads(fixture_text), parsed_results, finals_now, running=running,
                                  repair_future=repair_future)
+            elif next_ml:
+                from tournament_ml import plan_next_stage
+                output = plan_next_stage(st.session_state.problem, st.session_state.published,
+                                         json.loads(fixture_text), parsed_results, finals_now, next_day,
+                                         pd.read_csv(Path(__file__).with_name('matches.csv')))
             else:
                 output = planner(st.session_state.problem, st.session_state.published,
                                  json.loads(fixture_text), parsed_results, finals_now)
@@ -468,18 +477,27 @@ with tabs[2]:
                 raise ValueError(f"No feasible next-round draft: {output['draft']['status']}")
             st.session_state.finals_preview = {'output': output, 'fixture': fixture_text, 'results': results_text,
                                                'now': finals_now, 'partial': partial_mode, 'running': running_text, 'repair_future': repair_future,
+                                               'next_ml': next_ml, 'next_day': next_day,
                                                'started': deepcopy(st.session_state.started), 'problem': deepcopy(st.session_state.problem),
                                                'published': deepcopy(st.session_state.published)}
-        except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+        except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
             st.session_state.pop('finals_preview', None)
             st.error(f"Could not plan next round: {exc}")
     preview = st.session_state.get('finals_preview')
     if (preview and preview['fixture'] == fixture_text and preview['results'] == results_text
         and preview['now'] == finals_now and preview['partial'] == partial_mode and preview['running'] == running_text
         and preview['repair_future'] == repair_future
+        and preview.get('next_ml', False) == next_ml and preview.get('next_day', '') == next_day
         and preview['started'] == st.session_state.started and preview['problem'] == st.session_state.problem
         and preview['published'] == st.session_state.published):
         finals = preview['output']
+        if 'forecasts' in finals:
+            st.caption('ML forecasts use historical results through ' + str(finals['history_through']) + '. P80 allowances are estimates, not upper bounds.')
+            st.dataframe(pd.DataFrame([dict(Match=key, probability_a=value['probability_a'],
+                                          median_minutes=value['median_duration'], p80_minutes=value['planned_duration'])
+                                       for key, value in finals['forecasts'].items()]), hide_index=True, width='stretch')
+            if finals['cold_starts']:
+                st.warning('No historical rating for: ' + ', '.join(f'{d}: {p}' for d,p in finals['cold_starts']))
         if partial_mode:
             st.warning("Exploratory preview only. Running matches use projected finish times. Future matches may change if repair is enabled. An overrun can invalidate this preview. Record results and rerun when the round is complete.")
             st.write("Awaiting results for: " + ", ".join(finals['deferred']))

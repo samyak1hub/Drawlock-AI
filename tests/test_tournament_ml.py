@@ -57,3 +57,42 @@ def test_known_round_forecasts_and_schedule(monkeypatch):
     draw['matches'][0]['round'] = 'Unknown'
     with pytest.raises(ValueError, match='Unsupported'):
         ml.plan_known(draw, history)
+
+
+def test_next_stage_ml_preserves_recorded_rest_and_court_constraints(monkeypatch):
+    from copy import deepcopy
+    from verifier import verify_schedule
+    source = json.loads((ml.ROOT / 'example_finals_input.json').read_text())
+    for target in source['fixture']['finals'].values():
+        target.update(discipline='MS', round='Final')
+    history = pd.DataFrame([
+        dict(date=day, discipline='MS', side_a='alice', side_b='bob', a_won=won, elo_gap=gap, split='train')
+        for day,won,gap in [('2021-01-01',1,0),('2021-01-02',0,-30)]])
+    monkeypatch.setattr(historical_replay, 'predict_duration',
+                        lambda x: pd.DataFrame({'p50_minutes':30.,'p80_minutes':45.1}, index=x.index))
+    original = deepcopy(source)
+    output = ml.plan_next_stage(source['problem'], source['published'], source['fixture'], source['results'], source['now'], '2026-07-12', history)
+    assert source == original
+    assert all(m['duration'] == 46 for m in output['problem']['matches'])
+    assert len(output['problem']['prior']) == len(source['problem'].get('prior',[])) + len(source['published'])
+    assert len(output['problem']['closures']) == len(source['problem'].get('closures',[])) + len(source['published'])
+    assert not verify_schedule(output['problem'], output['draft']['matches'])
+    assert output['forecasts']['single']['median_duration'] == 30
+    assert output['cold_starts']
+    monkeypatch.setattr(historical_replay, 'predict_duration',
+                        lambda x: pd.DataFrame({'p50_minutes':100.,'p80_minutes':180.}, index=x.index))
+    infeasible = ml.plan_next_stage(source['problem'], source['published'], source['fixture'], source['results'], source['now'], '2026-07-12', history)
+    assert infeasible['draft']['status'] == 'INFEASIBLE'
+    assert source == original
+    with pytest.raises(ValueError, match='calibration'):
+        ml.plan_next_stage(source['problem'], source['published'], source['fixture'], source['results'], source['now'], '2023-01-01', history)
+
+
+def test_next_stage_ml_requires_metadata_and_confirmed_results():
+    source = json.loads((ml.ROOT / 'example_finals_input.json').read_text())
+    with pytest.raises(ValueError, match='discipline and round'):
+        ml.plan_next_stage(source['problem'], source['published'], source['fixture'], source['results'], source['now'], '2026-07-12', None)
+    for target in source['fixture']['finals'].values():
+        target.update(discipline='MS', round='Final')
+    with pytest.raises(ValueError, match='every feeder'):
+        ml.plan_next_stage(source['problem'], source['published'], source['fixture'], {}, source['now'], '2026-07-12', None)

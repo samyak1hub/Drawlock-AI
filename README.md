@@ -250,9 +250,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 99 core tests cover scheduling, independent verification, feeder ranking,
+The 101 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 137 tests and also requires excluded resources.
+The full workspace suite has 140 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -285,3 +285,15 @@ before play; that must be documented as part of the trial.
 Known-participant draws can also be entered in a table in the model tab. Select Known participants, enable Build the known-participant draw in a table, and enter match IDs, discipline, round and teams. Separate doubles partners with `|`. Set the event date, courts, minimum rest and event end above the table. Forecasts still require verification and approval. Changing inputs requires a fresh forecast. This table schedules known opponents on one timeline and does not infer bracket dependencies.
 
 For a supervised tournament trial, approve the schedule and download the trial pack in Model & evaluation. It bundles the frozen event JSON, a planned timetable, a matching blank actual-timing CSV and instructions. Fill actual observations during play, then evaluate against the bundled original event. See TRIAL_READINESS.md.
+
+Optional ML next-round forecasting is available after all feeder results are
+confirmed. Enable Use ML forecasts for confirmed next-round matches and provide
+the event date. Every next-match definition must include `discipline` and `round`,
+for example `{"feeders": ["q1", "q2"], "discipline": "MS", "round": "SF"}`.
+The trained models estimate winner probabilities and median/P80 durations for
+the confirmed teams. The P80 allowance replaces any manual duration. The next
+schedule retains recorded occupancy, prior rest, closures and current time.
+Preview, export, restore, generate and approve as usual. Ratings use historical
+results strictly before the supplied date; this workflow does not update Elo
+from the just-entered results. Partial previews retain manual allowances.
+Changing the mode, date or fixture invalidates the displayed next-round preview.

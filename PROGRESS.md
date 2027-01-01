@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 137 tests successfully.
+- Latest full suite ran 140 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 99 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 137 tests.
+A GitHub Actions workflow now defines the 101 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 140 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -57,3 +57,5 @@ Known-participant forecast entry now has an optional editable match table with d
 The evaluation panel now exports a trial ZIP after approval, containing a verified frozen event, planned timetable, blank actual-timing template and recording instructions. Round-trip tests use synthetic observations only. No real tournament trial has yet been collected.
 
 Next-round scheduling now supports a target with two bye teams using zero feeder references, alongside the current feeder stage. Full advancement and partial preview share team-size and positive-duration validation, including unresolved targets. Full advancement also rejects reused feeder IDs for next matches. Entirely feeder-free events still use Known participants.
+
+Confirmed next-round teams now support optional winner and duration forecasts. ML P80 allowances feed the next-stage schedule while recorded occupancy, priors, closures and notice are retained. The app displays forecast details and cold starts, and changed dates invalidate preview export. Ratings remain frozen before the supplied event date. Partial-round mode still uses supplied durations.

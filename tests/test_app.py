@@ -436,3 +436,29 @@ def test_trial_pack_available_only_after_schedule_approval():
     button(app, 'Approve draft').click().run()
     assert not app.exception
     assert 'Download trial pack before play' in downloads()
+
+
+def test_next_round_real_ml_preview_and_stale_date(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    from verifier import verify_schedule
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example = json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    example['problem']['horizon'] = 480
+    for target in example['fixture']['finals'].values():
+        target.update(discipline='MS', round='Final')
+    save_snapshot('Completed', example['problem'], example['published'], [])
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    button(app, 'Open snapshot').click().run()
+    next(x for x in app.text_area if x.label == 'Completed-round fixture JSON').set_value(json.dumps(example['fixture'])).run()
+    next(x for x in app.checkbox if x.label == 'Use ML forecasts for confirmed next-round matches').check().run()
+    button(app, 'Create next-round preview').click().run()
+    assert not app.exception
+    assert not app.error, [x.value for x in app.error]
+    output = app.session_state['finals_preview']['output']
+    assert set(output['forecasts']) == {'single','mixed'}
+    assert not verify_schedule(output['problem'], output['draft']['matches'])
+    assert app.session_state['published'] == example['published']
+    assert any(x.label == 'Download next-round event JSON' for x in app.get('download_button'))
+    next(x for x in app.text_input if x.label == 'Next-round event date (YYYY-MM-DD)').set_value('2026-07-13').run()
+    assert not any(x.label == 'Download next-round event JSON' for x in app.get('download_button'))
