@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 146 tests successfully.
+- Latest full suite ran 149 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 101 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 146 tests.
+A GitHub Actions workflow now defines the 104 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 149 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -65,3 +65,5 @@ Completed-round previews can now become pending drafts directly. Approval indepe
 Trial-pack validation failures now display a warning instead of interrupting the app, so a changed setup with an invalid old timetable can still be corrected.
 
 Next-round input widgets now invalidate both the preview and its pending advancement draft before approval can run. This covers fixture edits, result-table changes, corrected JSON outcomes, current time, partial-preview settings and ML date/mode changes. A corrected-winner app test recreates and approves the revised matchup; regular schedule drafts remain independent.
+
+A stronger training-only discipline-plus-round duration baseline now appears in duration_comparison.json and the evaluation panel. Its median MAE (11.57) beats the model (11.76), while the model has better P80 pinball loss and higher coverage at larger average allowance. The comparison retains four-edition results and does not claim independent confirmation or scheduling benefit.

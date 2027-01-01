@@ -118,3 +118,17 @@ The next evaluation priority is independent natural-language testing with
 semantic answer review, followed by more measured brackets containing player
 conflicts. A live tournament trial would test workflow usefulness and forecast
 reliability under actual delays.
+
+## Stronger duration baselines
+
+`duration_comparison.json` evaluates the same 540 held-out records against
+training-only discipline-plus-round estimates. The baseline median MAE is
+11.572 minutes, lower than the model's 11.763. Model P80 pinball loss is
+4.750 versus 4.888, coverage is 447/540 versus 424/540, and mean allowance
+is 62.054 versus 59.433 minutes. A two-minute addition to the stronger baseline
+raises coverage to 441/540 with 61.433 minutes mean allowance. Neither method
+dominates all metrics. The model uses its previously frozen calibration
+partition; empirical baselines here use training rows alone. This adds a
+comparison on reused evidence, not a new independent holdout. Per-edition
+results are descriptive and span only four editions. No scheduling or
+statistical-significance claim follows from these duration metrics.

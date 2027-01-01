@@ -295,6 +295,15 @@ with tabs[2]:
     columns[1].metric("P80 coverage", f"{results['duration']['model']['p80_coverage']:.1%}")
     columns[2].metric("Winner log loss", f"{results['winner']['logistic_elo']['log_loss']:.3f}")
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
+    with st.expander('Duration model versus stronger baselines'):
+        comparison = json.loads(Path(__file__).with_name('duration_comparison.json').read_text())
+        st.caption(f"{comparison['test_matches']} holdout matches across {len(comparison['editions'])} editions. Baseline quantiles use training data only.")
+        st.dataframe(pd.DataFrame([dict(Method=name, **metrics) for name, metrics in comparison['overall'].items()]),
+                     hide_index=True, width='stretch')
+        st.caption('Lower MAE and pinball loss are better. Compare coverage alongside average allowance; larger allowances can raise coverage.')
+        st.caption(comparison['limitations'])
+        st.download_button('Download duration baseline comparison', json.dumps(comparison, indent=2),
+                           file_name='duration-comparison.json', mime='application/json')
     with st.expander("Compare an actual timing log with this event"):
         st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
         if st.session_state.published:

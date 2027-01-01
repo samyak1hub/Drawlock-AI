@@ -1,0 +1,172 @@
+{
+  "training_matches": 1590,
+  "test_matches": 540,
+  "training_through": "2022-10-23",
+  "test_from": "2025-01-07",
+  "discipline_round_fallback_matches": 0,
+  "overall": {
+    "model": {
+      "mae_minutes": 11.762692916371426,
+      "p80_pinball": 4.749968881840854,
+      "coverage_count": 447,
+      "coverage": 0.8277777777777777,
+      "mean_allowance_minutes": 62.053995415563875
+    },
+    "discipline": {
+      "mae_minutes": 11.948148148148148,
+      "p80_pinball": 4.855555555555555,
+      "coverage_count": 437,
+      "coverage": 0.8092592592592592,
+      "mean_allowance_minutes": 60.737037037037034
+    },
+    "discipline_round": {
+      "mae_minutes": 11.572222222222223,
+      "p80_pinball": 4.888370370370369,
+      "coverage_count": 424,
+      "coverage": 0.7851851851851852,
+      "mean_allowance_minutes": 59.43259259259259
+    },
+    "discipline_round_plus_two": {
+      "mae_minutes": 11.572222222222223,
+      "p80_pinball": 4.874296296296295,
+      "coverage_count": 441,
+      "coverage": 0.8166666666666667,
+      "mean_allowance_minutes": 61.43259259259258
+    }
+  },
+  "editions": {
+    "2025 KAPAL API Indonesia Open 2025": {
+      "matches": 129,
+      "methods": {
+        "model": {
+          "mae_minutes": 12.518480496997304,
+          "p80_pinball": 4.536840844194468,
+          "coverage_count": 99,
+          "coverage": 0.7674418604651163,
+          "mean_allowance_minutes": 61.09372116540368
+        },
+        "discipline": {
+          "mae_minutes": 12.829457364341085,
+          "p80_pinball": 4.640310077519379,
+          "coverage_count": 99,
+          "coverage": 0.7674418604651163,
+          "mean_allowance_minutes": 60.51937984496124
+        },
+        "discipline_round": {
+          "mae_minutes": 12.554263565891473,
+          "p80_pinball": 4.859844961240309,
+          "coverage_count": 94,
+          "coverage": 0.7286821705426356,
+          "mean_allowance_minutes": 59.27596899224807
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 12.554263565891473,
+          "p80_pinball": 4.724961240310077,
+          "coverage_count": 100,
+          "coverage": 0.7751937984496124,
+          "mean_allowance_minutes": 61.27596899224806
+        }
+      }
+    },
+    "2025 PETRONAS Malaysia Open 2025": {
+      "matches": 135,
+      "methods": {
+        "model": {
+          "mae_minutes": 12.314042865534683,
+          "p80_pinball": 4.638932784632022,
+          "coverage_count": 109,
+          "coverage": 0.8074074074074075,
+          "mean_allowance_minutes": 61.77294306998425
+        },
+        "discipline": {
+          "mae_minutes": 12.8,
+          "p80_pinball": 4.942222222222221,
+          "coverage_count": 106,
+          "coverage": 0.7851851851851852,
+          "mean_allowance_minutes": 60.87407407407407
+        },
+        "discipline_round": {
+          "mae_minutes": 12.525925925925925,
+          "p80_pinball": 5.1570370370370355,
+          "coverage_count": 101,
+          "coverage": 0.7481481481481481,
+          "mean_allowance_minutes": 59.80740740740741
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 12.525925925925925,
+          "p80_pinball": 5.059259259259259,
+          "coverage_count": 103,
+          "coverage": 0.762962962962963,
+          "mean_allowance_minutes": 61.80740740740741
+        }
+      }
+    },
+    "2025 SYED MODI India International 2025": {
+      "matches": 142,
+      "methods": {
+        "model": {
+          "mae_minutes": 11.890478206853276,
+          "p80_pinball": 5.179773232879982,
+          "coverage_count": 130,
+          "coverage": 0.9154929577464789,
+          "mean_allowance_minutes": 63.83988426587444
+        },
+        "discipline": {
+          "mae_minutes": 11.028169014084508,
+          "p80_pinball": 4.932394366197182,
+          "coverage_count": 126,
+          "coverage": 0.8873239436619719,
+          "mean_allowance_minutes": 60.83802816901409
+        },
+        "discipline_round": {
+          "mae_minutes": 10.609154929577464,
+          "p80_pinball": 4.780845070422535,
+          "coverage_count": 125,
+          "coverage": 0.8802816901408451,
+          "mean_allowance_minutes": 59.39718309859155
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 10.609154929577464,
+          "p80_pinball": 4.962535211267604,
+          "coverage_count": 129,
+          "coverage": 0.9084507042253521,
+          "mean_allowance_minutes": 61.39718309859155
+        }
+      }
+    },
+    "2025 YONEX All England Open Badminton Championships 2025": {
+      "matches": 134,
+      "methods": {
+        "model": {
+          "mae_minutes": 10.344227600802771,
+          "p80_pinball": 4.611544793273838,
+          "coverage_count": 109,
+          "coverage": 0.8134328358208955,
+          "mean_allowance_minutes": 61.369079207950534
+        },
+        "discipline": {
+          "mae_minutes": 11.216417910447761,
+          "p80_pinball": 4.894029850746269,
+          "coverage_count": 106,
+          "coverage": 0.7910447761194029,
+          "mean_allowance_minutes": 60.701492537313435
+        },
+        "discipline_round": {
+          "mae_minutes": 10.686567164179104,
+          "p80_pinball": 4.75910447761194,
+          "coverage_count": 104,
+          "coverage": 0.7761194029850746,
+          "mean_allowance_minutes": 59.24328358208955
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 10.686567164179104,
+          "p80_pinball": 4.73820895522388,
+          "coverage_count": 109,
+          "coverage": 0.8134328358208955,
+          "mean_allowance_minutes": 61.24328358208954
+        }
+      }
+    }
+  },
+  "limitations": "Descriptive comparison on the existing chronological holdout. Baseline quantiles use training rows only; the frozen model also uses its existing calibration partition. No retraining or tuning was performed here. Few tournament editions and reused development evidence preclude a new independent confirmation or statistical significance claim. This measures duration forecasts, not scheduling benefit."
+}

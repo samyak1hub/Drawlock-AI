@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 101 core tests cover scheduling, independent verification, feeder ranking,
+The 104 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 146 tests and also requires excluded resources.
+The full workspace suite has 149 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -303,3 +303,17 @@ Changing the mode, date or fixture invalidates the displayed next-round preview.
 Next-round drafts are rejected if the active setup, approved schedule or started flags changed after drafting. Partial-round previews remain exploratory and cannot be applied. Automatic archives are local SQLite snapshots; continue downloading backups for storage beyond this Cloud workspace.
 
 Editing next-round fixture mappings, results (table or JSON), event time, preview mode or ML settings clears any pending next-round draft before approval. Recreate the preview after corrections. Ordinary schedule-repair drafts are unaffected by edits in the next-round panel.
+
+### Stronger duration baseline comparison
+
+Run `python compare_durations.py` with the local duration data and artifact.
+The report `duration_comparison.json` compares frozen model forecasts with
+training-only discipline and discipline-plus-round medians and P80 quantiles.
+Across 540 holdout matches, discipline-plus-round has lower median MAE
+(11.57 minutes) than the model (11.76). Model P80 pinball loss is lower
+(4.750 versus 4.888), with coverage 447/540 versus 424/540 and larger
+average allowance (62.05 versus 59.43 minutes). Adding two minutes to the
+stronger baseline gives coverage 441/540 with 61.43 average allowance.
+Results by edition and limitations are included in the JSON and available
+from Model & evaluation. This is reused historical evidence, with four test
+editions, and does not demonstrate a causal scheduling benefit.
