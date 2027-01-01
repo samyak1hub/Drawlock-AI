@@ -111,3 +111,27 @@ def test_repair_refuses_conflicts_between_running_and_completed():
     r['a']['end']=45
     with pytest.raises(ValueError,match='conflict'):
         preview_partial_stage(p,s,f,r,45,running={'c':75,'d':60},repair_future=True)
+
+
+def test_partial_preview_schedules_two_byes_with_future_feeders_reserved():
+    p,s,f,r = example()
+    f['next_matches']['bye-match'] = {'feeders':[], 'bye_teams':[['fresh-a'],['fresh-b']], 'duration':20}
+    original = deepcopy((p,s,f,r))
+    output = preview_partial_stage(p,s,f,r,20)
+    assert (p,s,f,r) == original
+    assert output['deferred'] == ['final2']
+    assert next(m for m in output['problem']['matches'] if m['id']=='bye-match')['players'] == ['fresh-a','fresh-b']
+    assert not verify_schedule(output['problem'],output['draft']['matches'])
+    assert output['preview_only']
+
+
+def test_partial_validates_unresolved_target_team_sizes_and_durations():
+    p,s,f,r = example()
+    f['feeders']['d']['side_a'].append('extra')
+    p['matches'][3]['players'].append('extra')
+    with pytest.raises(ValueError, match='same team size'):
+        preview_partial_stage(p,s,f,r,20)
+    p,s,f,r = example()
+    f['next_matches']['final2']['duration'] = -1
+    with pytest.raises(ValueError, match='positive whole'):
+        preview_partial_stage(p,s,f,r,20)

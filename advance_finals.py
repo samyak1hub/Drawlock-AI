@@ -4,6 +4,43 @@ from scheduler import schedule
 from verifier import verify_schedule
 
 
+def next_match_teams(target, feeders, results):
+    """Validate a bracket target and return its teams when all winners are known."""
+    sources = target['feeders']
+    if (not isinstance(sources, list) or len(sources) > 2
+        or any(not isinstance(key, str) or key not in feeders for key in sources)):
+        raise ValueError('Each next match needs zero, one or two valid feeders')
+    if type(target.get('duration')) is not int or target['duration'] <= 0:
+        raise ValueError('Next match duration must be a positive whole minute count')
+    bye = target.get('bye_team')
+    byes = target.get('bye_teams')
+    if len(sources) == 0:
+        if bye is not None or not isinstance(byes, list) or len(byes) != 2:
+            raise ValueError('Zero feeders requires exactly two bye_teams')
+        teams = byes
+    elif len(sources) == 1:
+        if byes is not None:
+            raise ValueError('Use bye_team with one feeder')
+        teams = [bye]
+    else:
+        if bye is not None or byes is not None:
+            raise ValueError('Bye teams require fewer than two feeders')
+        teams = []
+    candidates = list(teams)
+    for key in sources:
+        candidates.extend([feeders[key]['side_a'], feeders[key]['side_b']])
+    for team in candidates:
+        if (not isinstance(team, list) or len(team) not in (1, 2)
+            or any(not isinstance(p, str) or not p.strip() for p in team)
+            or len(set(team)) != len(team)):
+            raise ValueError('A team must have one or two unique players')
+    if len({len(team) for team in candidates}) != 1:
+        raise ValueError('Both sides must have the same team size')
+    if not set(sources) <= set(results):
+        return None
+    return [feeders[key]['side_' + results[key]['winner']] for key in sources] + teams
+
+
 def advance_stage(problem, published, fixture, results, now):
     if type(now) is not int or now < 0:
         raise ValueError('Current time must be a non-negative integer')
@@ -41,22 +78,11 @@ def advance_stage(problem, published, fixture, results, now):
     final_matches, used = [], []
     for final_id, final in finals.items():
         sources = final['feeders']
-        bye_team = final.get('bye_team')
-        if not isinstance(sources, list) or len(sources) not in (1, 2) or any(k not in feeders for k in sources):
-            raise ValueError('Each next match needs two feeders or one feeder and a bye team')
-        if len(sources) == 1:
-            if (not isinstance(bye_team, list) or not 1 <= len(bye_team) <= 2
-                or any(not isinstance(player, str) or not player.strip() for player in bye_team)
-                or len(set(bye_team)) != len(bye_team)):
-                raise ValueError('A bye team must have one or two unique players')
-        elif bye_team is not None:
-            raise ValueError('A bye team requires exactly one feeder')
+        if final_id in definitions:
+            raise ValueError(f'Next match ID conflicts with a feeder: {final_id}')
+        teams = next_match_teams(final, feeders, results)
         used.extend(sources)
-        players = [p for key in sources for p in feeders[key]['side_' + results[key]['winner']]]
-        if bye_team is not None:
-            if len(bye_team) != len(players):
-                raise ValueError('A bye team must match the feeder team size')
-            players.extend(bye_team)
+        players = [p for team in teams for p in team]
         if len(players) != len(set(players)):
             raise ValueError(f'Duplicate finalist in {final_id}')
         final_matches.append({'id':final_id, 'players':players, 'duration':final['duration']})
@@ -153,27 +179,16 @@ def preview_partial_stage(problem, published, fixture, results, now, *, running=
     known, deferred, used = [], [], []
     for key, target in next_matches.items():
         sources = target['feeders']
-        bye = target.get('bye_team')
-        if not isinstance(sources,list) or len(sources) not in (1,2) or any(k not in feeders for k in sources):
-            raise ValueError('Each next match needs two feeders or one feeder and a bye team')
-        if len(sources) == 1:
-            if not isinstance(bye,list) or not 1 <= len(bye) <= 2 or any(not isinstance(p,str) or not p.strip() for p in bye) or len(set(bye)) != len(bye):
-                raise ValueError('A bye team must have one or two unique players')
-        elif bye is not None:
-            raise ValueError('A bye team requires exactly one feeder')
-        used.extend(sources)
-        if not set(sources) <= set(results):
-            deferred.append(key)
-            continue
-        players = [p for source in sources for p in feeders[source]['side_' + results[source]['winner']]]
-        if bye is not None:
-            if len(bye) != len(players):
-                raise ValueError('A bye team must match the feeder team size')
-            players += bye
-        if len(players) != len(set(players)):
-            raise ValueError(f'Duplicate participant in {key}')
         if key in definitions:
             raise ValueError(f'Next match ID conflicts with a feeder: {key}')
+        teams = next_match_teams(target, feeders, results)
+        used.extend(sources)
+        if teams is None:
+            deferred.append(key)
+            continue
+        players = [p for team in teams for p in team]
+        if len(players) != len(set(players)):
+            raise ValueError(f'Duplicate participant in {key}')
         known.append({'id':key,'players':players,'duration':target['duration']})
     if len(used) != len(set(used)) or set(used) != set(feeders):
         raise ValueError('Each feeder must belong to exactly one next match')

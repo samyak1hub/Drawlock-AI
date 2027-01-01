@@ -120,3 +120,47 @@ def test_doubles_bye_and_wrong_number_of_feeders():
     fixture['next_matches']['next']['feeders']=['m','m']
     with pytest.raises(ValueError):
         advance_stage(problem,slots,fixture,results,20)
+
+
+def test_two_bye_teams_preserve_prior_rest_and_inputs():
+    from advance_finals import advance_stage
+    p, slots, fixture, results = setup()
+    p['prior'] = [{'players':['new-a'], 'end':45}]
+    fixture['finals']['bye-match'] = {'feeders':[], 'bye_teams':[['new-a'],['new-b']], 'duration':20}
+    original = deepcopy((p, slots, fixture, results))
+    output = advance_stage(p, slots, fixture, results, 50)
+    assert original == (p, slots, fixture, results)
+    match = next(m for m in output['problem']['matches'] if m['id'] == 'bye-match')
+    assert match['players'] == ['new-a','new-b']
+    slot = next(m for m in output['draft']['matches'] if m['id'] == 'bye-match')
+    assert slot['start'] >= 55
+    assert not verify_schedule(output['problem'], output['draft']['matches'])
+
+
+def test_two_doubles_byes_and_invalid_bye_schemas():
+    from advance_finals import advance_stage
+    p, slots, fixture, results = setup()
+    target = {'feeders':[], 'bye_teams':[['e','f'],['g','h']], 'duration':20}
+    fixture['finals']['bye-match'] = target
+    output = advance_stage(p, slots, fixture, results, 50)
+    assert next(m for m in output['problem']['matches'] if m['id'] == 'bye-match')['players'] == ['e','f','g','h']
+    for changes in ({'bye_teams':[['e'],['g','h']]}, {'bye_teams':[['e'],['e']]},
+                    {'bye_teams':[['e']]}, {'bye_team':['e']}, {'duration':True},
+                    {'duration':0}, {'bye_teams':[[''],['g']]}, {'bye_teams':None}):
+        bad = deepcopy(fixture)
+        bad['finals']['bye-match'].update(changes)
+        with pytest.raises(ValueError):
+            advance_stage(p, slots, bad, results, 50)
+
+
+def test_advance_rejects_next_match_id_reuse_and_unequal_feeder_teams():
+    from advance_finals import advance_stage
+    p, slots, fixture, results = setup()
+    fixture['finals']['a'] = fixture['finals'].pop('single')
+    with pytest.raises(ValueError, match='conflicts with a feeder'):
+        advance_stage(p, slots, fixture, results, 50)
+    p, slots, fixture, results = setup()
+    fixture['feeders']['b']['side_a'].append('extra')
+    p['matches'][1]['players'].append('extra')
+    with pytest.raises(ValueError, match='same team size'):
+        advance_stage(p, slots, fixture, results, 50)

@@ -396,7 +396,7 @@ with tabs[2]:
         st.info("Draw inputs changed. Forecast again before using the draft.")
     st.divider()
     st.subheader("Plan the next round from confirmed results")
-    st.caption("Enter the fixture and confirmed results. For a partial preview, provide projected finish times for running matches.")
+    st.caption("Enter the fixture and confirmed results. A next match between two bye teams uses an empty feeders list and bye_teams containing two teams. For a partial preview, provide projected finish times for running matches.")
     final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
     fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220, key='fixture_input')
     table_entry = st.checkbox("Enter results in a table", key='table_results')
