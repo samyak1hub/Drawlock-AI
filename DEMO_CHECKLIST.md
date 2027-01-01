@@ -4,8 +4,8 @@ Run from the project directory with the local datasets, rulebook, trusted
 trained artifact and installed Ollama model available. Use a fresh sample
 session so demonstration changes do not overwrite a live tournament.
 
-1. Run `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
-   100 tests and identify any changes since that run.
+1. Run `.venv/bin/python check_setup.py --ollama` and `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
+   102 tests and identify any changes since that run.
 2. Start Ollama and the app using the workspace runtime instructions. Launch
    `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000`.
 3. Generate the example schedule, review it, and approve the draft. Explain

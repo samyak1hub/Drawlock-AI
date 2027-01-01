@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 100 tests successfully.
+- Latest full suite ran 102 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -37,3 +37,5 @@ From this project directory, use `.venv/bin/python -m pytest -q` for tests and `
 The UI screenshots `ui-1440.png` and `ui-390.png` are saved in the repository as design snapshots. The README and JSON reports contain detailed methods and results.
 
 Discipline-level duration and winner results are saved in discipline_results.json. Coverage varies by discipline, and raw Elo has lower winner log loss for men's singles and men's doubles in the test set. These subgroup results are exploratory.
+
+The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.

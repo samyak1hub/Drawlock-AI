@@ -234,3 +234,12 @@ only four test editions. These are exploratory subgroup comparisons, not
 independent random samples or evidence of a statistically significant gain.
 P80 coverage is measured for the model's unrounded prediction, whereas the
 scheduler rounds the allowance up to integer minutes.
+
+### Setup readiness
+
+Run `.venv/bin/python check_setup.py` for a read-only check of Python, pinned
+package versions and required local files. Add `--ollama` to check the local
+Ollama model listing, or `--json` for structured output. Missing or mismatched
+checks produce exit code 1 and name the affected feature. This command does
+not load trusted model artifacts or validate dataset contents, and model
+availability does not prove a successful inference run.
