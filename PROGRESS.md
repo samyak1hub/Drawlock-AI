@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 171 tests successfully.
+- Latest full suite ran 174 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 118 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 171 tests.
+A GitHub Actions workflow now defines the 118 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 174 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -81,3 +81,5 @@ Repair draft review now shows before/after slots, changed/unchanged/added/remove
 Saved snapshots can now be exported as a portable ZIP with an index and individual validated event JSON files. It includes completed-round archives and saved results, supports restoration through the existing event loader, and never changes the active event. Prepared downloads are invalidated after the snapshot list changes. Export limits are 100 events and 20 MB serialized event content. This remains a manual download, not off-machine automated backup.
 
 Draft review now supports explicit discard. It preserves the active problem, approved timetable and started flags, removes the pending comparison, and keeps a next-round preview available for reuse. Tests cover initial, repair and next-round drafts, including the absence of an archive before approval.
+
+Approval-flow hardening clears old drafts before scheduling/regeneration and natural-language scheduling requests. Clarifications and failures preserve the approved event while leaving no older draft to approve. Assistant transport and envelope errors are displayed without interrupting the UI; rule-question failures preserve unrelated schedule drafts. Malformed match lists and unsupported assistant changes are rejected before proposal.

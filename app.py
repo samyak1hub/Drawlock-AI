@@ -67,10 +67,17 @@ def restore_result_entry(state):
 
 def propose(problem, result):
     st.session_state.pending = None
-    if result.get("status") not in ("OPTIMAL", "FEASIBLE"):
-        st.error(f"Schedule unavailable: {result.get('status', 'unknown')}")
+    if not isinstance(result, dict) or result.get("status") not in ("OPTIMAL", "FEASIBLE"):
+        st.error(f"Schedule unavailable: {result.get('status', 'unknown') if isinstance(result, dict) else 'invalid result'}")
         return
-    violations = verify_schedule(problem, result["matches"], started_ids=st.session_state.started)
+    if not isinstance(result.get('matches'), list):
+        st.error('Schedule unavailable: invalid match list')
+        return
+    try:
+        violations = verify_schedule(problem, result["matches"], started_ids=st.session_state.started)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        st.error(f'Schedule unavailable: invalid proposal: {exc}')
+        return
     if violations:
         st.error("The independent verifier rejected this schedule.")
         st.json(violations)
@@ -78,6 +85,16 @@ def propose(problem, result):
     st.session_state.pending = {"problem": deepcopy(problem), "matches": deepcopy(result["matches"]),
                                 "baseline_problem": deepcopy(st.session_state.problem),
                                 "started": list(st.session_state.started), "published": deepcopy(st.session_state.published)}
+
+
+def invoke_assistant(message, context):
+    try:
+        response = natural_agent.invoke({'message':message, 'context':context})['response']
+        if not isinstance(response, dict):
+            raise ValueError('Invalid assistant response')
+        return response
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        return {'error': f'Could not complete assistant request: {exc}'}
 
 
 def show_schedule(matches):
@@ -207,6 +224,7 @@ with tabs[0]:
     a, b = st.columns([1, 2])
     with a:
         if st.button("Generate schedule", type="primary", width="stretch"):
+            st.session_state.pending = None
             try:
                 propose(problem, schedule(problem, published_schedule=st.session_state.published,
                                           started_ids=st.session_state.started))
@@ -246,23 +264,32 @@ with tabs[0]:
                     st.error(f'Could not repair schedule: {exc}')
         request = st.text_area("Request a change", placeholder="Court 1 is closed from minute 90 to 120. Repair the schedule.")
         if st.button("Ask DrawLock", width="stretch", disabled=not request.strip()):
+            st.session_state.pending = None
             context = {"problem": problem, "published_schedule": st.session_state.published,
                        "started_ids": st.session_state.started}
             with st.spinner("Checking your request…"):
-                response = natural_agent.invoke({"message": request, "context": context})["response"]
+                response = invoke_assistant(request, context)
             st.session_state.last_response = response
             if response.get("error"):
                 st.error(response["error"])
             elif response.get("question"):
                 st.info(response["question"])
             elif response.get("action") in ("schedule", "repair"):
-                proposed_problem = deepcopy(problem)
-                for change in response.get("changes", []):
-                    if change["kind"] == "closure":
-                        proposed_problem.setdefault("closures", []).append({k: change[k] for k in ("court", "start", "end")})
-                    elif change["kind"] == "duration":
-                        next(m for m in proposed_problem["matches"] if m["id"] == change["id"])["duration"] = change["duration"]
-                propose(proposed_problem, response.get("result") or {})
+                try:
+                    proposed_problem = deepcopy(problem)
+                    for change in response.get("changes", []):
+                        if change["kind"] == "closure":
+                            proposed_problem.setdefault("closures", []).append({k: change[k] for k in ("court", "start", "end")})
+                        elif change["kind"] == "duration":
+                            match = next((m for m in proposed_problem['matches'] if m['id'] == change['id']), None)
+                            if match is None:
+                                raise ValueError('Assistant referenced an unknown match ID')
+                            match['duration'] = change['duration']
+                        else:
+                            raise ValueError('Unsupported assistant change')
+                    propose(proposed_problem, response.get("result") or {})
+                except (ValueError, KeyError, TypeError) as exc:
+                    st.error(f'Could not apply assistant proposal: {exc}')
             else:
                 st.info(response.get("answer", "No scheduling change was proposed."))
     with b:
@@ -325,7 +352,7 @@ with tabs[1]:
     question = st.text_input("Your question", placeholder="How many points win a game?")
     if st.button("Find an answer", disabled=not question.strip()):
         with st.spinner("Searching the rulebook…"):
-            response = natural_agent.invoke({"message": question, "context": {}})["response"]
+            response = invoke_assistant(question, {})
         if response.get("error"):
             st.error(response["error"])
         else:

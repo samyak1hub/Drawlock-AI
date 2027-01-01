@@ -746,3 +746,60 @@ def test_discard_next_round_draft_does_not_archive_or_advance(tmp_path,monkeypat
     assert 'finals_preview' in app.session_state
     button(app,'Use next-round preview as draft').click().run()
     assert app.session_state['pending']['next_round']
+
+
+def test_failed_or_incomplete_assistant_requests_clear_older_drafts():
+    from copy import deepcopy
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    approved=deepcopy(app.session_state['published'])
+    responses=[{'error':'Model unavailable'}, {'action':'clarify','question':'Which court?'},
+               {'action':'repair','changes':[{'kind':'duration','id':'missing','duration':30}]},
+               {'action':'repair','result':{'status':'OPTIMAL','matches':None}}]
+    for response in responses:
+        button(app,'Generate schedule').click().run()
+        assert app.session_state['pending']
+        next(x for x in app.text_area if x.label=='Request a change').set_value('Repair the schedule').run()
+        with patch('rules_agent.natural_agent.invoke',return_value={'response':response}):
+            button(app,'Ask DrawLock').click().run()
+        assert not app.exception
+        assert app.session_state['pending'] is None
+        assert app.session_state['published']==approved
+
+
+def test_assistant_transport_and_envelope_failures_keep_rules_ui_usable():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    pending=app.session_state['pending']
+    next(x for x in app.text_input if x.label=='Your question').set_value('How many points?').run()
+    with patch('rules_agent.natural_agent.invoke',side_effect=OSError('server offline')):
+        button(app,'Find an answer').click().run()
+    assert not app.exception
+    assert app.session_state['pending']==pending
+    assert any('Could not complete assistant request' in x.value for x in app.error)
+    with patch('rules_agent.natural_agent.invoke',return_value={'response':None}):
+        button(app,'Find an answer').click().run()
+    assert not app.exception
+    assert app.session_state['pending']==pending
+    assert any('Invalid assistant response' in x.value for x in app.error)
+    next(x for x in app.text_area if x.label=='Request a change').set_value('Repair schedule').run()
+    with patch('rules_agent.natural_agent.invoke',side_effect=OSError('server offline')):
+        button(app,'Ask DrawLock').click().run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert any(x.label=='Propose manual repair' for x in app.button)
+
+
+def test_failed_regeneration_clears_old_draft_without_altering_approved_schedule():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    approved=list(app.session_state['published'])
+    button(app,'Generate schedule').click().run()
+    assert app.session_state['pending']
+    with patch('scheduler.schedule',side_effect=ValueError('Scheduling request failed')):
+        button(app,'Generate schedule').click().run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert app.session_state['published']==approved
