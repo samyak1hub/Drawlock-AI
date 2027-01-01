@@ -176,16 +176,19 @@ independent estimate of model accuracy.
 
 Use the Known participants option in the model tab or run `python tournament_ml.py example_known_draw.json`. Enter named teams, a discipline and one of R32, R16, QF, SF or Final for each match. The model calculates pre-match Elo and duration forecasts, and the scheduler produces a draft for review. All entered matches share one event timeline. Unknown future opponents and automatic bracket progression are not modeled. Feeder ordering remains available in the separate semifinal feeder mode.
 
-### Confirmed semifinals to finals
+### Advancing a completed round
 
-The model tab can preview finals from an approved semifinal schedule, fixture,
+The model tab can preview the next round from an approved completed schedule, fixture,
 confirmed winners and actual finish times. Every feeder must have finished and
-its recorded court occupancy and player rest must verify. The resulting finals
+its recorded court occupancy and player rest must verify. The resulting next-round
 problem accounts for those actual matches, existing closures, player rest and
-the supplied current time. Review the preview, save the semifinal event, then
-download and restore the finals setup. Generate and approve a finals schedule
+the supplied current time. Review the preview, save the completed event, then
+download and restore the next-round setup. Generate and approve a schedule
 in the Schedule tab. The restored setup is unapproved, and the separately
 regenerated draft may differ from the preview. The fixture and results are
-entered manually as JSON and cover a single semifinal-to-final stage.
+entered manually as JSON for one completed stage at a time. Use `next_matches`
+for the mappings, or `finals` for compatibility with earlier semifinal examples.
+Every feeder must belong to exactly one next match. Byes and incomplete rounds
+are not supported. Prior completed matches and rest carry forward across stages.
 
 For the backend example, run `python advance_finals.py example_finals_input.json`.

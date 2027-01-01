@@ -1,15 +1,20 @@
-"""Build a finals draft from recorded semifinal outcomes and actual finish times."""
+"""Build the next bracket stage from completed matches and actual finish times."""
 from copy import deepcopy
 from scheduler import schedule
 from verifier import verify_schedule
 
 
-def advance_finals(problem, published, fixture, results, now):
+def advance_stage(problem, published, fixture, results, now):
     if type(now) is not int or now < 0:
         raise ValueError('Current time must be a non-negative integer')
-    feeders, finals = fixture['feeders'], fixture['finals']
+    feeders = fixture['feeders']
+    if ('finals' in fixture) == ('next_matches' in fixture):
+        raise ValueError('Provide exactly one of next_matches or finals')
+    finals = fixture.get('next_matches', fixture.get('finals'))
+    if not isinstance(feeders, dict) or not feeders or not isinstance(finals, dict) or not finals:
+        raise ValueError('Completed feeders and next matches are required')
     if not isinstance(results, dict) or set(results) != set(feeders):
-        raise ValueError('Record a result for every feeder before planning finals')
+        raise ValueError('Record a result for every feeder before planning the next stage')
     definitions = {m['id']: m for m in problem['matches']}
     slots = {m['id']: m for m in published}
     if set(feeders) != set(definitions) or set(feeders) != set(slots) or len(slots) != len(published):
@@ -32,19 +37,19 @@ def advance_finals(problem, published, fixture, results, now):
     # Actual intervals must satisfy the same courts, player rest and closures.
     violations = verify_schedule(actual_problem, actual_schedule, started_ids=list(feeders))
     if violations:
-        raise ValueError(f'Recorded semifinals conflict: {violations}')
+        raise ValueError(f'Recorded matches conflict: {violations}')
     final_matches, used = [], []
     for final_id, final in finals.items():
         sources = final['feeders']
         if len(sources) != 2 or any(k not in feeders for k in sources):
-            raise ValueError('Each final needs two valid feeders')
+            raise ValueError('Each next match needs two valid feeders')
         used.extend(sources)
         players = [p for key in sources for p in feeders[key]['side_' + results[key]['winner']]]
         if len(players) != len(set(players)):
             raise ValueError(f'Duplicate finalist in {final_id}')
         final_matches.append({'id':final_id, 'players':players, 'duration':final['duration']})
     if len(used) != len(set(used)) or set(used) != set(feeders):
-        raise ValueError('Each feeder must belong to exactly one final')
+        raise ValueError('Each feeder must belong to exactly one next match')
     final_problem = {'courts':deepcopy(problem['courts']), 'rest':problem['rest'],
                      'horizon':problem['horizon'], 'notice':now,
                      'closures':deepcopy(problem.get('closures', [])) + blocked,
@@ -55,10 +60,15 @@ def advance_finals(problem, published, fixture, results, now):
     return {'problem':final_problem, 'draft':draft}
 
 
+def advance_finals(problem, published, fixture, results, now):
+    """Compatibility entry point for semifinal-to-final inputs."""
+    return advance_stage(problem, published, fixture, results, now)
+
+
 if __name__ == '__main__':
     import argparse
     import json
-    parser = argparse.ArgumentParser(description='Create a finals draft from confirmed semifinal results')
+    parser = argparse.ArgumentParser(description='Create the next stage draft from confirmed match results')
     parser.add_argument('input', type=argparse.FileType('r'), help='JSON with problem, published, fixture, results and now')
     args = parser.parse_args()
     source = json.load(args.input)

@@ -194,11 +194,11 @@ def test_finals_preview_from_recorded_semifinals(tmp_path, monkeypatch):
     save_snapshot('Completed semifinals', example['problem'], example['published'], [])
     app = AppTest.from_file(APP, default_timeout=30).run()
     button(app, 'Open snapshot').click().run()
-    button(app, 'Create finals preview').click().run()
+    button(app, 'Create next-round preview').click().run()
     assert not app.exception
     preview = app.session_state['finals_preview']['output']
     assert preview['draft']['status'] in ('OPTIMAL', 'FEASIBLE')
     assert {m['id'] for m in preview['problem']['matches']} == {'single', 'mixed'}
     assert app.session_state['published'] == example['published']
     next(t for t in app.text_area if t.label == 'Confirmed winners and finish times JSON').set_value('{}').run()
-    assert not any(b.label == 'Download finals event JSON' for b in app.get('download_button'))
+    assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
