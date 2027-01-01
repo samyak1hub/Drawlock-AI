@@ -299,7 +299,29 @@ with tabs[2]:
     st.caption("Enter the fixture and confirmed results. For a partial preview, provide projected finish times for running matches.")
     final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
     fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220)
-    results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
+    table_entry = st.checkbox("Enter results in a table")
+    result_rows = None
+    if table_entry:
+        try:
+            import hashlib
+            parsed_fixture = json.loads(fixture_text)
+            result_ids = list(parsed_fixture['feeders'])
+            base_rows = [{'id': key, 'Side A': ', '.join(parsed_fixture['feeders'][key]['side_a']),
+                          'Side B': ', '.join(parsed_fixture['feeders'][key]['side_b']),
+                          'winner': 'Unrecorded', 'end': None} for key in result_ids]
+            editor_key = hashlib.sha256((fixture_text + json.dumps(st.session_state.published)).encode()).hexdigest()
+            st.caption("Choose a winning side only for completed matches and enter the actual finish minute. Unrecorded matches are omitted.")
+            entered = st.data_editor(pd.DataFrame(base_rows), hide_index=True, width="stretch",
+                                     disabled=['id', 'Side A', 'Side B'], key='results_' + editor_key,
+                                     column_config={'winner': st.column_config.SelectboxColumn('Winning side', options=['Unrecorded','a','b'], required=True),
+                                                    'end': st.column_config.NumberColumn('Actual finish minute', min_value=0, step=1)})
+            result_rows = entered.to_dict('records')
+            results_text = json.dumps(result_rows)
+        except (ValueError, KeyError, TypeError) as exc:
+            results_text = ''
+            st.error(f"Fix the fixture before entering results: {exc}")
+    else:
+        results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
     finals_now = st.number_input("Current time in event minutes", min_value=0, value=50)
     partial_mode = st.checkbox("Preview while the round is incomplete")
     running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100,
@@ -309,7 +331,13 @@ with tabs[2]:
         try:
             from advance_finals import advance_stage, preview_partial_stage
             planner = preview_partial_stage if partial_mode else advance_stage
-            parsed_results = json.loads(results_text)
+            if table_entry:
+                from result_entry import confirmed_results
+                if result_rows is None:
+                    raise ValueError("Provide a valid fixture first")
+                parsed_results = confirmed_results(result_rows, json.loads(fixture_text)['feeders'])
+            else:
+                parsed_results = json.loads(results_text)
             running = json.loads(running_text)
             if partial_mode:
                 if not set(st.session_state.started) - set(parsed_results) <= set(running):

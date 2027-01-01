@@ -272,3 +272,42 @@ def test_partial_repair_preview_shows_changes_without_publishing(tmp_path, monke
     assert [x['id'] for x in output['changed_future']] == ['d']
     assert app.session_state['published'] == example['published']
     assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
+
+
+def test_result_table_does_not_invent_completed_matches(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example=json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Example', example['problem'],example['published'],[])
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Open snapshot').click().run()
+    next(c for c in app.checkbox if c.label=='Enter results in a table').check().run()
+    button(app,'Create next-round preview').click().run()
+    assert any('every feeder' in e.value for e in app.error)
+    assert 'finals_preview' not in app.session_state
+    assert app.session_state['published']==example['published']
+
+
+def test_completed_result_table_creates_verified_preview(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    from event_store import save_snapshot
+    from verifier import verify_schedule
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example=json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Example',example['problem'],example['published'],[])
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Open snapshot').click().run()
+    next(c for c in app.checkbox if c.label=='Enter results in a table').check().run()
+    fixture_text=next(t.value for t in app.text_area if t.label=='Completed-round fixture JSON')
+    key='results_'+hashlib.sha256((fixture_text+json.dumps(example['published'])).encode()).hexdigest()
+    app.session_state[key]={'edited_rows':{i:{'winner':'a','end':example['results'][match_id]['end']}
+                                          for i,match_id in enumerate(example['fixture']['feeders'])},
+                            'added_rows':[],'deleted_rows':[]}
+    app.run()
+    button(app,'Create next-round preview').click().run()
+    assert not app.exception and not app.error
+    preview=app.session_state['finals_preview']['output']
+    assert not verify_schedule(preview['problem'],preview['draft']['matches'])
+    assert app.session_state['published']==example['published']
