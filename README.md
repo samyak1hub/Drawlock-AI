@@ -1,10 +1,12 @@
+See [EVALUATION_REPORT.md](EVALUATION_REPORT.md) for the consolidated findings and [DEMO_CHECKLIST.md](DEMO_CHECKLIST.md) for the demonstration workflow.
+
 # DrawLock scheduling and duration prototype
 
 Set up Python 3.12 with `python -m venv .venv` and install dependencies using `.venv/bin/pip install -r requirements.txt`. Run `.venv/bin/python scheduler.py example_schedule.json` for a verified schedule and `.venv/bin/python -m pytest -q` for checks.
 
 The scheduler accepts a JSON problem with unique court IDs, a minute horizon, a rest period, optional notice and closures, prior player finishes, and known-participant matches. See `example_schedule.json` for its format and `scheduler.py` for optional fields. Times are integer minutes on one timeline and intervals are half-open. A feasible result passes `verifier.py` before it is returned. The solver reports its status and best bound. Unknown or infeasible problems have no schedule.
 
-The scheduler currently handles known participants and fixed estimated durations. An overrun requires providing the updated prior finish and re-solving the remaining matches. It does not yet select feeder matches or handle uncertain finalists. It also does not yet minimize edits to a published schedule.
+The scheduler handles known participants and estimated durations. Feeder selection and uncertain outcomes are handled by the workflow modules described below. Repair supports minimizing edits to a published schedule.
 
 Run `.venv/bin/python train_duration.py` with `timed_matches.csv` present to rebuild the duration artifact and validation metrics. `predict_duration.predict_duration` accepts a pandas DataFrame with discipline, round and pre-match elo_gap. It returns P50 and calibrated P80 in minutes. Scores, winners and actual durations are not input features. The artifact is loaded with joblib and must come from a trusted source. Use ceiling when converting its predictions to scheduler minutes.
 

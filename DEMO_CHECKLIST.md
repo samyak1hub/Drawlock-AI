@@ -1,0 +1,35 @@
+# DrawLock AI demo checklist
+
+Run from the project directory with the local datasets, rulebook, trusted
+trained artifact and installed Ollama model available. Use a fresh sample
+session so demonstration changes do not overwrite a live tournament.
+
+1. Run `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
+   100 tests and identify any changes since that run.
+2. Start Ollama and the app using the workspace runtime instructions. Launch
+   `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000`.
+3. Generate the example schedule, review it, and approve the draft. Explain
+   player rest, court availability and independent verification.
+4. Save a snapshot. Download the JSON backup and demonstrate restoration in a
+   fresh session. Pending drafts are excluded from snapshots.
+5. Use the model tab's sample draw. Show winner probabilities, Elo difference,
+   median and P80 duration, and missing-history warnings. Create a draft and
+   approve it only after review. The sample contains fictional participants.
+6. Mark one approved match started and request an explicit duration repair using
+   that match's actual ID. Show the proposed schedule before approving. Confirm
+   its court and start remain fixed. Allow several minutes for local inference.
+7. Ask the scoring question and inspect its page 5 source quote. Explain that
+   provenance checking is separate from semantic correctness.
+8. Demonstrate completed-round advancement with example_finals_input.json via
+   the command line, then describe the app's manual fixture/results input.
+   Partial-round previews use projected durations and have no publication path.
+9. Present EVALUATION_REPORT.md. Include the adjusted duration baseline and the
+   absence of demonstrated historical gains from winner weighting.
+10. Finish by saving a new snapshot or restoring the original demonstration
+    snapshot. Preserve downloaded backups outside the Cloud environment.
+
+Useful commands for reproducing stored evidence include
+`python eval_by_discipline.py`, `python eval_rag_holdout.py`,
+`python eval_agent_matrix.py` and `python live_eval.py` from the virtual
+environment. Live evaluations are slow and stored reports may be preferable
+when presentation time is limited. Say explicitly when showing stored results.
