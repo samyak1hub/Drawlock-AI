@@ -530,3 +530,53 @@ def test_next_round_stale_setup_and_invalid_draft_are_rejected(tmp_path, monkeyp
     assert app.session_state['published'] == example['published']
     assert app.session_state['pending'] is None
     assert any('no longer passes verification' in x.value for x in app.error)
+
+
+def test_corrected_results_clear_next_round_draft_before_approval(tmp_path, monkeypatch):
+    import json
+    from event_store import list_snapshots
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    corrected = dict(example['results'], a={'winner':'b','end':20})
+    next(x for x in app.text_area if x.label == 'Confirmed winners and finish times JSON').set_value(json.dumps(corrected)).run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert 'finals_preview' not in app.session_state
+    assert not any(x.label == 'Approve draft' for x in app.button)
+    assert app.session_state['published'] == example['published']
+    assert len(list_snapshots()) == 1
+    button(app, 'Create next-round preview').click().run()
+    button(app, 'Use next-round preview as draft').click().run()
+    assert 'amy' in next(m for m in app.session_state['pending']['problem']['matches'] if m['id']=='single')['players']
+    button(app, 'Approve draft').click().run()
+    assert not app.exception
+    assert len(list_snapshots()) == 2
+
+
+def test_fixture_and_time_edits_clear_next_round_drafts(tmp_path, monkeypatch):
+    import json
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    fixture = example['fixture']
+    fixture['finals']['single']['duration'] += 5
+    next(x for x in app.text_area if x.label == 'Completed-round fixture JSON').set_value(json.dumps(fixture)).run()
+    assert app.session_state['pending'] is None
+    button(app, 'Create next-round preview').click().run()
+    button(app, 'Use next-round preview as draft').click().run()
+    next(x for x in app.number_input if x.label == 'Current time in event minutes').set_value(55).run()
+    assert app.session_state['pending'] is None
+    button(app, 'Create next-round preview').click().run()
+    button(app, 'Use next-round preview as draft').click().run()
+    next(x for x in app.checkbox if x.label == 'Use ML forecasts for confirmed next-round matches').check().run()
+    assert app.session_state['pending'] is None
+    assert not app.exception
+
+
+def test_result_mode_change_clears_next_round_but_not_normal_drafts(tmp_path, monkeypatch):
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    control = next(x for x in app.checkbox if x.label == 'Enter results in a table')
+    control.check().run()
+    assert app.session_state['pending'] is None
+    button(app, 'Generate schedule').click().run()
+    ordinary = app.session_state['pending']
+    next(x for x in app.checkbox if x.label == 'Enter results in a table').uncheck().run()
+    assert app.session_state['pending'] == ordinary
+    assert not app.exception

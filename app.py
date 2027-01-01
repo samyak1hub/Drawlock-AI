@@ -33,6 +33,17 @@ def invalidate_forecast():
     st.session_state.pop("restored_entry", None)
 
 
+def invalidate_next_round_draft():
+    """Widget callbacks run before approval can consume an outdated draft."""
+    had_preview = st.session_state.pop('finals_preview', None)
+    pending = st.session_state.get('pending')
+    had_draft = bool(pending and pending.get('next_round'))
+    if had_draft:
+        st.session_state.pending = None
+    if had_preview or had_draft:
+        st.session_state.next_round_notice = 'Next-round inputs changed. Create a fresh preview before approval.'
+
+
 def recorded_entry():
     saved = st.session_state.get('recorded_entry')
     if (saved and st.session_state.get('table_results') and saved['problem'] == st.session_state.problem and saved['published'] == st.session_state.published
@@ -416,10 +427,12 @@ with tabs[2]:
         st.info("Draw inputs changed. Forecast again before using the draft.")
     st.divider()
     st.subheader("Plan the next round from confirmed results")
+    if st.session_state.get("next_round_notice"):
+        st.info(st.session_state.pop("next_round_notice"))
     st.caption("Enter the fixture and confirmed results. A next match between two bye teams uses an empty feeders list and bye_teams containing two teams. For a partial preview, provide projected finish times for running matches.")
     final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
-    fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220, key='fixture_input')
-    table_entry = st.checkbox("Enter results in a table", key='table_results')
+    fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220, key='fixture_input', on_change=invalidate_next_round_draft)
+    table_entry = st.checkbox("Enter results in a table", key='table_results', on_change=invalidate_next_round_draft)
     result_rows = None
     if table_entry:
         try:
@@ -438,7 +451,7 @@ with tabs[2]:
             editor_key = hashlib.sha256((fixture_text + json.dumps(st.session_state.published)).encode()).hexdigest()
             st.caption("Choose a winning side only for completed matches and enter the actual finish minute. Unrecorded matches are omitted.")
             entered = st.data_editor(pd.DataFrame(base_rows), hide_index=True, width="stretch",
-                                     disabled=['id', 'Side A', 'Side B'], key='results_' + editor_key,
+                                     disabled=['id', 'Side A', 'Side B'], key='results_' + editor_key, on_change=invalidate_next_round_draft,
                                      column_config={'winner': st.column_config.SelectboxColumn('Winning side', options=['Unrecorded','a','b'], required=True),
                                                     'end': st.column_config.NumberColumn('Actual finish minute', min_value=0, step=1)})
             result_rows = entered.to_dict('records')
@@ -457,14 +470,14 @@ with tabs[2]:
             results_text = ''
             st.error(f"Check the fixture and result entries: {exc}")
     else:
-        results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
-    finals_now = st.number_input("Current time in event minutes", min_value=0, value=50)
-    partial_mode = st.checkbox("Preview while the round is incomplete")
-    running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100,
+        results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150, on_change=invalidate_next_round_draft)
+    finals_now = st.number_input("Current time in event minutes", min_value=0, value=50, on_change=invalidate_next_round_draft)
+    partial_mode = st.checkbox("Preview while the round is incomplete", on_change=invalidate_next_round_draft)
+    running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100, on_change=invalidate_next_round_draft,
                                 help='For example {"SF1": 75}. Use event minutes and include every marked started match without a result.') if partial_mode else "{}"
-    repair_future = st.checkbox("Repair future feeder times if needed") if partial_mode else False
-    next_ml = st.checkbox('Use ML forecasts for confirmed next-round matches') if not partial_mode else False
-    next_day = st.text_input('Next-round event date (YYYY-MM-DD)', value='2026-07-12') if next_ml else ''
+    repair_future = st.checkbox("Repair future feeder times if needed", on_change=invalidate_next_round_draft) if partial_mode else False
+    next_ml = st.checkbox('Use ML forecasts for confirmed next-round matches', on_change=invalidate_next_round_draft) if not partial_mode else False
+    next_day = st.text_input('Next-round event date (YYYY-MM-DD)', value='2026-07-12', on_change=invalidate_next_round_draft) if next_ml else ''
     if next_ml:
         st.caption('Each next-match definition needs discipline and round. ML replaces its duration with a P80 allowance. Ratings use history before the event date, without updating from this round.')
     if st.button("Create next-round preview"):
