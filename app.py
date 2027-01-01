@@ -285,6 +285,9 @@ with tabs[0]:
                 st.caption(review['note'])
                 st.download_button('Download draft comparison JSON', json.dumps(review, indent=2),
                                    file_name='drawlock-draft-comparison.json', mime='application/json')
+            if st.button('Discard draft'):
+                st.session_state.pending = None
+                st.rerun()
             if st.button("Approve draft", type="primary"):
                 transition = pending.get('next_round', False)
                 if (pending["started"] != st.session_state.started or pending["published"] != st.session_state.published

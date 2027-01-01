@@ -1,7 +1,7 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 169 tests, and the current GitHub workflow
+The latest full local suite passed 171 tests, and the current GitHub workflow
 runs 118 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 

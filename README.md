@@ -254,7 +254,7 @@ The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
 The 118 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 169 tests and also requires excluded resources.
+The full workspace suite has 171 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -381,3 +381,9 @@ this Cloud workspace. Adding a snapshot invalidates the prepared download until
 you prepare it again. Exports are capped at 100 snapshots and 20 MB of serialized
 event content, and a corrupt record aborts preparation rather than silently
 omitting an event. Each event retains its existing 2 MB restore limit.
+
+Use Discard draft during review to clear a proposal while keeping the active
+setup, approved schedule and started flags. This works for initial schedules,
+repairs, ML forecasts and next-round drafts. A discarded next-round draft keeps
+its preview available for reuse and creates an archive only when a subsequent
+draft is approved. Generate or propose again whenever another draft is needed.

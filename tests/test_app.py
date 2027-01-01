@@ -701,3 +701,48 @@ def test_saved_snapshot_bundle_requires_refresh_after_new_snapshot(tmp_path,monk
     assert any(x.label=='Download saved snapshots ZIP' for x in app.get('download_button'))
     assert app.session_state['published']==original
     assert not app.exception
+
+
+def test_discard_initial_and_repair_drafts_preserves_active_event():
+    from copy import deepcopy
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    original=deepcopy(app.session_state['problem'])
+    button(app,'Generate schedule').click().run()
+    button(app,'Discard draft').click().run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert app.session_state['published']==[]
+    assert app.session_state['problem']==original
+    assert not any(x.label=='Approve draft' for x in app.button)
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    approved=deepcopy(app.session_state['published'])
+    running=approved[0]['id']
+    app.multiselect[0].set_value([running]).run()
+    next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+    next(x for x in app.selectbox if x.label=='Match to update').set_value(running)
+    next(x for x in app.number_input if x.label=='Updated match duration (minutes)').set_value(45)
+    button(app,'Propose manual repair').click().run()
+    assert app.session_state['pending']
+    button(app,'Discard draft').click().run()
+    assert not app.exception
+    assert app.session_state['problem']==original
+    assert app.session_state['published']==approved
+    assert app.session_state['started']==[running]
+    assert app.session_state['pending'] is None
+    assert not any(x.label=='Download draft comparison JSON' for x in app.get('download_button'))
+
+
+def test_discard_next_round_draft_does_not_archive_or_advance(tmp_path,monkeypatch):
+    from event_store import list_snapshots
+    app,example=next_round_draft(tmp_path,monkeypatch)
+    button(app,'Discard draft').click().run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert app.session_state['published']==example['published']
+    assert app.session_state['problem']==example['problem']
+    assert app.session_state['started']==['a']
+    assert len(list_snapshots())==1
+    assert 'finals_preview' in app.session_state
+    button(app,'Use next-round preview as draft').click().run()
+    assert app.session_state['pending']['next_round']
