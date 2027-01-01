@@ -1,0 +1,162 @@
+{
+  "duration": {
+    "MS": {
+      "test_matches": 105,
+      "training_matches": 329,
+      "test_editions": 4,
+      "model": {
+        "mae_minutes": 12.437913791032683,
+        "p80_pinball": 4.566206459260416,
+        "p80_coverage_count": 83,
+        "p80_coverage": 0.7904761904761904,
+        "mean_p80_minutes": 66.7741451976319
+      },
+      "discipline_baseline": {
+        "mae_minutes": 12.82857142857143,
+        "p80_pinball": 4.739047619047619,
+        "p80_coverage_count": 79,
+        "p80_coverage": 0.7523809523809524,
+        "mean_p80_minutes": 65.0
+      }
+    },
+    "WS": {
+      "test_matches": 112,
+      "training_matches": 297,
+      "test_editions": 4,
+      "model": {
+        "mae_minutes": 11.321207328326734,
+        "p80_pinball": 4.794792185374326,
+        "p80_coverage_count": 87,
+        "p80_coverage": 0.7767857142857143,
+        "mean_p80_minutes": 58.42757216422984
+      },
+      "discipline_baseline": {
+        "mae_minutes": 11.3125,
+        "p80_pinball": 4.883928571428571,
+        "p80_coverage_count": 86,
+        "p80_coverage": 0.7678571428571429,
+        "mean_p80_minutes": 56.0
+      }
+    },
+    "MD": {
+      "test_matches": 100,
+      "training_matches": 334,
+      "test_editions": 4,
+      "model": {
+        "mae_minutes": 10.98094025260598,
+        "p80_pinball": 4.128273642166496,
+        "p80_coverage_count": 86,
+        "p80_coverage": 0.86,
+        "mean_p80_minutes": 61.26825842289723
+      },
+      "discipline_baseline": {
+        "mae_minutes": 10.98,
+        "p80_pinball": 3.917999999999999,
+        "p80_coverage_count": 86,
+        "p80_coverage": 0.86,
+        "mean_p80_minutes": 59.0
+      }
+    },
+    "WD": {
+      "test_matches": 109,
+      "training_matches": 297,
+      "test_editions": 4,
+      "model": {
+        "mae_minutes": 12.20717845754525,
+        "p80_pinball": 5.661885290871026,
+        "p80_coverage_count": 94,
+        "p80_coverage": 0.8623853211009175,
+        "mean_p80_minutes": 64.98038473436038
+      },
+      "discipline_baseline": {
+        "mae_minutes": 13.137614678899082,
+        "p80_pinball": 5.8330275229357795,
+        "p80_coverage_count": 94,
+        "p80_coverage": 0.8623853211009175,
+        "mean_p80_minutes": 67.0
+      }
+    },
+    "XD": {
+      "test_matches": 114,
+      "training_matches": 333,
+      "test_editions": 4,
+      "model": {
+        "mae_minutes": 11.835276569092235,
+        "p80_pinball": 4.548613441124573,
+        "p80_coverage_count": 97,
+        "p80_coverage": 0.8508771929824561,
+        "mean_p80_minutes": 59.16049489407365
+      },
+      "discipline_baseline": {
+        "mae_minutes": 11.473684210526315,
+        "p80_pinball": 4.822807017543859,
+        "p80_coverage_count": 92,
+        "p80_coverage": 0.8070175438596491,
+        "mean_p80_minutes": 57.0
+      }
+    }
+  },
+  "winner": {
+    "MS": {
+      "test_matches": 2456,
+      "test_editions": 59,
+      "model": {
+        "log_loss": 0.6224092941752158,
+        "brier": 0.21499211168776208
+      },
+      "raw_elo": {
+        "log_loss": 0.6144367671306161,
+        "brier": 0.2132575436462077
+      }
+    },
+    "WS": {
+      "test_matches": 2073,
+      "test_editions": 59,
+      "model": {
+        "log_loss": 0.5134093001760388,
+        "brier": 0.17233422193409484
+      },
+      "raw_elo": {
+        "log_loss": 0.5201146733207932,
+        "brier": 0.1748345175542426
+      }
+    },
+    "MD": {
+      "test_matches": 2029,
+      "test_editions": 59,
+      "model": {
+        "log_loss": 0.5850602845372309,
+        "brier": 0.19990911332891648
+      },
+      "raw_elo": {
+        "log_loss": 0.583073817481493,
+        "brier": 0.19997126747122246
+      }
+    },
+    "WD": {
+      "test_matches": 1858,
+      "test_editions": 59,
+      "model": {
+        "log_loss": 0.5015118212504984,
+        "brier": 0.16740484497614158
+      },
+      "raw_elo": {
+        "log_loss": 0.5174679189724797,
+        "brier": 0.17281558141398848
+      }
+    },
+    "XD": {
+      "test_matches": 2008,
+      "test_editions": 59,
+      "model": {
+        "log_loss": 0.5416431908421061,
+        "brier": 0.1815321893464685
+      },
+      "raw_elo": {
+        "log_loss": 0.5494656624792683,
+        "brier": 0.1850522266999428
+      }
+    }
+  },
+  "limitations": "Descriptive analysis of reserved chronological test sets. Duration records span only four test editions. Disciplines and events are not independent random samples. Subgroup comparisons are exploratory, with no causal or statistical significance claim."
+}

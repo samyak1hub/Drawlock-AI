@@ -208,3 +208,27 @@ project developer. They are a separate check, not an independently curated or
 previously hidden test. Exact phrase presence is a narrow proxy for evidence,
 not a measure of live LLM answer correctness. No settings were adjusted after
 running this set.
+
+### Results by badminton discipline
+
+Run `python eval_by_discipline.py` with the local match datasets and trusted
+duration artifact. The [results](discipline_results.json) report sample counts,
+median-duration error, P80 pinball loss and coverage for each discipline. The
+baseline uses training-only discipline median and 80th-percentile durations.
+Winner results compare the logistic Elo model with raw Elo probabilities using
+log loss and Brier score.
+
+| Discipline | Timed test matches | Model median MAE (min) | Baseline MAE (min) | Model P80 covered |
+|---|---:|---:|---:|---:|
+| Men's singles | 105 | 12.44 | 12.83 | 83/105 |
+| Women's singles | 112 | 11.32 | 11.31 | 87/112 |
+| Men's doubles | 100 | 10.98 | 10.98 | 86/100 |
+| Women's doubles | 109 | 12.21 | 13.14 | 94/109 |
+| Mixed doubles | 114 | 11.84 | 11.47 | 97/114 |
+
+Winner log loss is higher than raw Elo for men's singles and men's doubles in
+this test set, and lower for the other three disciplines. Timed results cover
+only four test editions. These are exploratory subgroup comparisons, not
+independent random samples or evidence of a statistically significant gain.
+P80 coverage is measured for the model's unrounded prediction, whereas the
+scheduler rounds the allowance up to integer minutes.
