@@ -252,7 +252,7 @@ The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
 The 83 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 117 tests and also requires excluded resources.
+The full workspace suite has 118 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -268,3 +268,9 @@ violations. It preserves violations in the report rather than silently fixing
 the observed log. A real trial report must use observed data and a schedule
 frozen before observing outcomes. Comparing one timetable to its actual log
 does not establish an improvement over a scheduling baseline.
+
+The model and evaluation tab also has an actual-timing CSV upload panel. It
+compares against the current approved event and displays delays, per-match
+records and constraint violations. Download the resulting JSON report for
+review. Changing the uploaded file or event hides the previous report until
+it is evaluated again. The report does not change the approved schedule.

@@ -338,3 +338,35 @@ def test_table_results_reopen_in_new_session(tmp_path,monkeypatch):
     button(fresh,'Create next-round preview').click().run()
     assert not fresh.exception and not fresh.error
     assert fresh.session_state['finals_preview']['output']['draft']['status'] in ('OPTIMAL','FEASIBLE')
+
+
+def test_trial_upload_evaluates_against_approved_event():
+    import csv
+    from io import StringIO, BytesIO
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=list(app.session_state['published'])
+    text=StringIO()
+    writer=csv.DictWriter(text,fieldnames=['id','court','actual_start','actual_end'])
+    writer.writeheader()
+    for slot in original:
+        writer.writerow({'id':slot['id'],'court':slot['court'],'actual_start':slot['start'],'actual_end':slot['end']})
+    upload=BytesIO(text.getvalue().encode())
+    uploader=st.file_uploader
+    def supplied(label,*args,**kwargs):
+        return upload if label=='Actual timing log CSV' else uploader(label,*args,**kwargs)
+    with patch('streamlit.file_uploader',side_effect=supplied):
+        app.run()
+        button(app,'Evaluate actual timings').click().run()
+        assert app.session_state['trial_report']['report']['late_starts']==0
+        assert app.session_state['trial_report']['report']['violations']==[]
+        assert app.session_state['published']==original
+        assert not app.exception
+        assert any(b.label=='Download trial report JSON' for b in app.get('download_button'))
+        upload.seek(0)
+        upload.truncate()
+        upload.write(b'id,court,actual_start,actual_end\n')
+        app.run()
+        assert not any(b.label=='Download trial report JSON' for b in app.get('download_button'))

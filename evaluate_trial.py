@@ -3,6 +3,7 @@ import argparse
 from copy import deepcopy
 import csv
 import json
+import io
 from pathlib import Path
 import re
 
@@ -55,8 +56,8 @@ def evaluate(event, rows):
             'note':'Describes the supplied observed log against one approved schedule. Does not establish forecast superiority or a causal scheduling benefit. Check how and when the schedule was frozen.'}
 
 
-def read_actual(path):
-    with path.open(newline='') as handle:
+def parse_actual_csv(text):
+    with io.StringIO(text, newline='') as handle:
         reader=csv.DictReader(handle)
         if reader.fieldnames != ['id','court','actual_start','actual_end']:
             raise ValueError('CSV columns must be id,court,actual_start,actual_end')
@@ -69,6 +70,10 @@ def read_actual(path):
                 row[field]=int(text)
             rows.append(row)
         return rows
+
+
+def read_actual(path):
+    return parse_actual_csv(path.read_text(encoding='utf-8-sig'))
 
 
 if __name__=='__main__':

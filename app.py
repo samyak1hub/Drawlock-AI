@@ -269,6 +269,38 @@ with tabs[2]:
     columns[1].metric("P80 coverage", f"{results['duration']['model']['p80_coverage']:.1%}")
     columns[2].metric("Winner log loss", f"{results['winner']['logistic_elo']['log_loss']:.3f}")
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
+    with st.expander("Compare an actual timing log with this event"):
+        st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
+        trial_upload = st.file_uploader("Actual timing log CSV", type=['csv'])
+        if st.button("Evaluate actual timings", disabled=trial_upload is None or not st.session_state.published):
+            try:
+                from evaluate_trial import evaluate, parse_actual_csv
+                event = {'problem':deepcopy(st.session_state.problem),
+                         'published':deepcopy(st.session_state.published), 'started':list(st.session_state.started)}
+                raw = trial_upload.getvalue()
+                if len(raw) > 2 * 1024 * 1024:
+                    raise ValueError("Timing log must be no larger than 2 MB")
+                report = evaluate(event, parse_actual_csv(raw.decode('utf-8-sig')))
+                st.session_state.trial_report = {'event':event, 'raw':raw, 'report':report}
+            except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
+                st.session_state.pop('trial_report', None)
+                st.error(f"Could not evaluate timing log: {exc}")
+        trial = st.session_state.get('trial_report')
+        if (trial and trial_upload is not None and trial['raw'] == trial_upload.getvalue()
+            and trial['event']['problem'] == st.session_state.problem
+            and trial['event']['published'] == st.session_state.published
+            and trial['event']['started'] == st.session_state.started):
+            report = trial['report']
+            t1,t2,t3 = st.columns(3)
+            t1.metric('Observed late starts', report['late_starts'])
+            t2.metric('Total lateness', f"{report['total_late_minutes']} min")
+            t3.metric('Observed constraint violations', len(report['violations']))
+            st.dataframe(pd.DataFrame(report['details']), hide_index=True, width='stretch')
+            if report['violations']:
+                st.json(report['violations'])
+            st.caption(report['note'])
+            st.download_button('Download trial report JSON', json.dumps(report, indent=2),
+                               file_name='drawlock-trial-report.json', mime='application/json')
     st.divider()
     st.subheader("Forecast a tournament draw")
     mode = st.radio("Draw type", ["Semifinal feeders", "Known participants"], horizontal=True)
