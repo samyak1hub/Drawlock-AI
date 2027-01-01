@@ -39,3 +39,5 @@ The UI screenshots `ui-1440.png` and `ui-390.png` are saved in the repository as
 Discipline-level duration and winner results are saved in discipline_results.json. Coverage varies by discipline, and raw Elo has lower winner log loss for men's singles and men's doubles in the test set. These subgroup results are exploratory.
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
+
+A GitHub Actions workflow now defines the 60 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite remains 102 tests.

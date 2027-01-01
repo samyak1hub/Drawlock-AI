@@ -243,3 +243,11 @@ Ollama model listing, or `--json` for structured output. Missing or mismatched
 checks produce exit code 1 and name the affected feature. This command does
 not load trusted model artifacts or validate dataset contents, and model
 availability does not prove a successful inference run.
+
+### Continuous integration
+
+The Core scheduling tests GitHub workflow runs on pushes and pull requests.
+It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
+The 60 core tests cover scheduling, independent verification, feeder ranking,
+repair, bracket advancement and local storage without datasets, PDF or Ollama.
+The full workspace suite has 102 tests and also requires excluded resources.
