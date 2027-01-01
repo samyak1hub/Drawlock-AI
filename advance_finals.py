@@ -41,10 +41,22 @@ def advance_stage(problem, published, fixture, results, now):
     final_matches, used = [], []
     for final_id, final in finals.items():
         sources = final['feeders']
-        if len(sources) != 2 or any(k not in feeders for k in sources):
-            raise ValueError('Each next match needs two valid feeders')
+        bye_team = final.get('bye_team')
+        if not isinstance(sources, list) or len(sources) not in (1, 2) or any(k not in feeders for k in sources):
+            raise ValueError('Each next match needs two feeders or one feeder and a bye team')
+        if len(sources) == 1:
+            if (not isinstance(bye_team, list) or not 1 <= len(bye_team) <= 2
+                or any(not isinstance(player, str) or not player.strip() for player in bye_team)
+                or len(set(bye_team)) != len(bye_team)):
+                raise ValueError('A bye team must have one or two unique players')
+        elif bye_team is not None:
+            raise ValueError('A bye team requires exactly one feeder')
         used.extend(sources)
         players = [p for key in sources for p in feeders[key]['side_' + results[key]['winner']]]
+        if bye_team is not None:
+            if len(bye_team) != len(players):
+                raise ValueError('A bye team must match the feeder team size')
+            players.extend(bye_team)
         if len(players) != len(set(players)):
             raise ValueError(f'Duplicate finalist in {final_id}')
         final_matches.append({'id':final_id, 'players':players, 'duration':final['duration']})

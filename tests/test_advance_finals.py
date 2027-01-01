@@ -84,3 +84,39 @@ def test_reject_ambiguous_stage_schema():
     f['next_matches'] = deepcopy(f['finals'])
     with pytest.raises(ValueError, match='exactly one'):
         advance_stage(p,s,f,r,50)
+
+
+def test_bye_preserves_rest_and_rejects_invalid_team():
+    from advance_finals import advance_stage
+    problem = {'courts':['A','B'],'rest':10,'horizon':150,
+               'prior':[{'players':['bye'],'end':45}],
+               'matches':[{'id':'semi','players':['alice','amy'],'duration':20}]}
+    slots = [{'id':'semi','court':'A','start':0,'end':20}]
+    fixture = {'feeders':{'semi':{'side_a':['alice'],'side_b':['amy']}},
+               'next_matches':{'final':{'feeders':['semi'],'bye_team':['bye'],'duration':20}}}
+    outcome = {'semi':{'winner':'a','end':20}}
+    output = advance_stage(problem, slots, fixture, outcome, 50)
+    assert output['problem']['matches'][0]['players'] == ['alice','bye']
+    assert output['draft']['matches'][0]['start'] >= 55
+    assert not verify_schedule(output['problem'],output['draft']['matches'])
+    for team in ([], ['alice'], ['x','y'], ['x','x'], ['']):
+        bad=deepcopy(fixture)
+        bad['next_matches']['final']['bye_team']=team
+        with pytest.raises(ValueError):
+            advance_stage(problem, slots, bad, outcome, 50)
+
+
+def test_doubles_bye_and_wrong_number_of_feeders():
+    from advance_finals import advance_stage
+    problem = {'courts':['A'], 'rest':10, 'horizon':100,
+               'matches':[{'id':'m', 'players':['a','b','c','d'], 'duration':20}]}
+    slots = [{'id':'m','court':'A','start':0,'end':20}]
+    fixture = {'feeders':{'m':{'side_a':['a','b'],'side_b':['c','d']}},
+               'next_matches':{'next':{'feeders':['m'], 'bye_team':['e','f'], 'duration':20}}}
+    results = {'m':{'winner':'b','end':20}}
+    output=advance_stage(problem,slots,fixture,results,20)
+    assert output['problem']['matches'][0]['players'] == ['c','d','e','f']
+    assert not verify_schedule(output['problem'],output['draft']['matches'])
+    fixture['next_matches']['next']['feeders']=['m','m']
+    with pytest.raises(ValueError):
+        advance_stage(problem,slots,fixture,results,20)
