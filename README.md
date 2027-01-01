@@ -248,6 +248,6 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 60 core tests cover scheduling, independent verification, feeder ranking,
+The 71 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
 The full workspace suite has 102 tests and also requires excluded resources.
