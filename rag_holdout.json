@@ -1,0 +1,22 @@
+[
+ {"id":"h01","question":"Are boundary lines counted as part of the court area?","pages":[1],"anchor":"All the lines shall form part of the area"},
+ {"id":"h02","question":"Where are net posts placed for singles games?","pages":[1],"anchor":"posts shall be placed on the doubles side lines"},
+ {"id":"h03","question":"How tall is the top of the net at the centre?","pages":[1],"anchor":"1.524 metres at the centre"},
+ {"id":"h04","question":"How many feathers are attached to a feather shuttle?","pages":[2],"anchor":"16 feathers fixed in the base"},
+ {"id":"h05","question":"What is the allowed weight of a shuttle?","pages":[2],"anchor":"weigh from 4.74 to 5.50 grams"},
+ {"id":"h06","question":"What diameter is the base of a feathered shuttle?","pages":[2],"anchor":"base shall be 25 mm to 28 mm"},
+ {"id":"h07","question":"How is the shuttle speed tested?","pages":[3],"anchor":"full underhand stroke"},
+ {"id":"h08","question":"What are the maximum overall dimensions of a racket?","pages":[3],"anchor":"680 mm in overall length and 230 mm"},
+ {"id":"h09","question":"Which part of the racket connects the handle to the head?","pages":[3],"anchor":"shaft connects the handle to the head"},
+ {"id":"h10","question":"What is the maximum width of the racket stringed area?","pages":[4],"anchor":"220 mm in overall width"},
+ {"id":"h11","question":"Who decides whether a racket complies with equipment specifications?","pages":[4],"anchor":"Badminton World Federation shall rule"},
+ {"id":"h12","question":"What choices does the side winning the toss have?","pages":[5],"anchor":"to serve or receive first"},
+ {"id":"h13","question":"What happens if the score reaches 29 all?","pages":[5],"anchor":"side scoring the 30th point shall win"},
+ {"id":"h14","question":"When do players switch ends in the deciding game?","pages":[5],"anchor":"in the third game when a side first scores 11 points"},
+ {"id":"h15","question":"If ends were not changed when required what happens to the score?","pages":[5],"anchor":"The existing score shall stand"},
+ {"id":"h16","question":"What happens if a shuttle falls apart during a rally?","pages":[10],"anchor":"base completely separates from the rest"},
+ {"id":"h17","question":"When may the umpire suspend play due to circumstances outside the players control?","pages":[10],"anchor":"circumstances not within the control of the players"},
+ {"id":"h18","question":"What happens to the score when play resumes after suspension?","pages":[11],"anchor":"existing score shall stand and play shall be resumed"},
+ {"id":"h19","question":"May a player deliberately damage a shuttle to change its flight?","pages":[11],"anchor":"deliberately modify or damage the shuttle"},
+ {"id":"h20","question":"Who is responsible for the whole tournament among the officials?","pages":[11],"anchor":"Referee shall be in overall charge"}
+]

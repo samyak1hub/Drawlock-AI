@@ -15,7 +15,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 - Latest full suite ran 98 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
-- Rulebook page retrieval found the annotated page first in 33/40 queries and within three results in 37/40. The same questions guided the retrieval adjustment.
+- Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
 - In a paired replay of 59 historical editions, winner weighting changed starts in eight, made finals publication earlier in zero and later in four. A scheduling benefit has not been demonstrated.
 - The duration replay evaluated 540 timed holdout matches across 77 simulated sessions. Model P80 had 78 late starts and 853 total delay minutes. The discipline P80 baseline had 87 and 1095. Adding two minutes to that baseline reached 78 and 883.

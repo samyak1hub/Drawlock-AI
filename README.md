@@ -191,3 +191,20 @@ for the mappings, or `finals` for compatibility with earlier semifinal examples.
 Every feeder must belong to exactly one next match. For a bye, set one feeder and `bye_team` to a list of one player (singles) or two players (doubles), for example `{"feeders": ["q1"], "bye_team": ["player"], "duration": 30}`. A next match needs at least one completed feeder. Incomplete rounds can be explored with the preview checkbox when at least one next match has all its feeder results. For an in-progress feeder, supply its projected end as an integer event minute in the running feeder JSON, such as `{"SF1": 75}`. Every marked started feeder without a result needs a projected end later than now. Running feeders keep their approved start and court. Unstarted feeders keep their approved start, court and planned duration. By default the preview refuses conflicts between projected and reserved matches. Enable the optional repair checkbox to propose changes to future feeders while preserving running starts and courts. The solver prefers fewer changed matches, then earlier completion. A merely feasible result is not proof of a minimum. Review the displayed changes. Conflicts involving completed or running matches still require correction. Both potential teams remain reserved. The preview is not exportable or approved, and overruns can invalidate it. Record results and rerun once all feeders finish. Prior completed matches and rest carry forward across stages.
 
 For the backend example, run `python advance_finals.py example_finals_input.json`.
+
+### Additional rule retrieval evaluation
+
+`python eval_rag_holdout.py` evaluates 20 new, page-annotated questions in
+[rag_holdout.json](rag_holdout.json) and writes
+[rag_holdout_results.json](rag_holdout_results.json). The current settings
+retrieved the annotated page first for 15/20 questions and within the top three
+for 19/20. The focused model excerpts included the annotated answer phrase in
+16/20. Every returned citation matched the local PDF page. A shuttle breaking
+during play missed its page, while three equipment questions retrieved the
+page but omitted the annotated phrase from focused excerpts.
+
+These questions were written after tuning, using the same rulebook, by the
+project developer. They are a separate check, not an independently curated or
+previously hidden test. Exact phrase presence is a narrow proxy for evidence,
+not a measure of live LLM answer correctness. No settings were adjusted after
+running this set.

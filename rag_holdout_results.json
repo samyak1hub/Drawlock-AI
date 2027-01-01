@@ -1,0 +1,349 @@
+{
+  "total": 20,
+  "hit_at_1": 15,
+  "hit_at_3": 19,
+  "anchor_in_prompt": 16,
+  "citation_integrity": 20,
+  "cases": [
+    {
+      "id": "h01",
+      "question": "Are boundary lines counted as part of the court area?",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        13,
+        1,
+        3
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h02",
+      "question": "Where are net posts placed for singles games?",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        2,
+        14
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h03",
+      "question": "How tall is the top of the net at the centre?",
+      "expected_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1,
+        9,
+        10
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h04",
+      "question": "How many feathers are attached to a feather shuttle?",
+      "expected_pages": [
+        2
+      ],
+      "retrieved_pages": [
+        2,
+        3,
+        4
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h05",
+      "question": "What is the allowed weight of a shuttle?",
+      "expected_pages": [
+        2
+      ],
+      "retrieved_pages": [
+        10,
+        2,
+        3
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "anchor_in_prompt": false,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h06",
+      "question": "What diameter is the base of a feathered shuttle?",
+      "expected_pages": [
+        2
+      ],
+      "retrieved_pages": [
+        2,
+        3,
+        6
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": false,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h07",
+      "question": "How is the shuttle speed tested?",
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        3,
+        2,
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h08",
+      "question": "What are the maximum overall dimensions of a racket?",
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        4,
+        3,
+        9
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h09",
+      "question": "Which part of the racket connects the handle to the head?",
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        3,
+        6,
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h10",
+      "question": "What is the maximum width of the racket stringed area?",
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        4,
+        3,
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": false,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h11",
+      "question": "Who decides whether a racket complies with equipment specifications?",
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        4,
+        3,
+        9
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h12",
+      "question": "What choices does the side winning the toss have?",
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        4,
+        8
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h13",
+      "question": "What happens if the score reaches 29 all?",
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        10,
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h14",
+      "question": "When do players switch ends in the deciding game?",
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        8,
+        2
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h15",
+      "question": "If ends were not changed when required what happens to the score?",
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        2,
+        7
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h16",
+      "question": "What happens if a shuttle falls apart during a rally?",
+      "expected_pages": [
+        10
+      ],
+      "retrieved_pages": [
+        7,
+        3,
+        5
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "anchor_in_prompt": false,
+      "citation_integrity": true,
+      "failure_reason": "expected page absent"
+    },
+    {
+      "id": "h17",
+      "question": "When may the umpire suspend play due to circumstances outside the players control?",
+      "expected_pages": [
+        10
+      ],
+      "retrieved_pages": [
+        10,
+        11,
+        12
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h18",
+      "question": "What happens to the score when play resumes after suspension?",
+      "expected_pages": [
+        11
+      ],
+      "retrieved_pages": [
+        10,
+        5,
+        11
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h19",
+      "question": "May a player deliberately damage a shuttle to change its flight?",
+      "expected_pages": [
+        11
+      ],
+      "retrieved_pages": [
+        11,
+        9,
+        3
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    },
+    {
+      "id": "h20",
+      "question": "Who is responsible for the whole tournament among the officials?",
+      "expected_pages": [
+        11
+      ],
+      "retrieved_pages": [
+        11,
+        12
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "anchor_in_prompt": true,
+      "citation_integrity": true,
+      "failure_reason": null
+    }
+  ],
+  "note": "New questions on the same source and authored by the developer after tuning. Page-level retrieval, not live answer correctness. Missing citations make integrity vacuously true; inspect retrieved pages."
+}
