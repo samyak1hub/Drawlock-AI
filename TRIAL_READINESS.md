@@ -45,3 +45,15 @@ logs would measure usability and performance under venue conditions.
 No live tournament trial has been recorded in this repository. The current
 results should be presented as historical and simulated experiments plus
 software and small live-model checks.
+
+## Download a trial pack
+
+After approving a schedule, open Model & evaluation and expand Compare an actual
+timing log with this event. Download the trial pack before play. Its ZIP contains
+`approved-event.json`, `planned-schedule.csv`, `actual-timings.csv` and recording
+instructions. The timing template already has the approved match IDs and courts,
+but actual times are intentionally blank. Record the court actually used and
+whole minutes since one agreed event start. Keep the original pack unchanged
+when repairing schedules. After play, upload the completed CSV and the original
+approved event JSON into the evaluator. This preserves the reference timetable
+without treating planned times as observations.

@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 119 tests successfully.
+- Latest full suite ran 132 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 91 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 128 tests.
+A GitHub Actions workflow now defines the 94 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 132 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -53,3 +53,5 @@ Actual timing logs can now be uploaded and evaluated in the app, with report exp
 Trial evaluation now supports a separately uploaded original approved event and embeds the reference schedule in reports, avoiding comparison against a later repaired timetable.
 
 Known-participant forecast entry now has an optional editable match table with discipline and round selectors, team-size validation and normalized names. An app test covers forecast, changed-input invalidation, approval and independent verification, plus an invalid-date check. JSON entry remains available.
+
+The evaluation panel now exports a trial ZIP after approval, containing a verified frozen event, planned timetable, blank actual-timing template and recording instructions. Round-trip tests use synthetic observations only. No real tournament trial has yet been collected.

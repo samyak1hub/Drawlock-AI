@@ -271,6 +271,15 @@ with tabs[2]:
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
     with st.expander("Compare an actual timing log with this event"):
         st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
+        if st.session_state.published:
+            from trial_pack import build_trial_pack
+            trial_event = {'version': 1, 'problem': st.session_state.problem,
+                           'published': st.session_state.published, 'started': st.session_state.started}
+            st.download_button('Download trial pack before play', build_trial_pack(trial_event),
+                               file_name='drawlock-trial-pack.zip', mime='application/zip')
+            st.caption('Includes this approved event, its planned timetable and a matching CSV with blank actual times. Keep the original pack when repairing the schedule.')
+        else:
+            st.caption('Approve a schedule to download its trial pack.')
         trial_upload = st.file_uploader("Actual timing log CSV", type=['csv'])
         baseline_upload = st.file_uploader("Original approved event JSON (optional)", type=['json'],
                                           help="Upload the export saved before play to compare against that schedule instead of the current event.")

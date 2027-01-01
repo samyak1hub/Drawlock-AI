@@ -424,3 +424,15 @@ def test_known_draw_table_forecast_and_input_invalidation():
     assert not verify_schedule(app.session_state['problem'], app.session_state['published'])
     next(x for x in app.text_input if x.label == 'Forecast event date (YYYY-MM-DD)').set_value('bad-date').run()
     assert button(app, 'Forecast and verify semifinals').disabled
+
+
+def test_trial_pack_available_only_after_schedule_approval():
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    def downloads():
+        return [x.label for x in app.get('download_button')]
+    assert 'Download trial pack before play' not in downloads()
+    button(app, 'Generate schedule').click().run()
+    assert 'Download trial pack before play' not in downloads()
+    button(app, 'Approve draft').click().run()
+    assert not app.exception
+    assert 'Download trial pack before play' in downloads()
