@@ -353,12 +353,31 @@ with tabs[1]:
     if st.button("Find an answer", disabled=not question.strip()):
         with st.spinner("Searching the rulebook…"):
             response = invoke_assistant(question, {})
-        if response.get("error"):
-            st.error(response["error"])
+        st.session_state.rule_answer = {'question':question, 'response':response}
+    saved_answer = st.session_state.get('rule_answer')
+    if saved_answer and saved_answer['question'] == question:
+        response = saved_answer['response']
+        if response.get('error'):
+            st.error(response['error'])
         else:
-            st.write(response.get("answer") or response.get("question", "No answer available."))
-            for citation in response.get("citations", []):
-                st.markdown(f"[{citation['title']} · page {citation['page']}]({citation['url']})")
+            try:
+                from rule_answer import prepare_answer
+                answer_record = prepare_answer(response)
+            except (ValueError, KeyError, TypeError) as exc:
+                st.error(f'Could not display rule answer: {exc}')
+            else:
+                st.write(answer_record['answer'])
+                for index, citation in enumerate(answer_record['citations'], 1):
+                    st.text(f"{citation['title']} · page {citation['page']}")
+                    if citation.get('quote'):
+                        st.text(citation['quote'])
+                    st.link_button(f'Open rule source {index}', citation['url'])
+                st.caption(answer_record['note'])
+                st.download_button('Download rule answer JSON',
+                                   json.dumps(dict(question=question, **answer_record), indent=2),
+                                   file_name='drawlock-rule-answer.json', mime='application/json')
+    elif saved_answer:
+        st.info('Question changed. Find an answer again for the current question.')
 
 with tabs[2]:
     st.subheader("Evaluation results")

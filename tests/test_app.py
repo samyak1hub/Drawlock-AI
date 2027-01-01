@@ -54,7 +54,7 @@ def test_rules_display_source_page():
     with patch("rules_agent.natural_agent.invoke", return_value={"response": response}):
         button(app, "Find an answer").click().run()
     assert not app.exception
-    assert any("BWF Laws" in m.value and "page 5" in m.value for m in app.markdown)
+    assert any("BWF Laws" in m.value and "page 5" in m.value for m in app.text)
 
 
 def test_regeneration_preserves_started_match():
@@ -803,3 +803,35 @@ def test_failed_regeneration_clears_old_draft_without_altering_approved_schedule
     assert not app.exception
     assert app.session_state['pending'] is None
     assert app.session_state['published']==approved
+
+
+def test_rule_answer_persists_across_reruns_and_hides_after_question_edit():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    next(x for x in app.text_input if x.label=='Your question').set_value('How many points?').run()
+    quote='A game shall be won by the side which first scores 21 points.'
+    response={'answer':quote,'citations':[{'title':'BWF Laws','page':5,'url':'https://example.org/rules.pdf','quote':quote}]}
+    with patch('rules_agent.natural_agent.invoke',return_value={'response':response}) as invoke:
+        button(app,'Find an answer').click().run()
+        next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+        assert invoke.call_count==1
+    assert not app.exception
+    assert any(x.value==quote for x in app.text)
+    assert any(x.label=='Download rule answer JSON' for x in app.get('download_button'))
+    next(x for x in app.text_input if x.label=='Your question').set_value('What is the service height?').run()
+    assert not any(x.label=='Download rule answer JSON' for x in app.get('download_button'))
+    assert not any(x.value==quote for x in app.text)
+
+
+def test_malformed_rule_citations_show_errors_without_changing_draft():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    pending=app.session_state['pending']
+    next(x for x in app.text_input if x.label=='Your question').set_value('How many points?').run()
+    for citations in (None,[{'page':5}],[{'title':'Rules','page':True,'url':'https://example.org'}],
+                      [{'title':'Rules','page':5,'url':'file:///tmp/rules.pdf'}]):
+        with patch('rules_agent.natural_agent.invoke',return_value={'response':{'answer':'21 points','citations':citations}}):
+            button(app,'Find an answer').click().run()
+        assert not app.exception
+        assert app.session_state['pending']==pending
+        assert any('Could not display rule answer' in x.value for x in app.error)
+        assert not any(x.label=='Download rule answer JSON' for x in app.get('download_button'))

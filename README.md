@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 118 core tests cover scheduling, independent verification, feeder ranking,
+The 121 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 174 tests and also requires excluded resources.
+The full workspace suite has 179 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -396,3 +396,13 @@ are displayed as errors, preserving access to manual repair controls. A failed
 question in the separate Rules assistant tab preserves an existing scheduling
 draft. Feasible scheduling results still pass independent verification before
 becoming pending proposals.
+
+Rule answers stay visible across unrelated reruns within the current session.
+Editing the question hides the earlier answer until a new lookup is run.
+The display validates citation titles, positive page numbers and HTTP/HTTPS
+source links, renders supplied quotes as plain text and offers Download rule
+answer JSON. This records the question, answer and source fields for later
+review; event snapshots contain tournament state rather than rule-answer
+history. Display-field validation is separate from the rule agent's existing
+quote-to-source check, and neither establishes semantic correctness by itself.
+Malformed citations show an error while preserving any pending schedule draft.
