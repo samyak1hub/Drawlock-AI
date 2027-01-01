@@ -304,6 +304,7 @@ with tabs[2]:
     partial_mode = st.checkbox("Preview while the round is incomplete")
     running_text = st.text_area("Running feeder projected end times JSON", value="{}", height=100,
                                 help='For example {"SF1": 75}. Use event minutes and include every marked started match without a result.') if partial_mode else "{}"
+    repair_future = st.checkbox("Repair future feeder times if needed") if partial_mode else False
     if st.button("Create next-round preview"):
         try:
             from advance_finals import advance_stage, preview_partial_stage
@@ -314,14 +315,15 @@ with tabs[2]:
                 if not set(st.session_state.started) - set(parsed_results) <= set(running):
                     raise ValueError("Provide projected end times for all marked started matches without results.")
                 output = planner(st.session_state.problem, st.session_state.published,
-                                 json.loads(fixture_text), parsed_results, finals_now, running=running)
+                                 json.loads(fixture_text), parsed_results, finals_now, running=running,
+                                 repair_future=repair_future)
             else:
                 output = planner(st.session_state.problem, st.session_state.published,
                                  json.loads(fixture_text), parsed_results, finals_now)
             if output['draft']['status'] not in ('OPTIMAL', 'FEASIBLE'):
                 raise ValueError(f"No feasible next-round draft: {output['draft']['status']}")
             st.session_state.finals_preview = {'output': output, 'fixture': fixture_text, 'results': results_text,
-                                               'now': finals_now, 'partial': partial_mode, 'running': running_text,
+                                               'now': finals_now, 'partial': partial_mode, 'running': running_text, 'repair_future': repair_future,
                                                'started': deepcopy(st.session_state.started), 'problem': deepcopy(st.session_state.problem),
                                                'published': deepcopy(st.session_state.published)}
         except (ValueError, KeyError, TypeError, RuntimeError) as exc:
@@ -330,12 +332,19 @@ with tabs[2]:
     preview = st.session_state.get('finals_preview')
     if (preview and preview['fixture'] == fixture_text and preview['results'] == results_text
         and preview['now'] == finals_now and preview['partial'] == partial_mode and preview['running'] == running_text
+        and preview['repair_future'] == repair_future
         and preview['started'] == st.session_state.started and preview['problem'] == st.session_state.problem
         and preview['published'] == st.session_state.published):
         finals = preview['output']
         if partial_mode:
-            st.warning("Exploratory preview only. Running matches use projected finish times and other unfinished matches retain planned times. An overrun can invalidate this preview. Record results and rerun when the round is complete.")
+            st.warning("Exploratory preview only. Running matches use projected finish times. Future matches may change if repair is enabled. An overrun can invalidate this preview. Record results and rerun when the round is complete.")
             st.write("Awaiting results for: " + ", ".join(finals['deferred']))
+            if finals['changed_future']:
+                st.write("Proposed changes to future matches")
+                st.dataframe(pd.DataFrame([{'Match': item['id'], 'Previous court': item['before']['court'],
+                                            'Previous start': item['before']['start'], 'Proposed court': item['after']['court'],
+                                            'Proposed start': item['after']['start']} for item in finals['changed_future']]),
+                             hide_index=True, width="stretch")
         else:
             st.caption("Preview only. Download the next-round setup and restore it after saving the completed event. Generate and approve a draft in the Schedule tab.")
         show_schedule(finals['draft']['matches'])

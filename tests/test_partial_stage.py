@@ -76,3 +76,38 @@ def test_running_overrun_conflicting_with_reserved_feeder_is_refused():
     s[3] = dict(s[3], court='A', start=70, end=90)
     with pytest.raises(ValueError,match='conflict'):
         preview_partial_stage(p,s,f,r,45,running={'c':75})
+
+
+def test_repair_moves_future_feeder_and_preserves_running_match():
+    p,s,f,r=example()
+    s[3] = dict(s[3], court='A', start=70, end=90)
+    with pytest.raises(ValueError,match='conflict'):
+        preview_partial_stage(p,s,f,r,45,running={'c':75})
+    output=preview_partial_stage(p,s,f,r,45,running={'c':75},repair_future=True)
+    assert output['draft']['status'] in ('OPTIMAL','FEASIBLE')
+    matches={m['id']:m for m in output['draft']['matches']}
+    assert (matches['c']['start'],matches['c']['court'],matches['c']['end']) == (40,'A',75)
+    assert matches['d'] != s[3]
+    assert [row['id'] for row in output['changed_future']] == ['d']
+    assert not verify_schedule(output['problem'],output['draft']['matches'],started_ids=['c'])
+    assert output['preview_only']
+
+
+def test_repair_keeps_completed_predecessor_finish():
+    p,s,f,r=example()
+    p['matches'][3]['predecessors']=['b']
+    s[3] = dict(s[3],start=25,end=45)
+    s[2] = dict(s[2],start=40,end=60)
+    # The predecessor finishes later than originally scheduled, so repair must
+    # not place its successor before the actual finish even for different players.
+    r['b']['end']=25
+    out=preview_partial_stage(p,s,f,r,25,repair_future=True)
+    assert out['draft']['status'] in ('OPTIMAL','FEASIBLE')
+    assert next(m for m in out['draft']['matches'] if m['id']=='d')['start'] >= 25
+
+
+def test_repair_refuses_conflicts_between_running_and_completed():
+    p,s,f,r=example()
+    r['a']['end']=45
+    with pytest.raises(ValueError,match='conflict'):
+        preview_partial_stage(p,s,f,r,45,running={'c':75,'d':60},repair_future=True)

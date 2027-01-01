@@ -72,7 +72,7 @@ def advance_stage(problem, published, fixture, results, now):
     return {'problem':final_problem, 'draft':draft}
 
 
-def preview_partial_stage(problem, published, fixture, results, now, *, running=None):
+def preview_partial_stage(problem, published, fixture, results, now, *, running=None, repair_future=False):
     """Preview known next matches while preserving future scheduled feeders.
 
     Running maps feeder IDs to projected end minutes. Other unfinished feeders
@@ -80,6 +80,8 @@ def preview_partial_stage(problem, published, fixture, results, now, *, running=
     """
     if type(now) is not int or now < 0:
         raise ValueError('Current time must be a non-negative integer')
+    if type(repair_future) is not bool:
+        raise ValueError('repair_future must be a boolean')
     feeders = fixture['feeders']
     if ('finals' in fixture) == ('next_matches' in fixture):
         raise ValueError('Provide exactly one of next_matches or finals')
@@ -97,7 +99,7 @@ def preview_partial_stage(problem, published, fixture, results, now, *, running=
     if set(feeders) != set(definitions) or set(feeders) != set(slots) or len(slots) != len(published):
         raise ValueError('Approved schedule must contain exactly the feeders')
     actual_problem = deepcopy(problem)
-    actual_schedule, prior, blocked, unfinished, running_slots = [], [], [], [], []
+    actual_schedule, prior, blocked, unfinished, running_slots, future_slots = [], [], [], [], [], []
     for match in actual_problem['matches']:
         key = match['id']
         feeder, slot = feeders[key], slots[key]
@@ -125,12 +127,27 @@ def preview_partial_stage(problem, published, fixture, results, now, *, running=
                 raise ValueError(f'Unfinished feeder {key} has started or is overdue; record or repair it first')
             else:
                 adjusted_slot = slot
+                future_slots.append(slot)
             actual_schedule.append(adjusted_slot)
             fixed = deepcopy(match)
-            fixed['fixed_start'], fixed['fixed_court'] = slot['start'], slot['court']
+            if key in running or not repair_future:
+                fixed['fixed_start'], fixed['fixed_court'] = slot['start'], slot['court']
+            completed_predecessors = [p for p in fixed.get('predecessors', []) if p in results]
+            if completed_predecessors:
+                fixed['earliest'] = max(fixed.get('earliest', 0), *(results[p]['end'] for p in completed_predecessors))
             fixed['predecessors'] = [p for p in fixed.get('predecessors', []) if p not in results]
             unfinished.append(fixed)
-    violations = verify_schedule(actual_problem, actual_schedule, started_ids=list(feeders))
+    if repair_future:
+        active_ids = set(results) | set(running)
+        check_problem = deepcopy(actual_problem)
+        check_problem['matches'] = [m for m in check_problem['matches'] if m['id'] in active_ids]
+        for match in check_problem['matches']:
+            if any(p not in active_ids for p in match.get('predecessors', [])):
+                raise ValueError('A started or completed match has an unfinished predecessor')
+        check_schedule = [entry for entry in actual_schedule if entry['id'] in active_ids]
+    else:
+        check_problem, check_schedule = actual_problem, actual_schedule
+    violations = verify_schedule(check_problem, check_schedule, started_ids=list(feeders))
     if violations:
         raise ValueError(f'Recorded and planned matches conflict: {violations}')
     known, deferred, used = [], [], []
@@ -166,10 +183,17 @@ def preview_partial_stage(problem, published, fixture, results, now, *, running=
         'horizon':problem['horizon'], 'notice':now,
         'closures':deepcopy(problem.get('closures',[])) + blocked,
         'prior':deepcopy(problem.get('prior',[])) + prior, 'matches':unfinished + known}
-    draft = schedule(preview_problem, published_schedule=running_slots, started_ids=list(running))
+    reference = running_slots + (future_slots if repair_future else [])
+    draft = schedule(preview_problem, published_schedule=reference, started_ids=list(running))
     if draft['status'] in ('OPTIMAL','FEASIBLE') and verify_schedule(preview_problem,draft['matches'], started_ids=list(running)):
         raise RuntimeError('Partial preview failed verification')
-    return {'problem':preview_problem,'draft':draft,'deferred':deferred,'preview_only':True}
+    changed = []
+    if draft['status'] in ('OPTIMAL','FEASIBLE'):
+        by_id = {entry['id']: entry for entry in draft['matches']}
+        changed = [{'id':old['id'], 'before':old, 'after':by_id[old['id']]}
+                   for old in future_slots if old != by_id[old['id']]]
+    return {'problem':preview_problem,'draft':draft,'deferred':deferred,'preview_only':True,
+            'repair_future':repair_future, 'changed_future':changed}
 
 
 def advance_finals(problem, published, fixture, results, now):
