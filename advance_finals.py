@@ -72,6 +72,93 @@ def advance_stage(problem, published, fixture, results, now):
     return {'problem':final_problem, 'draft':draft}
 
 
+def preview_partial_stage(problem, published, fixture, results, now):
+    """Preview known next matches while preserving future scheduled feeders.
+
+    This is a point-estimate preview. Unfinished feeders must not have started,
+    and use their approved planned end times. No approval is implied.
+    """
+    if type(now) is not int or now < 0:
+        raise ValueError('Current time must be a non-negative integer')
+    feeders = fixture['feeders']
+    if ('finals' in fixture) == ('next_matches' in fixture):
+        raise ValueError('Provide exactly one of next_matches or finals')
+    next_matches = fixture.get('next_matches', fixture.get('finals'))
+    if not isinstance(feeders, dict) or not feeders or not isinstance(next_matches, dict) or not next_matches:
+        raise ValueError('Feeders and next matches are required')
+    if not isinstance(results, dict) or not results or not set(results) < set(feeders):
+        raise ValueError('Provide some, but not all, feeder results')
+    definitions = {m['id']: m for m in problem['matches']}
+    slots = {m['id']: m for m in published}
+    if set(feeders) != set(definitions) or set(feeders) != set(slots) or len(slots) != len(published):
+        raise ValueError('Approved schedule must contain exactly the feeders')
+    actual_problem = deepcopy(problem)
+    actual_schedule, prior, blocked, unfinished = [], [], [], []
+    for match in actual_problem['matches']:
+        key = match['id']
+        feeder, slot = feeders[key], slots[key]
+        if set(match['players']) != set(feeder['side_a'] + feeder['side_b']):
+            raise ValueError(f'Participants changed for {key}')
+        if key in results:
+            result = results[key]
+            if not isinstance(result, dict) or set(result) != {'winner','end'} or result['winner'] not in ('a','b') or type(result['end']) is not int:
+                raise ValueError(f'Invalid result for {key}')
+            if result['end'] <= slot['start'] or result['end'] > now:
+                raise ValueError(f'Invalid or future finish time for {key}')
+            match['duration'] = result['end'] - slot['start']
+            actual_schedule.append(dict(slot, end=result['end']))
+            prior.append({'players':match['players'], 'end':result['end']})
+            blocked.append({'court':slot['court'], 'start':slot['start'], 'end':result['end']})
+        else:
+            if slot['start'] < now:
+                raise ValueError(f'Unfinished feeder {key} has started or is overdue; record or repair it first')
+            actual_schedule.append(slot)
+            fixed = deepcopy(match)
+            fixed['fixed_start'], fixed['fixed_court'] = slot['start'], slot['court']
+            fixed['predecessors'] = [p for p in fixed.get('predecessors', []) if p not in results]
+            unfinished.append(fixed)
+    violations = verify_schedule(actual_problem, actual_schedule, started_ids=list(feeders))
+    if violations:
+        raise ValueError(f'Recorded and planned matches conflict: {violations}')
+    known, deferred, used = [], [], []
+    for key, target in next_matches.items():
+        sources = target['feeders']
+        bye = target.get('bye_team')
+        if not isinstance(sources,list) or len(sources) not in (1,2) or any(k not in feeders for k in sources):
+            raise ValueError('Each next match needs two feeders or one feeder and a bye team')
+        if len(sources) == 1:
+            if not isinstance(bye,list) or not 1 <= len(bye) <= 2 or any(not isinstance(p,str) or not p.strip() for p in bye) or len(set(bye)) != len(bye):
+                raise ValueError('A bye team must have one or two unique players')
+        elif bye is not None:
+            raise ValueError('A bye team requires exactly one feeder')
+        used.extend(sources)
+        if not set(sources) <= set(results):
+            deferred.append(key)
+            continue
+        players = [p for source in sources for p in feeders[source]['side_' + results[source]['winner']]]
+        if bye is not None:
+            if len(bye) != len(players):
+                raise ValueError('A bye team must match the feeder team size')
+            players += bye
+        if len(players) != len(set(players)):
+            raise ValueError(f'Duplicate participant in {key}')
+        if key in definitions:
+            raise ValueError(f'Next match ID conflicts with a feeder: {key}')
+        known.append({'id':key,'players':players,'duration':target['duration']})
+    if len(used) != len(set(used)) or set(used) != set(feeders):
+        raise ValueError('Each feeder must belong to exactly one next match')
+    if not known:
+        raise ValueError('No next match has all required results yet')
+    preview_problem = {'courts':deepcopy(problem['courts']), 'rest':problem['rest'],
+        'horizon':problem['horizon'], 'notice':now,
+        'closures':deepcopy(problem.get('closures',[])) + blocked,
+        'prior':deepcopy(problem.get('prior',[])) + prior, 'matches':unfinished + known}
+    draft = schedule(preview_problem)
+    if draft['status'] in ('OPTIMAL','FEASIBLE') and verify_schedule(preview_problem,draft['matches']):
+        raise RuntimeError('Partial preview failed verification')
+    return {'problem':preview_problem,'draft':draft,'deferred':deferred,'preview_only':True}
+
+
 def advance_finals(problem, published, fixture, results, now):
     """Compatibility entry point for semifinal-to-final inputs."""
     return advance_stage(problem, published, fixture, results, now)

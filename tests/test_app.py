@@ -202,3 +202,22 @@ def test_finals_preview_from_recorded_semifinals(tmp_path, monkeypatch):
     assert app.session_state['published'] == example['published']
     next(t for t in app.text_area if t.label == 'Confirmed winners and finish times JSON').set_value('{}').run()
     assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
+
+
+def test_incomplete_round_is_preview_only(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example = json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Semifinals', example['problem'], example['published'], [])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    results = {k:v for k,v in example['results'].items() if k in ('a','b')}
+    next(t for t in app.text_area if t.label == 'Confirmed winners and finish times JSON').set_value(json.dumps(results)).run()
+    next(n for n in app.number_input if n.label == 'Current time in event minutes').set_value(20).run()
+    next(c for c in app.checkbox if c.label == 'Preview while the round is incomplete').check().run()
+    button(app, 'Create next-round preview').click().run()
+    assert not app.exception
+    assert app.session_state['finals_preview']['output']['preview_only']
+    assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
+    assert app.session_state['published'] == example['published']

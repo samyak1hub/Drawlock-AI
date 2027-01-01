@@ -1,0 +1,50 @@
+from copy import deepcopy
+import pytest
+from advance_finals import preview_partial_stage
+from verifier import verify_schedule
+
+
+def example():
+    feeders = {'a':{'side_a':['alice'],'side_b':['amy']}, 'b':{'side_a':['bob'],'side_b':['ben']},
+               'c':{'side_a':['alice'],'side_b':['cara']}, 'd':{'side_a':['dan'],'side_b':['dee']}}
+    problem = {'courts':['A','B'], 'rest':10, 'horizon':200,
+               'matches':[{'id':k,'players':v['side_a']+v['side_b'],'duration':20} for k,v in feeders.items()]}
+    slots = [dict(id='a',court='A',start=0,end=20),dict(id='b',court='B',start=0,end=20),
+             dict(id='c',court='A',start=40,end=60),dict(id='d',court='B',start=40,end=60)]
+    fixture = {'feeders':feeders,'next_matches':{'final1':{'feeders':['a','b'],'duration':20},
+                                                  'final2':{'feeders':['c','d'],'duration':20}}}
+    results = {'a':{'winner':'a','end':20},'b':{'winner':'a','end':20}}
+    return problem,slots,fixture,results
+
+
+def test_preview_preserves_future_slots_and_player_conflicts():
+    p,s,f,r = example()
+    original=deepcopy((p,s,f,r))
+    output=preview_partial_stage(p,s,f,r,20)
+    assert original==(p,s,f,r)
+    assert output['preview_only'] and output['deferred']==['final2']
+    matches={m['id']:m for m in output['draft']['matches']}
+    assert (matches['c']['start'],matches['c']['court'])==(40,'A')
+    assert (matches['d']['start'],matches['d']['court'])==(40,'B')
+    assert matches['final1']['start']>=70
+    assert not verify_schedule(output['problem'],output['draft']['matches'])
+
+
+def test_partial_refuses_unfinished_started_and_overrun():
+    p,s,f,r=example()
+    with pytest.raises(ValueError,match='started or is overdue'):
+        preview_partial_stage(p,s,f,r,45)
+    late=deepcopy(r); late['a']['end']=35
+    with pytest.raises(ValueError,match='conflict'):
+        preview_partial_stage(p,s,f,late,35)
+
+
+def test_partial_rejects_unsafe_brackets_and_missing_matches():
+    p,s,f,r=example()
+    bad=deepcopy(f);bad['next_matches']['final2']['feeders']=['c','c']
+    with pytest.raises(ValueError,match='exactly one'):
+        preview_partial_stage(p,s,bad,r,20)
+    with pytest.raises(ValueError,match='some, but not all'):
+        preview_partial_stage(p,s,f,{},20)
+    with pytest.raises(ValueError,match='exactly the feeders'):
+        preview_partial_stage(p,s[:-1],f,r,20)

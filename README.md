@@ -188,6 +188,6 @@ in the Schedule tab. The restored setup is unapproved, and the separately
 regenerated draft may differ from the preview. The fixture and results are
 entered manually as JSON for one completed stage at a time. Use `next_matches`
 for the mappings, or `finals` for compatibility with earlier semifinal examples.
-Every feeder must belong to exactly one next match. For a bye, set one feeder and `bye_team` to a list of one player (singles) or two players (doubles), for example `{"feeders": ["q1"], "bye_team": ["player"], "duration": 30}`. A next match needs at least one completed feeder. Incomplete rounds are not supported. Prior completed matches and rest carry forward across stages.
+Every feeder must belong to exactly one next match. For a bye, set one feeder and `bye_team` to a list of one player (singles) or two players (doubles), for example `{"feeders": ["q1"], "bye_team": ["player"], "duration": 30}`. A next match needs at least one completed feeder. Incomplete rounds can be explored with the preview checkbox when at least one next match has all its feeder results. Unfinished feeders must not have started and keep their approved start, court and planned duration. Both potential teams remain reserved. The preview is not exportable or approved, and overruns can invalidate it. Record results and rerun once all feeders finish. Prior completed matches and rest carry forward across stages.
 
 For the backend example, run `python advance_finals.py example_finals_input.json`.
