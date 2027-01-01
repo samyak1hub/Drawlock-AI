@@ -25,13 +25,15 @@ def check(root=ROOT, *, probe_ollama=False, model='qwen3:8b'):
         add(package,installed==required,f'{installed} (required {required})','dependencies')
     files={'matches.csv':'forecasts','timed_matches.csv':'duration retraining',
            'duration_models.joblib':'forecasts','rulebook.pdf':'rule answers',
-           'historical_results.json':'interface','example_schedule.json':'interface',
+           'historical_results.json':'interface','duration_comparison.json':'interface',
+           'delay_results.json':'interface','example_schedule.json':'interface',
            'example_draw.json':'interface','example_known_draw.json':'interface',
            'example_finals_input.json':'interface','assets/dashboard.html':'interface',
            'assets/shuttle.webp':'interface','assets/court.webp':'interface'}
     for name,feature in files.items():
         path=root/name
-        add(name,path.is_file() and path.stat().st_size>0,'present' if path.is_file() else 'missing',feature)
+        detail = 'missing' if not path.is_file() else ('present' if path.stat().st_size > 0 else 'empty')
+        add(name, detail == 'present', detail, feature)
     if probe_ollama:
         try:
             with urlopen('http://127.0.0.1:11434/api/tags',timeout=3) as response:

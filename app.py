@@ -66,6 +66,7 @@ def restore_result_entry(state):
 
 
 def propose(problem, result):
+    st.session_state.pending = None
     if result.get("status") not in ("OPTIMAL", "FEASIBLE"):
         st.error(f"Schedule unavailable: {result.get('status', 'unknown')}")
         return
@@ -202,6 +203,33 @@ with tabs[0]:
         if started != st.session_state.started:
             st.session_state.started = started
             st.session_state.pending = None
+        with st.expander('Repair without the AI assistant'):
+            repair_kind = st.selectbox('Manual repair type', ['Court closure', 'Match duration', 'Current event time'])
+            with st.form('manual_repair'):
+                manual_changes, manual_now = [], None
+                if repair_kind == 'Court closure':
+                    repair_court = st.selectbox('Closed court', problem['courts'])
+                    closure_start = st.number_input('Closure starts at minute', min_value=0, value=0)
+                    closure_end = st.number_input('Closure ends at minute', min_value=1, value=15)
+                    manual_changes = [{'kind':'closure', 'court':repair_court, 'start':closure_start, 'end':closure_end}]
+                elif repair_kind == 'Match duration':
+                    repair_id = st.selectbox('Match to update', [m['id'] for m in problem['matches']])
+                    repair_duration = st.number_input('Updated match duration (minutes)', min_value=1, value=30)
+                    manual_changes = [{'kind':'duration', 'id':repair_id, 'duration':repair_duration}]
+                else:
+                    manual_now = st.number_input('Current event minute for repair', min_value=problem.get('notice',0),
+                                                 value=problem.get('notice',0))
+                manual_submit = st.form_submit_button('Propose manual repair')
+            st.caption('Running matches keep their approved start and court. Current time moves only unstarted matches forward. Infeasible repairs are refused. Review and approve every draft.')
+            if manual_submit:
+                try:
+                    from manual_repair import propose_repair
+                    repair = propose_repair(problem, st.session_state.published, st.session_state.started,
+                                             manual_changes, now=manual_now)
+                    propose(repair['problem'], repair['result'])
+                except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+                    st.session_state.pending = None
+                    st.error(f'Could not repair schedule: {exc}')
         request = st.text_area("Request a change", placeholder="Court 1 is closed from minute 90 to 120. Repair the schedule.")
         if st.button("Ask DrawLock", width="stretch", disabled=not request.strip()):
             context = {"problem": problem, "published_schedule": st.session_state.published,

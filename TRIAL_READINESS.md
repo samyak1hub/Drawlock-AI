@@ -1,8 +1,8 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 156 tests, and the current GitHub workflow
-runs 109 checks without the excluded datasets or local LLM. These checks establish
+The latest full local suite passed 161 tests, and the current GitHub workflow
+runs 112 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 
 ## Supported demonstration
@@ -11,7 +11,8 @@ software regression coverage, not tournament forecast reliability.
   two-semifinal feeder draw. Review median and P80 duration, probabilities,
   Elo differences and missing-history warnings before approving a schedule.
 - Schedule and repair known matches using supplied rest, prior finishes and
-  court closures. Keep running match starts and courts fixed.
+  court closures. Keep running match starts and courts fixed. Direct repair
+  controls also work without an available LLM and still require draft approval.
 - Record completed results in a table. Save and reopen snapshots containing
   the fixture and recorded results, or export and restore a JSON backup.
 - Advance one completed bracket stage at a time, including singles or doubles

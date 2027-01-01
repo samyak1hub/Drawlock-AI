@@ -14,6 +14,7 @@ def test_fresh_clone_reports_missing_local_resources(tmp_path,monkeypatch):
     assert not rows['example']['ok']
     assert not rows['matches.csv']['ok'] and rows['matches.csv']['feature']=='forecasts'
     assert not rows['rulebook.pdf']['ok']
+    assert not rows['duration_comparison.json']['ok'] and not rows['delay_results.json']['ok']
     assert 'Ollama model' not in rows
 
 

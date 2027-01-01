@@ -622,3 +622,43 @@ def test_snapshot_storage_errors_keep_backup_and_current_state_available():
         assert not app.exception
         assert any('Could not save tournament' in x.value for x in app.error)
     assert app.session_state['published'] == approved
+
+
+def test_manual_duration_repair_works_without_llm_and_requires_approval():
+    from copy import deepcopy
+    from verifier import verify_schedule
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=deepcopy(app.session_state['published'])
+    running=original[0]
+    app.multiselect[0].set_value([running['id']]).run()
+    next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+    next(x for x in app.selectbox if x.label=='Match to update').set_value(running['id'])
+    next(x for x in app.number_input if x.label=='Updated match duration (minutes)').set_value(45)
+    with patch('rules_agent.natural_agent.invoke',side_effect=AssertionError('LLM must not run')):
+        button(app,'Propose manual repair').click().run()
+    assert not app.exception
+    assert app.session_state['published']==original
+    assert app.session_state['pending']
+    button(app,'Approve draft').click().run()
+    repaired=next(m for m in app.session_state['published'] if m['id']==running['id'])
+    assert (repaired['start'],repaired['court'])==(running['start'],running['court'])
+    assert repaired['end']-repaired['start']==45
+    assert not verify_schedule(app.session_state['problem'],app.session_state['published'],started_ids=[running['id']])
+
+
+def test_invalid_manual_repair_clears_old_draft_and_keeps_approved_schedule():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=list(app.session_state['published'])
+    button(app,'Generate schedule').click().run()
+    assert app.session_state['pending']
+    next(x for x in app.number_input if x.label=='Closure starts at minute').set_value(20)
+    next(x for x in app.number_input if x.label=='Closure ends at minute').set_value(10)
+    button(app,'Propose manual repair').click().run()
+    assert not app.exception
+    assert app.session_state['pending'] is None
+    assert app.session_state['published']==original
+    assert any('Could not repair' in x.value for x in app.error)
