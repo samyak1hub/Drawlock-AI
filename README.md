@@ -186,10 +186,12 @@ The model tab can preview the next round from an approved completed schedule, fi
 confirmed winners and actual finish times. Every feeder must have finished and
 its recorded court occupancy and player rest must verify. The resulting next-round
 problem accounts for those actual matches, existing closures, player rest and
-the supplied current time. Review the preview, save the completed event, then
-download and restore the next-round setup. Generate and approve a schedule
-in the Schedule tab. The restored setup is unapproved, and the separately
-regenerated draft may differ from the preview. The fixture and results are
+the supplied current time. Review the preview and select Use next-round preview as draft, then approve
+in the Schedule tab. The current round stays active until approval. Approval
+first archives the completed schedule and confirmed results in a local snapshot,
+then activates exactly the verified preview and clears old started flags. If
+archiving fails, the current round and pending draft are retained. JSON download
+and restore remain available as an alternative. The fixture and results are
 entered manually as JSON for one completed stage at a time. Use `next_matches`
 for the mappings, or `finals` for compatibility with earlier semifinal examples.
 Every feeder must belong to exactly one next match. For a bye, set one feeder and `bye_team` to a list of one player (singles) or two players (doubles), for example `{"feeders": ["q1"], "bye_team": ["player"], "duration": 30}`. A match between two teams that both received byes uses `{"feeders": [], "bye_teams": [["player-a"], ["player-b"]], "duration": 30}`. Both teams must have the same size. This is supported alongside matches advancing from the current stage; an entirely feeder-free stage should use Known participants instead. Incomplete rounds can be explored with the preview checkbox when at least one next match has all its feeder results. For an in-progress feeder, supply its projected end as an integer event minute in the running feeder JSON, such as `{"SF1": 75}`. Every marked started feeder without a result needs a projected end later than now. Running feeders keep their approved start and court. Unstarted feeders keep their approved start, court and planned duration. By default the preview refuses conflicts between projected and reserved matches. Enable the optional repair checkbox to propose changes to future feeders while preserving running starts and courts. The solver prefers fewer changed matches, then earlier completion. A merely feasible result is not proof of a minimum. Review the displayed changes. Conflicts involving completed or running matches still require correction. Both potential teams remain reserved. The preview is not exportable or approved, and overruns can invalidate it. Record results and rerun once all feeders finish. Prior completed matches and rest carry forward across stages.
@@ -252,7 +254,7 @@ The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
 The 101 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 140 tests and also requires excluded resources.
+The full workspace suite has 143 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -293,7 +295,9 @@ for example `{"feeders": ["q1", "q2"], "discipline": "MS", "round": "SF"}`.
 The trained models estimate winner probabilities and median/P80 durations for
 the confirmed teams. The P80 allowance replaces any manual duration. The next
 schedule retains recorded occupancy, prior rest, closures and current time.
-Preview, export, restore, generate and approve as usual. Ratings use historical
+Use the preview as a draft and approve in Schedule, or export and restore as before. Ratings use historical
 results strictly before the supplied date; this workflow does not update Elo
 from the just-entered results. Partial previews retain manual allowances.
 Changing the mode, date or fixture invalidates the displayed next-round preview.
+
+Next-round drafts are rejected if the active setup, approved schedule or started flags changed after drafting. Partial-round previews remain exploratory and cannot be applied. Automatic archives are local SQLite snapshots; continue downloading backups for storage beyond this Cloud workspace.

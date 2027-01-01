@@ -3,6 +3,7 @@ from base64 import b64encode
 from copy import deepcopy
 import json
 from pathlib import Path
+import sqlite3
 
 import pandas as pd
 import streamlit as st
@@ -63,6 +64,7 @@ def propose(problem, result):
         st.json(violations)
         return
     st.session_state.pending = {"problem": deepcopy(problem), "matches": deepcopy(result["matches"]),
+                                "baseline_problem": deepcopy(st.session_state.problem),
                                 "started": list(st.session_state.started), "published": deepcopy(st.session_state.published)}
 
 
@@ -225,20 +227,33 @@ with tabs[0]:
         pending = st.session_state.pending
         if pending:
             st.subheader("Draft for review")
+            if pending.get('next_round'):
+                st.caption('Next-round draft. Approval saves a local snapshot of the completed round and results, then replaces the active schedule.')
             show_schedule(pending["matches"])
             if st.button("Approve draft", type="primary"):
-                if pending["started"] != st.session_state.started or pending["published"] != st.session_state.published:
+                transition = pending.get('next_round', False)
+                if (pending["started"] != st.session_state.started or pending["published"] != st.session_state.published
+                    or pending.get('baseline_problem', st.session_state.problem) != st.session_state.problem):
                     st.session_state.pending = None
                     st.error("The event changed. Generate the draft again.")
-                elif any(
+                elif (not transition and any(
                     (current["start"], current["court"]) != (previous["start"], previous["court"])
                     for match_id in pending["started"]
                     for current in pending["matches"] if current["id"] == match_id
                     for previous in pending["published"] if previous["id"] == match_id
-                ) or verify_schedule(pending["problem"], pending["matches"], started_ids=pending["started"]):
+                )) or verify_schedule(pending["problem"], pending["matches"], started_ids=[] if transition else pending["started"]):
                     st.session_state.pending = None
                     st.error("The draft no longer passes verification.")
                 else:
+                    if transition:
+                        try:
+                            save_snapshot('Completed round before advancement', st.session_state.problem,
+                                          st.session_state.published, st.session_state.started,
+                                          result_entry=pending['completed_entry'])
+                        except (ValueError, OSError, sqlite3.Error) as exc:
+                            st.error(f'Could not archive completed round. Approval was not applied: {exc}')
+                            st.stop()
+                        st.session_state.started = []
                     st.session_state.problem = deepcopy(pending["problem"])
                     st.session_state.published = deepcopy(pending["matches"])
                     st.session_state.pending = None
@@ -275,8 +290,13 @@ with tabs[2]:
             from trial_pack import build_trial_pack
             trial_event = {'version': 1, 'problem': st.session_state.problem,
                            'published': st.session_state.published, 'started': st.session_state.started}
-            st.download_button('Download trial pack before play', build_trial_pack(trial_event),
-                               file_name='drawlock-trial-pack.zip', mime='application/zip')
+            try:
+                trial_pack = build_trial_pack(trial_event)
+            except (ValueError, KeyError, TypeError) as exc:
+                st.warning(f'Trial pack unavailable until the approved event verifies: {exc}')
+            else:
+                st.download_button('Download trial pack before play', trial_pack,
+                                   file_name='drawlock-trial-pack.zip', mime='application/zip')
             st.caption('Includes this approved event, its planned timetable and a matching CSV with blank actual times. Keep the original pack when repairing the schedule.')
         else:
             st.caption('Approve a schedule to download its trial pack.')
@@ -476,6 +496,7 @@ with tabs[2]:
             if output['draft']['status'] not in ('OPTIMAL', 'FEASIBLE'):
                 raise ValueError(f"No feasible next-round draft: {output['draft']['status']}")
             st.session_state.finals_preview = {'output': output, 'fixture': fixture_text, 'results': results_text,
+                                               'confirmed_results': deepcopy(parsed_results),
                                                'now': finals_now, 'partial': partial_mode, 'running': running_text, 'repair_future': repair_future,
                                                'next_ml': next_ml, 'next_day': next_day,
                                                'started': deepcopy(st.session_state.started), 'problem': deepcopy(st.session_state.problem),
@@ -508,9 +529,20 @@ with tabs[2]:
                                             'Proposed start': item['after']['start']} for item in finals['changed_future']]),
                              hide_index=True, width="stretch")
         else:
-            st.caption("Preview only. Download the next-round setup and restore it after saving the completed event. Generate and approve a draft in the Schedule tab.")
+            st.caption("Use this preview as a draft, then approve it in Schedule. Approval first archives the completed round and results. JSON export is also available.")
         show_schedule(finals['draft']['matches'])
         if not partial_mode:
+            if st.button('Use next-round preview as draft'):
+                if verify_schedule(finals['problem'], finals['draft']['matches']):
+                    st.error('The independent verifier rejected this next-round draft.')
+                else:
+                    st.session_state.pending = {'problem': deepcopy(finals['problem']),
+                        'matches': deepcopy(finals['draft']['matches']), 'next_round': True,
+                        'baseline_problem': deepcopy(st.session_state.problem),
+                        'started': list(st.session_state.started), 'published': deepcopy(st.session_state.published),
+                        'completed_entry': {'fixture': json.loads(fixture_text),
+                                            'results': deepcopy(preview['confirmed_results'])}}
+                    st.rerun()
             backup = {'version': 1, 'problem': finals['problem'], 'published': [], 'started': []}
             st.download_button("Download next-round event JSON", json.dumps(backup, indent=2), file_name="drawlock-next-round.json", mime="application/json")
     st.divider()

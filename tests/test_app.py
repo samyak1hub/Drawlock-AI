@@ -219,6 +219,7 @@ def test_incomplete_round_is_preview_only(tmp_path, monkeypatch):
     button(app, 'Create next-round preview').click().run()
     assert not app.exception
     assert app.session_state['finals_preview']['output']['preview_only']
+    assert not any(b.label == 'Use next-round preview as draft' for b in app.button)
     assert not any(b.label == 'Download next-round event JSON' for b in app.get('download_button'))
     assert app.session_state['published'] == example['published']
 
@@ -462,3 +463,70 @@ def test_next_round_real_ml_preview_and_stale_date(tmp_path, monkeypatch):
     assert any(x.label == 'Download next-round event JSON' for x in app.get('download_button'))
     next(x for x in app.text_input if x.label == 'Next-round event date (YYYY-MM-DD)').set_value('2026-07-13').run()
     assert not any(x.label == 'Download next-round event JSON' for x in app.get('download_button'))
+
+
+def next_round_draft(tmp_path, monkeypatch):
+    import json
+    from event_store import save_snapshot
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'events.sqlite3'))
+    example = json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Completed semifinals', example['problem'], example['published'], ['a'])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    button(app, 'Create next-round preview').click().run()
+    button(app, 'Use next-round preview as draft').click().run()
+    assert not app.exception
+    return app, example
+
+
+def test_direct_next_round_approval_archives_completed_results(tmp_path, monkeypatch):
+    from event_store import list_snapshots, load_snapshot
+    from verifier import verify_schedule
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    proposed = app.session_state['pending']['matches']
+    assert app.session_state['published'] == example['published']
+    assert app.session_state['started'] == ['a']
+    button(app, 'Approve draft').click().run()
+    assert not app.exception
+    assert app.session_state['published'] == proposed
+    assert app.session_state['started'] == []
+    assert not verify_schedule(app.session_state['problem'], proposed)
+    archive = next(s for s in list_snapshots() if s['name'] == 'Completed round before advancement')
+    restored = load_snapshot(archive['id'])
+    assert restored['problem'] == example['problem']
+    assert restored['published'] == example['published']
+    assert restored['result_entry'] == {'fixture':example['fixture'], 'results':example['results']}
+
+
+def test_next_round_archive_failure_keeps_current_round_and_draft(tmp_path, monkeypatch):
+    import sqlite3
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    with patch('event_store.save_snapshot', side_effect=sqlite3.OperationalError('disk full')):
+        button(app, 'Approve draft').click().run()
+    assert not app.exception
+    assert app.session_state['published'] == example['published']
+    assert app.session_state['started'] == ['a']
+    assert app.session_state['pending']['next_round']
+    assert any('Approval was not applied' in x.value for x in app.error)
+
+
+def test_next_round_stale_setup_and_invalid_draft_are_rejected(tmp_path, monkeypatch):
+    from copy import deepcopy
+    app, example = next_round_draft(tmp_path, monkeypatch)
+    changed = deepcopy(app.session_state['problem'])
+    changed['rest'] += 1
+    app.session_state['problem'] = changed
+    button(app, 'Approve draft').click().run()
+    assert app.session_state['published'] == example['published']
+    assert app.session_state['pending'] is None
+    assert any('event changed' in x.value for x in app.error)
+    app.session_state['problem'] = example['problem']
+    button(app, 'Create next-round preview').click().run()
+    button(app, 'Use next-round preview as draft').click().run()
+    pending = deepcopy(app.session_state['pending'])
+    pending['matches'][0]['end'] = pending['matches'][0]['start']
+    app.session_state['pending'] = pending
+    button(app, 'Approve draft').click().run()
+    assert app.session_state['published'] == example['published']
+    assert app.session_state['pending'] is None
+    assert any('no longer passes verification' in x.value for x in app.error)
