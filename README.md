@@ -250,9 +250,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 83 core tests cover scheduling, independent verification, feeder ranking,
+The 91 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 119 tests and also requires excluded resources.
+The full workspace suite has 128 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -281,3 +281,5 @@ has since been repaired. Reports include a copy of the reference problem and
 schedule, plus a label identifying the source. Changing either input hides the
 old report. The app cannot prove that the uploaded schedule was actually frozen
 before play; that must be documented as part of the trial.
+
+Known-participant draws can also be entered in a table in the model tab. Select Known participants, enable Build the known-participant draw in a table, and enter match IDs, discipline, round and teams. Separate doubles partners with `|`. Set the event date, courts, minimum rest and event end above the table. Forecasts still require verification and approval. Changing inputs requires a fresh forecast. This table schedules known opponents on one timeline and does not infer bracket dependencies.

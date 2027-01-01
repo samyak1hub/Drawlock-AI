@@ -404,3 +404,23 @@ def test_trial_uses_uploaded_original_schedule(tmp_path,monkeypatch):
         files['Original approved event JSON (optional)']=BytesIO(b'{}')
         app.run()
         assert not any(b.label=='Download trial report JSON' for b in app.get('download_button'))
+
+
+def test_known_draw_table_forecast_and_input_invalidation():
+    from verifier import verify_schedule
+    app = AppTest.from_file(APP, default_timeout=90).run()
+    next(x for x in app.radio if x.label == 'Draw type').set_value('Known participants').run()
+    next(x for x in app.checkbox if x.label == 'Build the known-participant draw in a table').check().run()
+    button(app, 'Forecast and verify semifinals').click().run()
+    assert not app.exception
+    assert app.session_state['ml_forecast']['mode'] == 'Known participants'
+    next(x for x in app.number_input if x.label == 'Forecast minimum rest (minutes)').set_value(61).run()
+    assert not any(x.label == 'Use forecast as draft' for x in app.button)
+    button(app, 'Forecast and verify semifinals').click().run()
+    button(app, 'Use forecast as draft').click().run()
+    button(app, 'Approve draft').click().run()
+    assert not app.exception
+    assert app.session_state['problem']['rest'] == 61
+    assert not verify_schedule(app.session_state['problem'], app.session_state['published'])
+    next(x for x in app.text_input if x.label == 'Forecast event date (YYYY-MM-DD)').set_value('bad-date').run()
+    assert button(app, 'Forecast and verify semifinals').disabled

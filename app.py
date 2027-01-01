@@ -314,9 +314,33 @@ with tabs[2]:
     mode = st.radio("Draw type", ["Semifinal feeders", "Known participants"], horizontal=True)
     st.caption("Known participants supports R32, R16, QF, SF and Final. All entered matches are scheduled on one shared timeline without bracket advancement. Semifinal feeders require two matches per discipline and support feeder ordering.")
     draw_file = "example_draw.json" if mode == "Semifinal feeders" else "example_known_draw.json"
-    draw_text = st.text_area("Tournament draw JSON", value=Path(__file__).with_name(draw_file).read_text(), height=260, key="draw_" + mode)
+    table_draw = st.checkbox("Build the known-participant draw in a table") if mode == "Known participants" else False
+    draw_error = None
+    if table_draw:
+        sample = json.loads(Path(__file__).with_name(draw_file).read_text())
+        d1,d2,d3 = st.columns(3)
+        forecast_date = d1.text_input("Forecast event date (YYYY-MM-DD)", value=sample['date'])
+        forecast_rest = d2.number_input("Forecast minimum rest (minutes)", min_value=0, value=sample['rest'])
+        forecast_horizon = d3.number_input("Forecast event end (minutes)", min_value=1, value=sample['horizon'])
+        forecast_courts = st.text_input("Forecast courts, comma-separated", value=', '.join(sample['courts']))
+        st.caption("Enter one player per side for singles. For doubles, separate the two names with |. The sample includes fictional participants.")
+        sample_rows = [dict(m, side_a=' | '.join(m['side_a']), side_b=' | '.join(m['side_b'])) for m in sample['matches']]
+        match_rows = st.data_editor(pd.DataFrame(sample_rows), hide_index=True, num_rows='dynamic', width='stretch', key='known_draw_editor',
+                                   column_config={'discipline':st.column_config.SelectboxColumn('Discipline',options=['MS','WS','MD','WD','XD'],required=True),
+                                                  'round':st.column_config.SelectboxColumn('Round',options=['R32','R16','QF','SF','Final'],required=True)})
+        try:
+            from draw_entry import known_draw
+            draw_text = json.dumps(known_draw(match_rows.to_dict('records'), forecast_date,
+                                             [c.strip() for c in forecast_courts.split(',') if c.strip()],
+                                             forecast_rest, forecast_horizon), sort_keys=True)
+        except (ValueError, TypeError) as exc:
+            draw_error = str(exc)
+            draw_text = ''
+            st.info(draw_error)
+    else:
+        draw_text = st.text_area("Tournament draw JSON", value=Path(__file__).with_name(draw_file).read_text(), height=260, key="draw_" + mode)
     use_weighting = st.checkbox("Experiment with winner-weighted feeder ordering") if mode == "Semifinal feeders" else False
-    if st.button("Forecast and verify semifinals"):
+    if st.button("Forecast and verify semifinals", disabled=draw_error is not None):
         try:
             import tournament_ml
             draw = json.loads(draw_text)

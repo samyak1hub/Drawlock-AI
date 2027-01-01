@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 83 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 119 tests.
+A GitHub Actions workflow now defines the 91 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 128 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -51,3 +51,5 @@ The evaluate_trial.py command now compares an approved event with a complete obs
 Actual timing logs can now be uploaded and evaluated in the app, with report export and stale-report checks. The app test used sample timings only.
 
 Trial evaluation now supports a separately uploaded original approved event and embeds the reference schedule in reports, avoiding comparison against a later repaired timetable.
+
+Known-participant forecast entry now has an optional editable match table with discipline and round selectors, team-size validation and normalized names. An app test covers forecast, changed-input invalidation, approval and independent verification, plus an invalid-date check. JSON entry remains available.
