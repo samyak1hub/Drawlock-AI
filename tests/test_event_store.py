@@ -52,3 +52,23 @@ def test_backup_round_trip_and_validation():
     corrupted = dict(event, published=[dict(published[0], end=31)])
     with pytest.raises(ValueError, match='verification'):
         parse_backup(json.dumps(corrupted).encode())
+
+
+def test_recorded_results_survive_snapshot_and_backup(tmp_path,monkeypatch):
+    from pathlib import Path
+    from event_store import parse_backup
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'events.sqlite3'))
+    example=json.loads((Path(__file__).parents[1]/'example_finals_input.json').read_text())
+    entry={'fixture':example['fixture'],'results':{'a':example['results']['a']}}
+    identifier=save_snapshot('Results',example['problem'],example['published'],[],result_entry=entry)
+    restored=load_snapshot(identifier)
+    assert restored['result_entry']==entry
+    assert parse_backup(json.dumps(restored).encode())==restored
+    invalid=json.loads(json.dumps(restored))
+    invalid['result_entry']['fixture']['feeders']['a']['side_a']=['wrong player']
+    with pytest.raises(ValueError,match='participants'):
+        parse_backup(json.dumps(invalid).encode())
+    invalid=json.loads(json.dumps(restored))
+    invalid['result_entry']['results']['a']['end']=True
+    with pytest.raises(ValueError,match='result'):
+        parse_backup(json.dumps(invalid).encode())

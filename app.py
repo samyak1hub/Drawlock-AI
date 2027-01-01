@@ -10,7 +10,7 @@ import streamlit as st
 from scheduler import schedule
 from verifier import verify_schedule
 from rules_agent import natural_agent
-from event_store import list_snapshots, load_snapshot, parse_backup, save_snapshot
+from event_store import list_snapshots, load_snapshot, parse_backup, save_snapshot, validate_result_entry
 
 st.set_page_config(page_title="DrawLock AI", page_icon="🏸", layout="wide")
 
@@ -28,6 +28,29 @@ def initialize():
 def invalidate_forecast():
     st.session_state.pop("ml_forecast", None)
     st.session_state.pop("finals_preview", None)
+    st.session_state.pop("recorded_entry", None)
+    st.session_state.pop("restored_entry", None)
+
+
+def recorded_entry():
+    saved = st.session_state.get('recorded_entry')
+    if (saved and st.session_state.get('table_results') and saved['problem'] == st.session_state.problem and saved['published'] == st.session_state.published
+        and saved['fixture_text'] == st.session_state.get('fixture_input')):
+        return deepcopy(saved['entry'])
+    return None
+
+
+def restore_result_entry(state):
+    for key in list(st.session_state):
+        if key.startswith('results_'):
+            del st.session_state[key]
+    entry = state.get('result_entry')
+    if entry:
+        st.session_state.fixture_input = json.dumps(entry['fixture'], indent=2)
+        st.session_state.table_results = True
+        st.session_state.restored_entry = deepcopy(entry)
+        st.session_state.recorded_entry = {'entry':deepcopy(entry), 'fixture_text':st.session_state.fixture_input,
+                                            'problem':deepcopy(state['problem']), 'published':deepcopy(state['published'])}
 
 
 def propose(problem, result):
@@ -80,7 +103,7 @@ with tabs[0]:
         if st.button("Save snapshot"):
             try:
                 save_snapshot(snapshot_name, st.session_state.problem,
-                              st.session_state.published, st.session_state.started)
+                              st.session_state.published, st.session_state.started, result_entry=recorded_entry())
                 st.success("Tournament saved.")
             except (ValueError, OSError) as exc:
                 st.error(f"Could not save tournament: {exc}")
@@ -96,11 +119,14 @@ with tabs[0]:
                     st.session_state.started = restored["started"]
                     st.session_state.pending = None
                     invalidate_forecast()
+                    restore_result_entry(restored)
                     st.rerun()
                 except (ValueError, OSError, KeyError) as exc:
                     st.error(f"Could not open tournament: {exc}")
         export = {"version": 1, "problem": st.session_state.problem,
                   "published": st.session_state.published, "started": st.session_state.started}
+        if recorded_entry() is not None:
+            export['result_entry'] = recorded_entry()
         st.download_button("Download current event JSON", json.dumps(export, indent=2),
                            file_name="drawlock-tournament.json", mime="application/json")
         uploaded = st.file_uploader("Restore event JSON", type=["json"], help="Choose a previously downloaded DrawLock event.")
@@ -114,6 +140,7 @@ with tabs[0]:
                     st.session_state.started = restored["started"]
                     st.session_state.pending = None
                     invalidate_forecast()
+                    restore_result_entry(restored)
                     st.rerun()
                 except (ValueError, RuntimeError, OverflowError) as exc:
                     st.error(f"Could not restore event: {exc}")
@@ -298,8 +325,8 @@ with tabs[2]:
     st.subheader("Plan the next round from confirmed results")
     st.caption("Enter the fixture and confirmed results. For a partial preview, provide projected finish times for running matches.")
     final_example = json.loads(Path(__file__).with_name("example_finals_input.json").read_text())
-    fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220)
-    table_entry = st.checkbox("Enter results in a table")
+    fixture_text = st.text_area("Completed-round fixture JSON", value=json.dumps(final_example["fixture"], indent=2), height=220, key='fixture_input')
+    table_entry = st.checkbox("Enter results in a table", key='table_results')
     result_rows = None
     if table_entry:
         try:
@@ -309,6 +336,12 @@ with tabs[2]:
             base_rows = [{'id': key, 'Side A': ', '.join(parsed_fixture['feeders'][key]['side_a']),
                           'Side B': ', '.join(parsed_fixture['feeders'][key]['side_b']),
                           'winner': 'Unrecorded', 'end': None} for key in result_ids]
+            restored_entry = st.session_state.get('restored_entry')
+            if restored_entry and restored_entry['fixture'] == parsed_fixture:
+                for row in base_rows:
+                    result = restored_entry['results'].get(row['id'])
+                    if result:
+                        row.update(winner=result['winner'], end=result['end'])
             editor_key = hashlib.sha256((fixture_text + json.dumps(st.session_state.published)).encode()).hexdigest()
             st.caption("Choose a winning side only for completed matches and enter the actual finish minute. Unrecorded matches are omitted.")
             entered = st.data_editor(pd.DataFrame(base_rows), hide_index=True, width="stretch",
@@ -317,9 +350,19 @@ with tabs[2]:
                                                     'end': st.column_config.NumberColumn('Actual finish minute', min_value=0, step=1)})
             result_rows = entered.to_dict('records')
             results_text = json.dumps(result_rows)
+            from result_entry import confirmed_results
+            entry = {'fixture': parsed_fixture, 'results': confirmed_results(result_rows, result_ids)}
+            try:
+                validate_result_entry(entry, st.session_state.problem, st.session_state.published)
+                st.session_state.recorded_entry = {'entry': entry, 'fixture_text':fixture_text,
+                                                    'problem':deepcopy(st.session_state.problem),
+                                                    'published':deepcopy(st.session_state.published)}
+            except (ValueError, KeyError, TypeError):
+                st.session_state.pop('recorded_entry', None)
         except (ValueError, KeyError, TypeError) as exc:
+            st.session_state.pop('recorded_entry', None)
             results_text = ''
-            st.error(f"Fix the fixture before entering results: {exc}")
+            st.error(f"Check the fixture and result entries: {exc}")
     else:
         results_text = st.text_area("Confirmed winners and finish times JSON", value=json.dumps(final_example["results"], indent=2), height=150)
     finals_now = st.number_input("Current time in event minutes", min_value=0, value=50)

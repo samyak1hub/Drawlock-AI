@@ -41,28 +41,60 @@ def validate_state(problem, published, started):
         raise ValueError('Started matches need an approved schedule')
 
 
+def validate_result_entry(entry, problem, published):
+    if not isinstance(entry, dict) or set(entry) != {'fixture', 'results'}:
+        raise ValueError('Invalid saved result entry')
+    fixture, results = entry['fixture'], entry['results']
+    if not isinstance(fixture, dict) or not isinstance(results, dict):
+        raise ValueError('Invalid saved fixture or results')
+    feeders = fixture['feeders']
+    definitions = {m['id']: m for m in problem['matches']}
+    slots = {m['id']: m for m in published}
+    if not isinstance(feeders, dict) or set(feeders) != set(slots) or set(slots) != set(definitions):
+        raise ValueError('Saved results must match the approved event')
+    if not set(results) <= set(feeders):
+        raise ValueError('Unknown recorded match')
+    for key, feeder in feeders.items():
+        a, b = feeder['side_a'], feeder['side_b']
+        if not isinstance(a, list) or not isinstance(b, list) or not a or not b:
+            raise ValueError('Saved fixture needs two nonempty teams')
+        players = a + b
+        if any(not isinstance(p, str) or not p for p in players) or len(set(players)) != len(players) or set(players) != set(definitions[key]['players']):
+            raise ValueError('Saved fixture participants do not match the event')
+    for key, result in results.items():
+        if (not isinstance(result, dict) or set(result) != {'winner','end'} or result['winner'] not in ('a','b')
+            or type(result['end']) is not int or result['end'] <= slots[key]['start']):
+            raise ValueError('Invalid saved match result')
+
+
 def parse_backup(data):
     """Validate an exported event before allowing it into the current session."""
     if not isinstance(data, bytes) or len(data) > MAX_BACKUP_BYTES:
         raise ValueError('Backup must be a JSON file no larger than 2 MB')
     try:
         state = json.loads(data.decode('utf-8'))
-        if not isinstance(state, dict) or set(state) != {'version', 'problem', 'published', 'started'}:
+        required = {'version', 'problem', 'published', 'started'}
+        if not isinstance(state, dict) or not required <= set(state) or set(state) - required - {'result_entry'}:
             raise ValueError('Backup must contain version, problem, published and started')
         if type(state['version']) is not int or state['version'] != 1:
             raise ValueError('Unsupported backup version')
         validate_state(state['problem'], state['published'], state['started'])
+        if 'result_entry' in state:
+            validate_result_entry(state['result_entry'], state['problem'], state['published'])
     except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f'Invalid backup: {exc}') from exc
     return deepcopy(state)
 
 
-def save_snapshot(name, problem, published, started):
+def save_snapshot(name, problem, published, started, *, result_entry=None):
     if not isinstance(name, str) or not name.strip() or len(name.strip()) > 80:
         raise ValueError('Name must contain 1 to 80 characters')
     validate_state(problem, published, started)
     identifier = uuid4().hex
     state = {'version': 1, 'problem': deepcopy(problem), 'published': deepcopy(published), 'started': list(started)}
+    if result_entry is not None:
+        validate_result_entry(result_entry, problem, published)
+        state['result_entry'] = deepcopy(result_entry)
     with connect() as connection:
         connection.execute('INSERT INTO snapshots VALUES (?, ?, ?, ?)',
                            (identifier, name.strip(), datetime.now(timezone.utc).isoformat(), json.dumps(state)))

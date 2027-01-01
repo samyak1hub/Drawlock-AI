@@ -311,3 +311,30 @@ def test_completed_result_table_creates_verified_preview(tmp_path, monkeypatch):
     preview=app.session_state['finals_preview']['output']
     assert not verify_schedule(preview['problem'],preview['draft']['matches'])
     assert app.session_state['published']==example['published']
+
+
+def test_table_results_reopen_in_new_session(tmp_path,monkeypatch):
+    import hashlib
+    import json
+    from event_store import save_snapshot,load_snapshot,list_snapshots
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'events.sqlite3'))
+    example=json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    save_snapshot('Original',example['problem'],example['published'],[])
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Open snapshot').click().run()
+    next(c for c in app.checkbox if c.label=='Enter results in a table').check().run()
+    fixture_text=next(t.value for t in app.text_area if t.label=='Completed-round fixture JSON')
+    key='results_'+hashlib.sha256((fixture_text+json.dumps(example['published'])).encode()).hexdigest()
+    app.session_state[key]={'edited_rows':{i:{'winner':'a','end':example['results'][match_id]['end']}
+                                          for i,match_id in enumerate(example['fixture']['feeders'])},
+                            'added_rows':[],'deleted_rows':[]}
+    app.run()
+    button(app,'Save snapshot').click().run()
+    stored=load_snapshot(list_snapshots()[0]['id'])
+    assert stored['result_entry']['results']==example['results']
+    fresh=AppTest.from_file(APP,default_timeout=30).run()
+    button(fresh,'Open snapshot').click().run()
+    assert next(c for c in fresh.checkbox if c.label=='Enter results in a table').value
+    button(fresh,'Create next-round preview').click().run()
+    assert not fresh.exception and not fresh.error
+    assert fresh.session_state['finals_preview']['output']['draft']['status'] in ('OPTIMAL','FEASIBLE')
