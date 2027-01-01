@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 115 core tests cover scheduling, independent verification, feeder ranking,
+The 118 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 165 tests and also requires excluded resources.
+The full workspace suite has 169 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -365,3 +365,19 @@ removed IDs have no inferred start shift. Download the comparison JSON while
 reviewing the draft. It records proposed slot changes, not observed delays, and
 does not prove that the solver found minimum disruption. Initial schedules and
 next-round advancement use their normal review flow.
+
+### Portable snapshot archives
+
+Under Save or reopen a tournament, use Prepare saved-snapshot backup and then
+Download saved snapshots ZIP. The ZIP contains `index.json`, restore instructions
+and one independently validated event JSON per saved snapshot, including saved
+results. Extract the event listed in the index and upload it through Restore
+event JSON. This reuses normal event validation and replaces only the active
+session; it does not bulk-import the snapshot database. The saved-snapshot ZIP
+does not include unsaved session changes, datasets, models, rulebooks or code.
+
+Save or download the current session before replacing it. Keep the ZIP outside
+this Cloud workspace. Adding a snapshot invalidates the prepared download until
+you prepare it again. Exports are capped at 100 snapshots and 20 MB of serialized
+event content, and a corrupt record aborts preparation rather than silently
+omitting an event. Each event retains its existing 2 MB restore limit.

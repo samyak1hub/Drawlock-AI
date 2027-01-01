@@ -683,3 +683,21 @@ def test_repair_draft_displays_frozen_before_and_after_comparison():
     button(app,'Approve draft').click().run()
     assert not any(x.label=='Download draft comparison JSON' for x in app.get('download_button'))
     assert not app.exception
+
+
+def test_saved_snapshot_bundle_requires_refresh_after_new_snapshot(tmp_path,monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'snapshots.sqlite3'))
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=list(app.session_state['published'])
+    button(app,'Save snapshot').click().run()
+    button(app,'Prepare saved-snapshot backup').click().run()
+    assert not app.exception
+    assert any(x.label=='Download saved snapshots ZIP' for x in app.get('download_button'))
+    button(app,'Save snapshot').click().run()
+    assert not any(x.label=='Download saved snapshots ZIP' for x in app.get('download_button'))
+    button(app,'Prepare saved-snapshot backup').click().run()
+    assert any(x.label=='Download saved snapshots ZIP' for x in app.get('download_button'))
+    assert app.session_state['published']==original
+    assert not app.exception

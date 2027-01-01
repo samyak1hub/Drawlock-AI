@@ -141,6 +141,20 @@ with tabs[0]:
                     st.rerun()
                 except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
                     st.error(f"Could not open tournament: {exc}")
+            if st.button('Prepare saved-snapshot backup'):
+                try:
+                    from snapshot_bundle import build_bundle
+                    st.session_state.snapshot_backup = {'signature': deepcopy(snapshots), 'data': build_bundle()}
+                except (ValueError, OSError, TypeError, sqlite3.Error) as exc:
+                    st.session_state.pop('snapshot_backup', None)
+                    st.error(f'Could not prepare snapshot backup: {exc}')
+            prepared_backup = st.session_state.get('snapshot_backup')
+            if prepared_backup and prepared_backup['signature'] == snapshots:
+                st.download_button('Download saved snapshots ZIP', prepared_backup['data'],
+                                   file_name='drawlock-snapshots.zip', mime='application/zip')
+                st.caption('Saved snapshots only. Extract a listed event JSON and use Restore event JSON to reopen it. Keep this ZIP outside the Cloud workspace.')
+            elif prepared_backup:
+                st.info('Saved snapshots changed. Prepare a fresh backup to include them.')
         export = {"version": 1, "problem": st.session_state.problem,
                   "published": st.session_state.published, "started": st.session_state.started}
         if recorded_entry() is not None:
