@@ -1,4 +1,4 @@
-"""Evaluate frozen, separately authored questions against the BWF rulebook."""
+"""Evaluate additional same-source development questions against the BWF rulebook."""
 import json
 from pathlib import Path
 import fitz

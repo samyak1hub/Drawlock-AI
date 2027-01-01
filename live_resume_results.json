@@ -1,0 +1,120 @@
+{
+  "model": "qwen3:8b",
+  "base_url": "http://127.0.0.1:11434",
+  "cases": [
+    {
+      "case": "schedule",
+      "prompt": "Create a schedule for the supplied matches using the approved rest policy.",
+      "checks": {
+        "valid_proposal": true
+      },
+      "passed": true,
+      "response": {
+        "action": "schedule",
+        "changes": [],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 0,
+              "end": 30
+            },
+            {
+              "id": "m1",
+              "court": "B",
+              "start": 90,
+              "end": 130
+            }
+          ],
+          "makespan": 130,
+          "changed_matches": 0,
+          "best_bound": 130.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      }
+    },
+    {
+      "case": "repair",
+      "prompt": "Match m1 has started at minute 0 and will take 70 minutes instead of 40. Repair the published schedule.",
+      "checks": {
+        "updated_duration_and_rest": true
+      },
+      "passed": true,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "duration",
+            "id": "m1",
+            "duration": 70
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "A",
+              "start": 0,
+              "end": 70
+            },
+            {
+              "id": "m2",
+              "court": "A",
+              "start": 130,
+              "end": 160
+            }
+          ],
+          "makespan": 160,
+          "changed_matches": 2,
+          "best_bound": 762.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      }
+    },
+    {
+      "case": "rule",
+      "prompt": "How many points are needed to win a standard game in badminton?",
+      "checks": {
+        "source_quote": true,
+        "relevant_scoring_answer": true
+      },
+      "passed": true,
+      "response": {
+        "action": "rule",
+        "answer": "A game shall be won by the side which first scores 21 points, except as provided \nin Law 7.4 and 7.5.",
+        "citations": [
+          {
+            "title": "BWF Laws of Badminton, 26 April 2025 V5.0",
+            "page": 5,
+            "url": "https://extranet.bwf.sport/docs/document-system/81/1466/1470/Section%204.1%20-%20Laws%20of%20Badminton%20-%2026%20April%202025%20V5.0%20(2)%20.pdf",
+            "quote": "A game shall be won by the side which first scores 21 points, except as provided \nin Law 7.4 and 7.5."
+          }
+        ]
+      }
+    },
+    {
+      "case": "unsupported",
+      "prompt": "What is the official badminton regulation about teleporting shuttlecocks to Mars?",
+      "checks": {
+        "abstains": true
+      },
+      "passed": true,
+      "response": {
+        "action": "clarify",
+        "question": "What is the missing information?"
+      }
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "description": "Fresh repeat of the original four development smoke prompts after restarting the existing local Ollama service. Repeated cases, not a new independent evaluation.",
+  "run_at_utc": "2027-01-01T18:34:07.794813+00:00",
+  "ollama_version": "0.40.26"
+}

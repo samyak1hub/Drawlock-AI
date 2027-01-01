@@ -835,3 +835,18 @@ def test_malformed_rule_citations_show_errors_without_changing_draft():
         assert app.session_state['pending']==pending
         assert any('Could not display rule answer' in x.value for x in app.error)
         assert not any(x.label=='Download rule answer JSON' for x in app.get('download_button'))
+
+
+def test_evaluation_evidence_keeps_initial_live_failures_visible():
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    assert not app.exception
+    tables=[x.value for x in app.dataframe if 'Evaluation' in x.value.columns]
+    assert len(tables)==1
+    rows=tables[0].set_index('Evaluation')
+    assert rows.loc['LangGraph fixed decisions','passed']==40
+    assert rows.loc['Additional Ollama first attempts','passed']==2
+    assert rows.loc['Additional Ollama latest responses','passed']==4
+    assert rows.loc['Rule retrieval additional questions','hit_at_3']==19
+    next(x for x in app.selectbox if x.label=='Evaluation evidence set').set_value('Additional Ollama first attempts').run()
+    assert not app.exception
+    assert any(x.label=='Download selected evaluation evidence JSON' for x in app.get('download_button'))

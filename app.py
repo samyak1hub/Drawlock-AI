@@ -388,6 +388,27 @@ with tabs[2]:
     columns[1].metric("P80 coverage", f"{results['duration']['model']['p80_coverage']:.1%}")
     columns[2].metric("Winner log loss", f"{results['winner']['logistic_elo']['log_loss']:.3f}")
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
+    with st.expander('Rule retrieval and agent evaluation evidence'):
+        from evaluation_evidence import load_evidence
+        evidence, evidence_errors = load_evidence()
+        for name, error in evidence_errors.items():
+            st.warning(f'Stored evaluation unavailable — {name}: {error}')
+        if evidence:
+            st.caption('Stored development evidence. These sets measure different things and are not pooled into one accuracy score. Latest extra live responses include targeted retests.')
+            st.dataframe(pd.DataFrame([dict(Evaluation=name, **item['counts'])
+                                      for name, item in evidence.items()]), hide_index=True, width='stretch',
+                         column_config={'total':'Cases', 'passed':'Passed cases',
+                                        'hit_at_1':'Top-1 page hits', 'hit_at_3':'Top-3 page hits'})
+            evidence_name = st.selectbox('Evaluation evidence set', list(evidence))
+            selected_evidence = evidence[evidence_name]
+            st.caption(selected_evidence['scope'])
+            if selected_evidence['report'].get('note') or selected_evidence['report'].get('description'):
+                st.caption(selected_evidence['report'].get('note') or selected_evidence['report']['description'])
+            with st.expander('Inspect stored evaluation cases'):
+                st.json(selected_evidence['report']['cases'])
+            st.download_button('Download selected evaluation evidence JSON',
+                               json.dumps(selected_evidence['report'], indent=2),
+                               file_name=selected_evidence['filename'], mime='application/json')
     with st.expander('Duration model versus stronger baselines'):
         comparison = json.loads(Path(__file__).with_name('duration_comparison.json').read_text())
         st.caption(f"{comparison['test_matches']} holdout matches across {len(comparison['editions'])} editions. Baseline quantiles use training data only.")

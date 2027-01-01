@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 121 core tests cover scheduling, independent verification, feeder ranking,
+The 126 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 179 tests and also requires excluded resources.
+The full workspace suite has 185 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -406,3 +406,31 @@ review; event snapshots contain tournament state rather than rule-answer
 history. Display-field validation is separate from the rule agent's existing
 quote-to-source check, and neither establishes semantic correctness by itself.
 Malformed citations show an error while preserving any pending schedule draft.
+
+The evaluation tab now exposes stored RAG and agent evidence with case inspection
+and JSON downloads. It keeps retrieval development queries, additional same-source
+questions, fixed-decision LangGraph checks, live smoke cases, initial extra-live
+attempts and later extra-live responses in separate rows. The extra-live initial
+2/4 and latest 4/4 refer to the same cases after targeted changes. The viewer
+checks totals against individual outcome flags, and retrieval flags against
+recorded expected/retrieved pages. Reports with inconsistent or missing fields
+are shown as unavailable while other evidence stays accessible. These checks
+validate report consistency; they do not independently establish answer quality.
+
+Use `python start_ollama.py --check` to inspect the existing local installation
+without starting it, then `python start_ollama.py` in a terminal when its local
+service is offline. The launcher searches PATH, then the Cloud workspace's
+existing sibling `ollama-runtime/bin/ollama`; set `DRAWLOCK_OLLAMA_BIN` for another
+executable. It reuses `OLLAMA_MODELS` when supplied or the sibling `ollama-models`
+directory when present, binds to `127.0.0.1:11434` and disables Ollama cloud
+routes. The foreground process stays under terminal control. It does not install
+Ollama, download models or replace an existing listener. Verify readiness with
+`python check_setup.py --ollama`. Service lifetime is tied to this Cloud computer;
+a restart may require running the launcher again.
+
+`live_resume_results.json` records a fresh 4/4 repeat of the original smoke
+prompts on the resumed local qwen3:8b service, with timestamp and Ollama version.
+It covers scheduling, started-match repair, a source-quoted scoring answer and
+unsupported-topic abstention. The evidence viewer keeps it separate from the
+older smoke and extra-case reports. These repeated development prompts do not
+expand the independent evaluation sample.

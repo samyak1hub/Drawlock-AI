@@ -5,7 +5,7 @@ trained artifact and installed Ollama model available. Use a fresh sample
 session so demonstration changes do not overwrite a live tournament.
 
 1. Run `.venv/bin/python check_setup.py --ollama` and `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
-   179 tests and identify any changes since that run.
+   185 tests and identify any changes since that run.
 2. Start Ollama and the app using the workspace runtime instructions. Launch
    `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000`.
 3. Generate the example schedule, review it, and approve the draft. Explain
@@ -41,7 +41,9 @@ session so demonstration changes do not overwrite a live tournament.
 10. Present EVALUATION_REPORT.md and both baseline comparison expanders. Explain
     that discipline-plus-round has lower median MAE, while model P80 has lower
     simulated delay at higher reserved time than its padded baseline. Include
-    the absence of demonstrated historical gains from winner weighting.
+    the absence of demonstrated historical gains from winner weighting. Inspect
+    the rule/agent evidence viewer and its original extra-live failures. Keep
+    fixed-decision checks distinct from live model interpretation.
 11. Finish by saving a new snapshot or restoring the original demonstration
     snapshot. Preserve downloaded backups outside the Cloud environment.
 

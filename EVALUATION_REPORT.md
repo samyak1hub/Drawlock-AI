@@ -152,3 +152,14 @@ Sessions share only four editions and are not independent trials. These are
 reused historical durations in simulated sessions, not real venue observations
 or a statistical-significance or causal scheduling claim. The evaluation tab
 provides both the duration comparison and this scheduling replay for download.
+
+## Resumed live-model workflow
+
+The original four smoke prompts were rerun against the existing local qwen3:8b
+installation after restarting its service. All four passed: scheduling, repair
+with fixed started-match start/court and required rest, a source-quoted scoring
+answer, and abstention on an unsupported question. The exact responses, checks,
+completion time and Ollama version are in live_resume_results.json. The rule
+answer also passed the UI display-field validator. This is a repeat of the same
+development cases, not an expansion of independent live evaluation. Initial
+extra-case failures and their later targeted retests remain separately visible.
