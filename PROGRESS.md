@@ -1,6 +1,6 @@
 # DrawLock AI progress checkpoint
 
-Updated 2026-12-30. This checkpoint describes the current build and its limits.
+This checkpoint describes the current build and its limits. See Git history for the latest update.
 The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Built
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 81 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite remains 102 tests.
+A GitHub Actions workflow now defines the 81 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 115 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 

@@ -1,0 +1,47 @@
+# DrawLock AI trial readiness
+
+The project is ready for a supervised demonstration using sample tournaments.
+The latest full local suite passed 115 tests, and the current GitHub workflow
+runs 81 checks without the excluded datasets or local LLM. These checks establish
+software regression coverage, not tournament forecast reliability.
+
+## Supported demonstration
+
+- Forecast known participants across R32, R16, QF, SF and Final, or rank a
+  two-semifinal feeder draw. Review median and P80 duration, probabilities,
+  Elo differences and missing-history warnings before approving a schedule.
+- Schedule and repair known matches using supplied rest, prior finishes and
+  court closures. Keep running match starts and courts fixed.
+- Record completed results in a table. Save and reopen snapshots containing
+  the fixture and recorded results, or export and restore a JSON backup.
+- Advance one completed bracket stage at a time, including singles or doubles
+  byes paired with one completed feeder. Review and approve the new event.
+- Explore a partial round using projected finishes. Optional future-match
+  repairs remain previews with no publication path.
+- Ask the local rule assistant for cited passages and inspect the original PDF.
+
+## Before a supervised tournament trial
+
+1. An organizer supplies the event's actual rest rules, court availability,
+   match list and bracket mappings. The BWF Laws PDF alone does not establish
+   tournament-specific scheduling policy.
+2. Check player identities and aliases, especially when one player appears in
+   several disciplines. Confirm unfamiliar names and the historical cutoff.
+3. Keep a human-operated reference timetable during the trial. Record delays,
+   actual start and end times, rejected proposals and manual overrides.
+4. Inspect every schedule proposal and rule answer before acting. Start with
+   a small practice event and record the reason for each change.
+5. Save snapshots and download backups. Current SQLite storage is local to
+   one organizer and does not provide managed backup or shared accounts.
+
+## Evidence still needed
+
+Independent natural-language questions with semantic review would provide a
+stronger evaluation of the rule assistant. More measured brackets with shared
+players are needed to assess the feeder heuristic. Current historical results
+do not demonstrate a scheduling advantage from winner weighting. Real trial
+logs would measure usability and performance under venue conditions.
+
+No live tournament trial has been recorded in this repository. The current
+results should be presented as historical and simulated experiments plus
+software and small live-model checks.

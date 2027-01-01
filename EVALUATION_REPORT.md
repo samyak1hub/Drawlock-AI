@@ -103,7 +103,7 @@ can take several minutes.
 
 ## Operational readiness and limitations
 
-The latest recorded full suite passed 100 tests. App tests cover forecast review,
+The latest recorded full suite passed 115 tests. App tests cover forecast review,
 approval, storage restoration, repair and stale-state protection. The system
 supports known-participant forecasts and completed-round advancement with byes.
 Partial-round forecasts and repairs remain exploratory previews using explicitly

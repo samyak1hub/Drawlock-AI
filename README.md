@@ -1,3 +1,5 @@
+See [TRIAL_READINESS.md](TRIAL_READINESS.md) for the supported demonstration and prerequisites for a supervised tournament trial.
+
 See [EVALUATION_REPORT.md](EVALUATION_REPORT.md) for the consolidated findings and [DEMO_CHECKLIST.md](DEMO_CHECKLIST.md) for the demonstration workflow.
 
 # DrawLock scheduling and duration prototype
@@ -36,7 +38,7 @@ The replay includes disciplines with two timed semifinals and a timed final whos
 
 ## Rule lookup and LangGraph workflow
 
-Download the BWF Laws of Badminton dated 26 April 2025 V5.0 from the official statutes page and save it as `rulebook.pdf` in this directory. The file is deliberately local. `rules_agent.agent.invoke` accepts an explicit action of `rule`, `schedule` or `repair`. Rule lookup uses page-level TF-IDF and returns source pages for inspection. Scheduling actions accept the same problem and published schedule as the scheduler. The LangGraph workflow routes and verifies structured requests. It does not yet use an LLM or interpret natural-language scheduling instructions. The Laws document alone does not establish tournament-specific rest requirements. Provide an organizer-approved numeric rest policy in the scheduling problem.
+Download the BWF Laws of Badminton dated 26 April 2025 V5.0 from the official statutes page and save it as `rulebook.pdf` in this directory. The file is deliberately local. `rules_agent.agent.invoke` accepts an explicit action of `rule`, `schedule` or `repair`. Rule lookup uses page-level TF-IDF and returns source pages for inspection. Scheduling actions accept the same problem and published schedule as the scheduler. The structured LangGraph workflow routes and verifies explicit requests. The natural-language entry point uses local Ollama to interpret scheduling requests and choose cited rule passages. The Laws document alone does not establish tournament-specific rest requirements. Provide an organizer-approved numeric rest policy in the scheduling problem.
 
 ## Natural-language requests
 
