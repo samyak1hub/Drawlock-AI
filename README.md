@@ -253,16 +253,16 @@ availability does not prove a successful inference run.
 The Core and UI tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes two selections:
 
-- `python -m pytest -c pytest-core.ini -q` runs 140 core scheduling, verification,
+- `python -m pytest -c pytest-core.ini -q` runs 141 core scheduling, verification,
   feeder, repair, advancement and storage tests.
-- `python -m pytest -c pytest-ui.ini -q` runs 43 Streamlit workflow tests without
+- `python -m pytest -c pytest-ui.ini -q` runs 44 Streamlit workflow tests without
   datasets, trained artifacts, rulebook PDF or a running LLM. Assistant responses
   are mocked where interpretation is outside the test's scope.
 
-The 183 CI checks cover software regression behavior rather than real-model
+The 185 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 212 tests and requires the excluded resources. UI tests use an isolated
+runs all 214 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -583,3 +583,9 @@ timetable. The live run began before the additional verifier check was
 installed. The agent and UI now also pass the published timetable to
 `verify_schedule` during review. Regression tests exercise changed starts,
 swapped courts, missing references and allowed finish updates.
+
+When the solver proves a repair infeasible, the draft panel can explain a
+closure overlapping a started match, a missed latest start or a finish
+beyond the event horizon. These checks use the proposed duration and
+published start for running matches. Other conflicts may show only the
+solver status. A rejected draft leaves the approved schedule in place.
