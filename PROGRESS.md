@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 221 tests successfully.
+- Latest full suite ran 222 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-GitHub Actions now defines 148 core tests and 44 resource-independent Streamlit UI tests (192 checks total). A clean source copy passed the UI selection without excluded datasets, model artifact or PDF. Seven model-dependent UI tests are tagged and remain included in the full default local suite of 221 tests. UI snapshot storage is isolated per test.
+GitHub Actions now defines 149 core tests and 44 resource-independent Streamlit UI tests (193 checks total). A clean source copy passed the UI selection without excluded datasets, model artifact or PDF. Seven model-dependent UI tests are tagged and remain included in the full default local suite of 222 tests. UI snapshot storage is isolated per test.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
