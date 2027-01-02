@@ -253,16 +253,16 @@ availability does not prove a successful inference run.
 The Core and UI tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes two selections:
 
-- `python -m pytest -c pytest-core.ini -q` runs 145 core scheduling, verification,
+- `python -m pytest -c pytest-core.ini -q` runs 146 core scheduling, verification,
   feeder, repair, advancement and storage tests.
 - `python -m pytest -c pytest-ui.ini -q` runs 44 Streamlit workflow tests without
   datasets, trained artifacts, rulebook PDF or a running LLM. Assistant responses
   are mocked where interpretation is outside the test's scope.
 
-The 189 CI checks cover software regression behavior rather than real-model
+The 190 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 218 tests and requires the excluded resources. UI tests use an isolated
+runs all 219 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -610,3 +610,16 @@ DrawLock checks up to 256 narrower groups per player, assigned court or
 combined court pool. Each group includes matches whose entire possible
 playing window lies within the interval. This limits diagnostic work and
 can leave some infeasible schedules without a detailed explanation.
+
+For players with up to 12 matches, DrawLock also checks whether any order
+can satisfy their start windows and minimum rest. It keeps the earliest
+reachable finish for each subset. This check runs only when simpler
+capacity checks leave that player's conflict unexplained.
+
+Run `python eval_conflict_windows.py` to reproduce the
+[synthetic benchmark](conflict_windows_results.json). Each seed generated
+600 five-match tournaments with two courts and one shared-player identifier
+per match. Seed 55 guided development. Seed 87 used the same distribution.
+Each yielded 39 infeasible cases with explanations and 561 feasible cases
+without warnings. This measures explanation coverage against solver status.
+It does not establish coverage for real tournaments or mixed constraints.
