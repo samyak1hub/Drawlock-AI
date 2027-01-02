@@ -1020,3 +1020,21 @@ def test_incomplete_recording_cannot_evaluate_and_discard_clears_report():
     assert not app.exception
     assert 'recorded_timing_report' not in app.session_state
     assert 'timing_log' not in app.session_state
+
+
+def test_invalid_event_serialization_hides_backup_without_crashing_interface():
+    from copy import deepcopy
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=deepcopy(app.session_state['problem'])
+    modified=deepcopy(original);modified['annotation']=float('nan')
+    app.session_state['problem']=modified
+    app.run()
+    assert not app.exception
+    assert not any(x.label=='Download current event JSON' for x in app.get('download_button'))
+    assert any('Download current event JSON unavailable' in x.value for x in app.warning)
+    app.session_state['problem']=original
+    app.run()
+    assert not app.exception
+    assert any(x.label=='Download current event JSON' for x in app.get('download_button'))

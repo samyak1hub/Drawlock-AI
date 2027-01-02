@@ -1,8 +1,8 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 197 tests, and the current GitHub workflow
-runs 132 checks without the excluded datasets or local LLM. These checks establish
+The latest full local suite passed 201 tests, and the current GitHub workflow
+runs 135 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 
 ## Supported demonstration
@@ -75,3 +75,7 @@ embedded frozen reference stays separate from the active tournament setup.
 When all session timing rows are complete, Evaluate recorded timings produces
 a report directly against that log's frozen reference. Download the report and
 retain the raw observations and reference for independent review.
+
+Event downloads are validated against the same restore rules before export,
+and saved snapshots must fit the event backup limit. Resolve any export warning
+before relying on that event as a portable backup.

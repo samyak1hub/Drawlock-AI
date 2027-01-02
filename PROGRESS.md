@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 197 tests successfully.
+- Latest full suite ran 201 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 132 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 197 tests.
+A GitHub Actions workflow now defines the 135 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 201 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -97,3 +97,5 @@ Actual timing entry now supports a frozen approved reference, editable observed 
 Partial observation logs now have a versioned resumable JSON export and import. It validates the embedded approved event, exact row schema, match coverage, courts and minute values before loading into a fresh editor. Imports leave the active tournament unchanged; existing session logs must be discarded explicitly before replacement. Limits are 5 MB overall and 2 MB for the reference. This remains operator-downloaded storage, separate from event snapshots.
 
 The timing recorder now evaluates complete observations directly against its frozen reference, exports the report, rejects partial evaluation and invalidates cached results after edits. Active repairs leave a report valid when its frozen inputs remain unchanged. Uploaded CSV reports share the same display helper. Tests use synthetic observations; no venue trial has been collected.
+
+Event export now uses validated compact encoding consistently across current events, next-round setup, trial packs and timing references. Snapshot saves enforce the restore-size limit before database writes. Parsing rejects nonfinite JSON and handles nested/copy failures as validation errors. Tests exercise the compact-versus-pretty size boundary, invalid Unicode, nonfinite metadata, failed writes and UI recovery.

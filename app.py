@@ -11,7 +11,7 @@ import streamlit as st
 from scheduler import schedule
 from verifier import verify_schedule
 from rules_agent import natural_agent
-from event_store import list_snapshots, load_snapshot, parse_backup, save_snapshot, validate_result_entry
+from event_store import list_snapshots, load_snapshot, parse_backup, save_snapshot, validate_result_entry, encode_backup
 
 st.set_page_config(page_title="DrawLock AI", page_icon="🏸", layout="wide")
 
@@ -106,6 +106,16 @@ def show_schedule(matches):
 
 
 
+
+def download_event_backup(label, state, filename):
+    try:
+        data = encode_backup(state)
+    except (ValueError, KeyError, TypeError) as exc:
+        st.warning(f'{label} unavailable: {exc}')
+    else:
+        st.download_button(label, data, file_name=filename, mime='application/json')
+
+
 def show_trial_report(report, download_label='Download trial report JSON', filename='drawlock-trial-report.json'):
     st.caption('Comparison source: ' + report.get('reference_source', 'current approved event'))
     t1,t2,t3 = st.columns(3)
@@ -190,8 +200,7 @@ with tabs[0]:
                   "published": st.session_state.published, "started": st.session_state.started}
         if recorded_entry() is not None:
             export['result_entry'] = recorded_entry()
-        st.download_button("Download current event JSON", json.dumps(export, indent=2),
-                           file_name="drawlock-tournament.json", mime="application/json")
+        download_event_backup("Download current event JSON", export, "drawlock-tournament.json")
         uploaded = st.file_uploader("Restore event JSON", type=["json"], help="Choose a previously downloaded DrawLock event.")
         if uploaded is not None:
             st.caption("Restoring replaces the current session. Save a snapshot first if you need to keep it.")
@@ -460,8 +469,8 @@ with tabs[2]:
                     st.error(f'Could not resume timing log: {exc}')
         if st.button('Start timing log from approved schedule', disabled=not st.session_state.published or bool(st.session_state.get('timing_log'))):
             try:
-                frozen = parse_backup(json.dumps({'version':1, 'problem':st.session_state.problem,
-                                      'published':st.session_state.published, 'started':st.session_state.started}).encode())
+                frozen = json.loads(encode_backup({'version':1, 'problem':st.session_state.problem,
+                                      'published':st.session_state.published, 'started':st.session_state.started}))
                 serial = st.session_state.get('timing_log_serial', 0) + 1
                 st.session_state.timing_log_serial = serial
                 st.session_state.timing_log = {'event':frozen, 'editor_key':f'observed_timing_{serial}'}
@@ -514,8 +523,7 @@ with tabs[2]:
                 if cached:
                     show_trial_report(cached['report'], 'Download recorded timing report JSON',
                                       'drawlock-recorded-timing-report.json')
-            st.download_button('Download timing reference JSON', json.dumps(reference),
-                               file_name='drawlock-timing-reference.json', mime='application/json')
+            download_event_backup('Download timing reference JSON', reference, 'drawlock-timing-reference.json')
             st.caption('Evaluate completed entries here, or upload the CSV and reference in the comparison panel below. Download progress before discarding the session log.')
             if st.button('Discard session timing log'):
                 st.session_state.pop('timing_log', None)
@@ -773,7 +781,7 @@ with tabs[2]:
                                             'results': deepcopy(preview['confirmed_results'])}}
                     st.rerun()
             backup = {'version': 1, 'problem': finals['problem'], 'published': [], 'started': []}
-            st.download_button("Download next-round event JSON", json.dumps(backup, indent=2), file_name="drawlock-next-round.json", mime="application/json")
+            download_event_backup("Download next-round event JSON", backup, "drawlock-next-round.json")
     st.divider()
     st.subheader("Estimate a match duration")
     st.caption("Use ratings available before the match. Enter the first team's Elo minus the second team's Elo.")

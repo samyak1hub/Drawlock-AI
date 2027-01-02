@@ -4,7 +4,7 @@ import io
 import json
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from event_store import parse_backup
+from event_store import encode_backup
 
 
 INSTRUCTIONS = """DrawLock AI tournament trial
@@ -32,8 +32,8 @@ or a scheduling policy outperforms alternatives.
 
 def build_trial_pack(event):
     """Return a ZIP without inventing observations or mutating the supplied event."""
-    encoded = json.dumps(event, ensure_ascii=False, indent=2).encode('utf-8')
-    frozen = parse_backup(encoded)
+    encoded = encode_backup(event)
+    frozen = json.loads(encoded)
     if not frozen['published']:
         raise ValueError('Approve a schedule before exporting a trial pack')
     slots = sorted(frozen['published'], key=lambda m: (m['start'], m['court'], m['id']))

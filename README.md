@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 132 core tests cover scheduling, independent verification, feeder ranking,
+The 135 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 197 tests and also requires excluded resources.
+The full workspace suite has 201 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -472,3 +472,12 @@ violations and per-match comparisons, with a report JSON download. Editing
 observations clears the prior result until evaluation is run again. Discarding
 the session log clears its cached report. CSV-upload evaluation remains available
 and uses the same report display. All trial-report interpretation limits apply.
+
+Event backups now use one compact UTF-8 JSON encoder and pass the corresponding
+restore validator before being offered for download. Current-event, next-round
+and timing-reference exports and trial packs share this encoding. Snapshot
+saves enforce the same 2 MB event limit before writing to SQLite. Accepted
+backups must remain serializable within that limit; nonfinite numbers, invalid
+Unicode and excessively nested states are rejected as validation errors.
+Existing valid version-1 backup schemas remain supported. An invalid active
+event shows an export warning while the rest of the interface stays available.

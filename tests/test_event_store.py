@@ -72,3 +72,59 @@ def test_recorded_results_survive_snapshot_and_backup(tmp_path,monkeypatch):
     invalid['result_entry']['results']['a']['end']=True
     with pytest.raises(ValueError,match='result'):
         parse_backup(json.dumps(invalid).encode())
+
+
+def backup_event():
+    problem={'courts':['A'],'rest':10,'horizon':100,
+             'matches':[{'id':'m','players':['álîce','bob'],'duration':30}]}
+    return {'version':1,'problem':problem,'published':[{'id':'m','court':'A','start':0,'end':30}],'started':[]}
+
+
+def test_compact_backup_round_trips_under_limit_when_pretty_json_would_fail(monkeypatch):
+    from event_store import encode_backup, parse_backup
+    from trial_pack import build_trial_pack
+    from io import BytesIO
+    from zipfile import ZipFile
+    state=backup_event()
+    compact=json.dumps(state,ensure_ascii=False,separators=(',',':')).encode()
+    pretty=json.dumps(state,ensure_ascii=False,indent=2).encode()
+    assert len(pretty)>len(compact)
+    monkeypatch.setattr('event_store.MAX_BACKUP_BYTES',len(compact))
+    encoded=encode_backup(state)
+    assert encoded==compact and parse_backup(encoded)==state
+    with pytest.raises(ValueError,match='2 MB'):
+        parse_backup(pretty)
+    with ZipFile(BytesIO(build_trial_pack(state))) as archive:
+        assert parse_backup(archive.read('approved-event.json'))==state
+
+
+def test_backup_parser_and_encoder_reject_nonfinite_and_deep_json(monkeypatch):
+    from event_store import encode_backup, parse_backup
+    state=backup_event();state['problem']['annotation']=float('nan')
+    with pytest.raises(ValueError,match='nonfinite'):
+        parse_backup(json.dumps(state).encode())
+    with pytest.raises(ValueError):
+        encode_backup(state)
+    with pytest.raises(ValueError):
+        parse_backup(b'['*1100+b']'*1100)
+    invalid_unicode=backup_event();invalid_unicode['problem']['annotation']='\ud800'
+    with pytest.raises(ValueError):
+        parse_backup(json.dumps(invalid_unicode).encode())
+    def too_deep(value):
+        raise RecursionError('nested state')
+    monkeypatch.setattr('event_store.deepcopy',too_deep)
+    with pytest.raises(ValueError,match='Invalid backup'):
+        parse_backup(json.dumps(backup_event()).encode())
+    with pytest.raises(ValueError,match='prepare snapshot'):
+        state=backup_event()
+        save_snapshot('Nested',state['problem'],state['published'],[])
+
+
+def test_unrestorable_snapshot_is_rejected_before_database_write(tmp_path,monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'snapshots.sqlite3'))
+    state=backup_event()
+    first=save_snapshot('First',state['problem'],state['published'],[])
+    monkeypatch.setattr('event_store.MAX_BACKUP_BYTES',10)
+    with pytest.raises(ValueError,match='2 MB'):
+        save_snapshot('Too large',state['problem'],state['published'],[])
+    assert [row['id'] for row in list_snapshots()]==[first]

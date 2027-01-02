@@ -71,8 +71,10 @@ def parse_backup(data):
     """Validate an exported event before allowing it into the current session."""
     if not isinstance(data, bytes) or len(data) > MAX_BACKUP_BYTES:
         raise ValueError('Backup must be a JSON file no larger than 2 MB')
+    def reject_constant(value):
+        raise ValueError('Backup JSON must not contain nonfinite numbers')
     try:
-        state = json.loads(data.decode('utf-8'))
+        state = json.loads(data.decode('utf-8'), parse_constant=reject_constant)
         required = {'version', 'problem', 'published', 'started'}
         if not isinstance(state, dict) or not required <= set(state) or set(state) - required - {'result_entry'}:
             raise ValueError('Backup must contain version, problem, published and started')
@@ -81,9 +83,27 @@ def parse_backup(data):
         validate_state(state['problem'], state['published'], state['started'])
         if 'result_entry' in state:
             validate_result_entry(state['result_entry'], state['problem'], state['published'])
-    except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as exc:
+        _serialize_backup(state)
+        return deepcopy(state)
+    except (UnicodeDecodeError, ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError) as exc:
         raise ValueError(f'Invalid backup: {exc}') from exc
-    return deepcopy(state)
+
+
+def _serialize_backup(state):
+    try:
+        data = json.dumps(state, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    except (ValueError, TypeError, RecursionError, OverflowError) as exc:
+        raise ValueError(f'Could not encode backup: {exc}') from exc
+    if len(data) > MAX_BACKUP_BYTES:
+        raise ValueError('Backup must be a JSON file no larger than 2 MB')
+    return data
+
+
+def encode_backup(state):
+    """Return compact event JSON that passes the corresponding restore parser."""
+    data = _serialize_backup(state)
+    parse_backup(data)
+    return data
 
 
 def save_snapshot(name, problem, published, started, *, result_entry=None):
@@ -91,13 +111,17 @@ def save_snapshot(name, problem, published, started, *, result_entry=None):
         raise ValueError('Name must contain 1 to 80 characters')
     validate_state(problem, published, started)
     identifier = uuid4().hex
-    state = {'version': 1, 'problem': deepcopy(problem), 'published': deepcopy(published), 'started': list(started)}
-    if result_entry is not None:
-        validate_result_entry(result_entry, problem, published)
-        state['result_entry'] = deepcopy(result_entry)
+    try:
+        state = {'version': 1, 'problem': deepcopy(problem), 'published': deepcopy(published), 'started': list(started)}
+        if result_entry is not None:
+            validate_result_entry(result_entry, problem, published)
+            state['result_entry'] = deepcopy(result_entry)
+    except (RecursionError, OverflowError, TypeError) as exc:
+        raise ValueError(f'Could not prepare snapshot: {exc}') from exc
+    encoded = _serialize_backup(state).decode('utf-8')
     with connect() as connection:
         connection.execute('INSERT INTO snapshots VALUES (?, ?, ?, ?)',
-                           (identifier, name.strip(), datetime.now(timezone.utc).isoformat(), json.dumps(state)))
+                           (identifier, name.strip(), datetime.now(timezone.utc).isoformat(), encoded))
     return identifier
 
 

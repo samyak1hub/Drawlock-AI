@@ -1,14 +1,14 @@
 """Portable partial-observation logs with a validated frozen event reference."""
 import json
 
-from event_store import parse_backup
+from event_store import encode_backup
 from timing_entry import timing_csv
 
 MAX_LOG_BYTES = 5 * 1024 * 1024
 
 
 def validate_log(reference, rows):
-    reference = parse_backup(json.dumps(reference, allow_nan=False).encode('utf-8'))
+    reference = json.loads(encode_backup(reference))
     if not isinstance(rows, list) or any(not isinstance(row, dict) or set(row) != {'id','court','actual_start','actual_end'} for row in rows):
         raise ValueError('Timing log needs rows with id, court, actual_start and actual_end')
     normalized = timing_csv(rows, reference)['rows']
