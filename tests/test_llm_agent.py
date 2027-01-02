@@ -152,3 +152,28 @@ def test_numeric_identifiers_do_not_supply_missing_minutes():
     assert repair("Court 2 closed from minute 2 until minute 50", closure)["requires_approval"]
     assert repair("Court 2 closed 2-50", closure)["requires_approval"]
     assert repair("Match 17 takes 17 minutes", duration)["requires_approval"]
+
+
+def test_combined_repairs_preserve_each_target_and_its_minutes():
+    from eval_live_extra import PROBLEM, PUBLISHED
+
+    def repair(message, changes):
+        return natural_request(message, context={"problem": PROBLEM, "published_schedule": PUBLISHED},
+                               model_call=responses({"action": "repair", "changes": changes}))
+
+    first = dict(kind="duration", id="m1", duration=55)
+    second = dict(kind="duration", id="m2", duration=35)
+    closure = dict(kind="closure", court="B", start=90, end=140)
+    message = "m1 takes 55 minutes and m2 takes 35 minutes"
+    mixed = "Court B closed from 90 to 140; m1 takes 55 minutes"
+    for request, changes in [
+        (message, [dict(first, duration=35), dict(second, duration=55)]),
+        (message, [first]), (message, []), (message, [first, first]),
+        (mixed, [dict(closure, start=55), dict(first, duration=90)]),
+        ("m1 and m2 take 55 and 35 minutes", [first, second]),
+    ]:
+        result = repair(request, changes)
+        assert result["action"] == "clarify"
+        assert not result.get("result")
+    assert repair(message, [second, first])["requires_approval"]
+    assert repair(mixed, [first, closure])["requires_approval"]

@@ -149,7 +149,45 @@ def _minute_values(message, problem):
         if any(ch.isdigit() for ch in label):
             message = re.sub(_identifier_pattern(kind, label), " ", message, flags=re.I)
     message = re.sub(r"(?<=\d)-(?=\d)", " ", message)
-    return {int(x) for x in re.findall(r"(?<![\w:+-])(?<!\d\.)\d+(?!\w|[.:]\d)", message)}
+    return [int(x) for x in re.findall(r"(?<![\w:+-])(?<!\d\.)\d+(?!\w|[.:]\d)", message)]
+
+
+def _combined_edits_match(message, problem, changes):
+    """Require a separate, unambiguous timing clause for each combined edit."""
+    targets = [("duration", m["id"], _identifier_pattern("match", str(m["id"])))
+               for m in problem.get("matches", [])]
+    targets += [("closure", c, r"\bcourt\s+(?:id\s+)?#?" + re.escape(str(c)) + r"(?!\w)")
+                for c in problem.get("courts", [])]
+    clauses = re.split(r"[;\n]|[.,](?!\d)|\band\b", message, flags=re.I)
+    evidence = []
+    for clause in clauses:
+        mentioned = [(kind, label) for kind, label, pattern in targets
+                     if re.search(pattern, clause, re.I)]
+        if len(mentioned) > 1:
+            return False
+        if mentioned:
+            evidence.append((*mentioned[0], _minute_values(clause, problem)))
+    if len(changes) <= 1 and len(evidence) <= 1:
+        return True
+    if len(evidence) != len(changes):
+        return False
+    seen = set()
+    for change in changes:
+        if not isinstance(change, dict):
+            return False
+        kind = change.get("kind")
+        if kind == "duration":
+            label, times = change.get("id"), [change.get("duration")]
+        elif kind == "closure":
+            label, times = change.get("court"), [change.get("start"), change.get("end")]
+        else:
+            return False
+        item = (kind, label, times)
+        if item not in evidence or (kind, label) in seen:
+            return False
+        evidence.remove(item)
+        seen.add((kind, label))
+    return True
 
 
 def _clarify(message, problem, fallback):
@@ -266,6 +304,10 @@ def natural_request(message, *, context=None, model_call=ollama_json):
         changes = decision.get("changes", [])
         if not isinstance(changes, list):
             raise ValueError("Changes must be a list.")
+        if (action == "repair" or changes) and not _combined_edits_match(message, problem, changes):
+            return {"action": "clarify", "question": (
+                "Could you give each match duration or court closure separately, "
+                "with its identifier and times in minutes?")}
         for change in changes:
             if not isinstance(change, dict):
                 raise ValueError("Invalid change.")
