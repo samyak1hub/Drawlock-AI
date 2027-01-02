@@ -101,37 +101,70 @@ def _capacity_conflicts(groups, closures_by_court, rest):
     for (kind, label), jobs in groups.items():
         if len(jobs) < 2:
             continue
-        left = min(job[1] for job in jobs)
-        right = max(job[2] for job in jobs)
-        needed = sum(job[3] for job in jobs)
-        if kind == 'player':
-            needed += rest * (len(jobs) - 1)
-            available = right - left
-            subject = f"Player {label} needs {needed} minutes including required rest"
-        else:
-            courts = [label] if kind == 'court' else closures_by_court
-            gaps = [gap for court in courts
-                    for gap in _open_lengths(left, right, closures_by_court[court])]
-            available = sum(gaps)
-            location = f"on court {label}" if kind == 'court' else "across all courts"
-            if needed <= available:
-                # Even ignoring individual start windows, each qualifying match
-                # consumes at least one whole duration block in a single gap.
-                for duration in sorted({job[3] for job in jobs}, reverse=True):
-                    ids = [job[0] for job in jobs if job[3] >= duration]
-                    capacity = sum(gap // duration for gap in gaps)
-                    if len(ids) > capacity:
-                        yield (f"Matches {', '.join(ids)} each need at least {duration} "
-                               f"uninterrupted minutes. Between minutes {left} and {right}, "
-                               f"at most {capacity} of these {len(ids)} matches fit {location}.")
-                        break
-                continue
-            subject = f"These matches need {needed} court minutes {location}"
-        if needed > available:
-            ids = ', '.join(job[0] for job in jobs)
-            yield (f"Matches {ids}. {subject}, but only {available} are available "
-                   f"between minutes {left} and {right}.")
+        reason = _window_conflict(kind, label, jobs, closures_by_court, rest)
+        if not reason:
+            # A flexible match can hide a bottleneck inside the full event.
+            for subset in _deadline_groups(jobs):
+                reason = _window_conflict(kind, label, subset, closures_by_court, rest)
+                if reason:
+                    break
+        if reason:
+            yield reason
 
+
+def _deadline_groups(jobs):
+    """Inspect contained matches, limiting extra work after an infeasible solve."""
+    ordered = sorted(jobs, key=lambda job: job[2])
+    remaining = 256
+    for left in sorted({job[1] for job in jobs}, reverse=True):
+        inside = []
+        touches_left = False
+        added = False
+        for i, job in enumerate(ordered):
+            if job[1] >= left:
+                inside.append(job)
+                touches_left |= job[1] == left
+                added = True
+            if i + 1 < len(ordered) and ordered[i + 1][2] == job[2]:
+                continue
+            if added and touches_left and 2 <= len(inside) < len(jobs):
+                yield inside.copy()
+                remaining -= 1
+                if not remaining:
+                    return
+            added = False
+
+
+def _window_conflict(kind, label, jobs, closures_by_court, rest):
+    left = min(job[1] for job in jobs)
+    right = max(job[2] for job in jobs)
+    needed = sum(job[3] for job in jobs)
+    if kind == 'player':
+        needed += rest * (len(jobs) - 1)
+        available = right - left
+        subject = f"Player {label} needs {needed} minutes including required rest"
+    else:
+        courts = [label] if kind == 'court' else closures_by_court
+        gaps = [gap for court in courts
+                for gap in _open_lengths(left, right, closures_by_court[court])]
+        available = sum(gaps)
+        location = f"on court {label}" if kind == 'court' else "across all courts"
+        if needed <= available:
+            # Even ignoring individual start windows, each qualifying match
+            # consumes at least one whole duration block in a single gap.
+            for duration in sorted({job[3] for job in jobs}, reverse=True):
+                ids = [job[0] for job in jobs if job[3] >= duration]
+                capacity = sum(gap // duration for gap in gaps)
+                if len(ids) > capacity:
+                    return (f"Matches {', '.join(ids)} each need at least {duration} "
+                           f"uninterrupted minutes. Between minutes {left} and {right}, "
+                           f"at most {capacity} of these {len(ids)} matches fit {location}.")
+            return None
+        subject = f"These matches need {needed} court minutes {location}"
+    if needed > available:
+        ids = ', '.join(job[0] for job in jobs)
+        return (f"Matches {ids}. {subject}, but only {available} are available "
+               f"between minutes {left} and {right}.")
 
 
 def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started_ids=()):

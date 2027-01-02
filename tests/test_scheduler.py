@@ -184,3 +184,25 @@ def test_fragmented_court_time_identifies_long_matches_only():
     problem.update(horizon=45, courts=['A', 'B'], closures=[])
     matches[-1]['duration'] = 30
     assert 'at most 2 of these 3 matches fit across all courts' in schedule(problem)['conflicts'][0]
+
+
+def test_flexible_match_does_not_hide_a_deadline_conflict():
+    from scheduler import schedule
+
+    jobs = [dict(id='early', duration=12, players=['x']),
+            dict(id='semi1', duration=30, players=['a'], earliest=40, latest=60),
+            dict(id='semi2', duration=25, players=['b'], earliest=40, latest=60),
+            dict(id='late', duration=15, players=['z'], earliest=160)]
+    problem = dict(matches=jobs, courts=['A'], rest=10, horizon=200)
+    reason, = schedule(problem)['conflicts']
+    assert '55 court minutes' in reason and 'between minutes 40 and 90' in reason
+    assert 'early' not in reason and 'late' not in reason
+    jobs[1]['latest'] = 65
+    assert schedule(problem)['status'] == 'OPTIMAL'
+    problem['courts'].append('B')
+    for job in jobs:
+        job['players'] = ['Sam']
+    reason, = schedule(problem)['conflicts']
+    assert 'Sam needs 65 minutes' in reason and 'only 55' in reason
+    jobs[1]['latest'] = 75
+    assert schedule(problem)['status'] == 'OPTIMAL'
