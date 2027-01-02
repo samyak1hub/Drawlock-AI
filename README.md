@@ -560,3 +560,11 @@ each produced the exact requested edits in any order and a verified draft
 requiring approval. An incomplete second duration triggered clarification
 without a draft. The question asked for both edits again. The score measures
 whether the assistant paused, leaving question quality for manual review.
+
+The [combined clarification replay](live_combined_clarification_retest.json)
+uses the same incomplete request from the first run. Run
+`python eval_live_repairs.py --combined --clarifications-only` to repeat it.
+DrawLock asked only for m2's duration and withheld the draft. The replay
+now checks the exact question for this case. Multiple incomplete edits or
+repeated targets can still require broader clarification. Edit the original
+request to include the missing value before resubmitting.

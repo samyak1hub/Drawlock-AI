@@ -177,3 +177,22 @@ def test_combined_repairs_preserve_each_target_and_its_minutes():
         assert not result.get("result")
     assert repair(message, [second, first])["requires_approval"]
     assert repair(mixed, [first, closure])["requires_approval"]
+
+
+def test_combined_followup_targets_only_the_incomplete_clause():
+    from eval_live_extra import PROBLEM, PUBLISHED
+
+    context = {"problem": PROBLEM, "published_schedule": PUBLISHED}
+    for message, expected in [
+        ("m1 takes 48 minutes and m2 will also take longer.",
+         "What is the new total duration of m2 in minutes?"),
+        ("Court B is closed from minute 84; m1 takes 50 minutes.",
+         "At what minute does court B reopen?"),
+    ]:
+        for decision in ({"action": "clarify", "question": "All details?"},
+                         {"action": "repair", "changes": []}):
+            result = natural_request(message, context=context, model_call=responses(decision))
+            assert result == {"action": "clarify", "question": expected}
+    for message in ("m1 takes longer and m2 takes longer", "m1 takes 48 minutes and m1 takes longer"):
+        fallback = {"action": "clarify", "question": "Please clarify both edits."}
+        assert natural_request(message, context=context, model_call=responses(fallback)) == fallback

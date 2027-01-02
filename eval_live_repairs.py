@@ -70,6 +70,9 @@ def run(path, *, clarifications_only=False, combined=False):
         try:
             row["response"] = agent.invoke({"message": message, "context": context})["response"]
             row["checks"] = check(row["response"], expected)
+            if combined and expected is None:
+                row["checks"]["focused_question"] = (
+                    row["response"].get("question") == "What is the new total duration of m2 in minutes?")
             row["passed"] = all(row["checks"].values())
         except Exception as exc:
             row.update(error=str(exc), passed=False)

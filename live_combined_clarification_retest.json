@@ -1,0 +1,20 @@
+{
+  "passed": 1,
+  "total": 1,
+  "cases": [
+    {
+      "message": "Repair the timetable. m1 takes 48 minutes and m2 will also take longer.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "What is the new total duration of m2 in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true,
+        "focused_question": true
+      },
+      "passed": true
+    }
+  ]
+}

@@ -152,8 +152,7 @@ def _minute_values(message, problem):
     return [int(x) for x in re.findall(r"(?<![\w:+-])(?<!\d\.)\d+(?!\w|[.:]\d)", message)]
 
 
-def _combined_edits_match(message, problem, changes):
-    """Require a separate, unambiguous timing clause for each combined edit."""
+def _edit_evidence(message, problem):
     targets = [("duration", m["id"], _identifier_pattern("match", str(m["id"])))
                for m in problem.get("matches", [])]
     targets += [("closure", c, r"\bcourt\s+(?:id\s+)?#?" + re.escape(str(c)) + r"(?!\w)")
@@ -164,9 +163,18 @@ def _combined_edits_match(message, problem, changes):
         mentioned = [(kind, label) for kind, label, pattern in targets
                      if re.search(pattern, clause, re.I)]
         if len(mentioned) > 1:
-            return False
+            return None
         if mentioned:
-            evidence.append((*mentioned[0], _minute_values(clause, problem)))
+            evidence.append((*mentioned[0], _minute_values(clause, problem), clause))
+    return evidence
+
+
+def _combined_edits_match(message, problem, changes):
+    """Require a separate, unambiguous timing clause for each combined edit."""
+    clauses = _edit_evidence(message, problem)
+    if clauses is None:
+        return False
+    evidence = [(kind, label, times) for kind, label, times, _ in clauses]
     if len(changes) <= 1 and len(evidence) <= 1:
         return True
     if len(evidence) != len(changes):
@@ -190,7 +198,7 @@ def _combined_edits_match(message, problem, changes):
     return True
 
 
-def _clarify(message, problem, fallback):
+def _clarify(message, problem, fallback, *, combined=True):
     """Narrow a follow-up using explicit details only. Never create edits."""
     import re
 
@@ -199,6 +207,15 @@ def _clarify(message, problem, fallback):
 
     if not isinstance(problem, dict):
         return ask(fallback)
+    if combined:
+        clauses = _edit_evidence(message, problem)
+        if clauses and len(clauses) > 1:
+            targets = {(kind, label) for kind, label, _, _ in clauses}
+            missing = [clause for kind, _, times, clause in clauses
+                       if len(times) < (2 if kind == "closure" else 1)]
+            if len(targets) == len(clauses) and len(missing) == 1:
+                return _clarify(missing[0], problem, fallback, combined=False)
+            return ask(fallback)
     courts = [court for court in problem.get("courts", [])
               if re.search(r"\bcourt\s+" + re.escape(str(court)) + r"(?!\w)", message, re.I)]
     numbers = _minute_values(message, problem)
@@ -305,9 +322,9 @@ def natural_request(message, *, context=None, model_call=ollama_json):
         if not isinstance(changes, list):
             raise ValueError("Changes must be a list.")
         if (action == "repair" or changes) and not _combined_edits_match(message, problem, changes):
-            return {"action": "clarify", "question": (
+            return _clarify(message, problem,
                 "Could you give each match duration or court closure separately, "
-                "with its identifier and times in minutes?")}
+                "with its identifier and times in minutes?")
         for change in changes:
             if not isinstance(change, dict):
                 raise ValueError("Invalid change.")
