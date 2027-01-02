@@ -551,3 +551,12 @@ a request for separate instructions. Use one request at a time for multiple
 closures on the same court. This text check depends on recognizable labels
 and clause boundaries. The regression tests inject model decisions to isolate
 the check from Ollama's interpretation.
+
+Run `python eval_live_repairs.py --combined` with local Ollama to write
+`combined_rerun.json`. The [first run](live_combined_initial.json) with
+qwen3:8b on Ollama 0.40.26 passed 4/4 project-authored cases on the same
+two-match fixture. Two durations, a closure plus a duration, and two closures
+each produced the exact requested edits in any order and a verified draft
+requiring approval. An incomplete second duration triggered clarification
+without a draft. The question asked for both edits again. The score measures
+whether the assistant paused, leaving question quality for manual review.

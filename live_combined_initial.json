@@ -1,0 +1,202 @@
+{
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "message": "Repair the published schedule. m1 takes 53 minutes and m2 takes 38 minutes.",
+      "expected": [
+        {
+          "kind": "duration",
+          "id": "m1",
+          "duration": 53
+        },
+        {
+          "kind": "duration",
+          "id": "m2",
+          "duration": 38
+        }
+      ],
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "duration",
+            "id": "m1",
+            "duration": 53
+          },
+          {
+            "kind": "duration",
+            "id": "m2",
+            "duration": 38
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 0,
+              "end": 38
+            },
+            {
+              "id": "m1",
+              "court": "B",
+              "start": 98,
+              "end": 151
+            }
+          ],
+          "makespan": 151,
+          "changed_matches": 2,
+          "best_bound": 753.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the timetable. Court B is closed from minute 95 to minute 153. Set m1 to a total duration of 59 minutes.",
+      "expected": [
+        {
+          "kind": "closure",
+          "court": "B",
+          "start": 95,
+          "end": 153
+        },
+        {
+          "kind": "duration",
+          "id": "m1",
+          "duration": 59
+        }
+      ],
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "B",
+            "start": 95,
+            "end": 153
+          },
+          {
+            "kind": "duration",
+            "id": "m1",
+            "duration": 59
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m2",
+              "court": "A",
+              "start": 0,
+              "end": 30
+            },
+            {
+              "id": "m1",
+              "court": "A",
+              "start": 90,
+              "end": 149
+            }
+          ],
+          "makespan": 149,
+          "changed_matches": 2,
+          "best_bound": 751.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the schedule. Court A is closed from 0 to 42 and court B is closed from 85 to 145.",
+      "expected": [
+        {
+          "kind": "closure",
+          "court": "A",
+          "start": 0,
+          "end": 42
+        },
+        {
+          "kind": "closure",
+          "court": "B",
+          "start": 85,
+          "end": 145
+        }
+      ],
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "A",
+            "start": 0,
+            "end": 42
+          },
+          {
+            "kind": "closure",
+            "court": "B",
+            "start": 85,
+            "end": 145
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "B",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "m2",
+              "court": "A",
+              "start": 100,
+              "end": 130
+            }
+          ],
+          "makespan": 130,
+          "changed_matches": 2,
+          "best_bound": 732.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the timetable. m1 takes 48 minutes and m2 will also take longer.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "Could you give each match duration or court closure separately, with its identifier and times in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    }
+  ]
+}
