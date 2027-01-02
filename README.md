@@ -262,7 +262,7 @@ It installs the pinned dependencies and executes two selections:
 The 183 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 210 tests and requires the excluded resources. UI tests use an isolated
+runs all 211 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
