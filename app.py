@@ -380,6 +380,9 @@ with tabs[0]:
         if pending:
             st.subheader("Draft for review")
             if pending.get('deadline_rows'):
+                if pending['published']:
+                    st.caption('Approval first saves the current schedule locally as “Before deadline change”. '
+                               'Use Open snapshot to recover it.')
                 st.warning('Approval will extend the following start deadlines and apply the draft.')
                 st.dataframe(pd.DataFrame(pending['deadline_rows']), hide_index=True, width='stretch')
             if pending.get('next_round'):
@@ -422,6 +425,14 @@ with tabs[0]:
                     clear_proposal()
                     st.error("The draft no longer passes verification.")
                 else:
+                    if pending.get('deadline_rows') and pending['published']:
+                        try:
+                            save_snapshot('Before deadline change', st.session_state.problem,
+                                          st.session_state.published, st.session_state.started,
+                                          result_entry=recorded_entry())
+                        except (ValueError, OSError, sqlite3.Error) as exc:
+                            st.error(f'Could not save the previous schedule. Approval was not applied: {exc}')
+                            st.stop()
                     if transition:
                         try:
                             save_snapshot('Completed round before advancement', st.session_state.problem,

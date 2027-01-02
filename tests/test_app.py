@@ -1098,7 +1098,8 @@ def test_started_match_closure_explains_overlap_without_replacing_schedule():
     assert app.session_state['problem'] == problem
 
 
-def test_deadline_preview_requires_separate_approval():
+def test_deadline_preview_requires_separate_approval(monkeypatch):
+    import event_store
     from event_store import save_snapshot
     from scheduler import schedule
 
@@ -1125,8 +1126,31 @@ def test_deadline_preview_requires_separate_approval():
     assert not app.exception and app.session_state['published'] == published
     assert app.session_state['problem'] == problem
     assert app.session_state['pending']['problem']['matches'][1]['latest'] == 50
+    assert len(event_store.list_snapshots()) == 1
+
+    def storage_failure(*args, **kwargs):
+        raise OSError('storage full')
+
+    with monkeypatch.context() as patch:
+        patch.setattr(event_store, 'save_snapshot', storage_failure)
+        button(app, 'Approve revised deadlines and schedule').click().run()
+        assert any('Approval was not applied' in e.value for e in app.error)
+        assert app.session_state['published'] == published
+        assert app.session_state['problem'] == problem
+        assert app.session_state['pending']['deadline_rows']
+
     button(app, 'Approve revised deadlines and schedule').click().run()
     assert not app.exception
     assert app.session_state['problem']['matches'][1]['latest'] == 50
     assert app.session_state['problem']['closures'][0]['end'] == 20
     assert app.session_state['published'][1]['start'] == 50
+
+    snapshots = event_store.list_snapshots()
+    assert len(snapshots) == 2 and snapshots[0]['name'] == 'Before deadline change'
+    saved = event_store.load_snapshot(snapshots[0]['id'])
+    assert saved['problem'] == problem and saved['published'] == published
+    picker = next(x for x in app.selectbox if any('Before deadline change' in o for o in x.options))
+    picker.select(next(o for o in picker.options if 'Before deadline change' in o))
+    button(app, 'Open snapshot').click().run()
+    assert not app.exception and app.session_state['problem'] == problem
+    assert app.session_state['published'] == published and app.session_state['pending'] is None

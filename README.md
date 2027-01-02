@@ -665,3 +665,11 @@ verified deadline options. The benchmark applied each option to a separate
 copy and solved it again successfully. This demonstrates a feasible alternative
 for those fixtures, without identifying a unique cause or establishing that
 the revised times would be acceptable at a venue.
+
+When a revised deadline draft replaces a published timetable, approval
+first saves **Before deadline change** in local snapshot storage. If saving
+fails, the current schedule and pending draft remain available for retry.
+Previewing and discarding create no snapshots. To recover the earlier event,
+select the snapshot by timestamp and choose **Open snapshot**. This restores
+the entire saved event, including its previous started flags. Save subsequent
+progress before restoring. Download the snapshots ZIP for an external copy.
