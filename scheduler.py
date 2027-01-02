@@ -19,6 +19,7 @@ def _direct_conflicts(problem, published, started_ids, closures_by_court):
     """Report only contradictions implied directly by the supplied bounds."""
     reasons = []
     groups = {}
+    blocked = {}
     for match in problem['matches']:
         key = match['id']
         duration = match['duration']
@@ -73,6 +74,7 @@ def _direct_conflicts(problem, published, started_ids, closures_by_court):
             if len(problem['courts']) == 1:
                 locked = problem['courts'][0]
             if locked is not None:
+                blocked[key] = closures_by_court[locked]
                 resources.append(('court', locked))
             if len(problem['courts']) > 1:
                 resources.append(('all', None))
@@ -80,7 +82,57 @@ def _direct_conflicts(problem, published, started_ids, closures_by_court):
                 groups.setdefault(resource, []).append((key, ready, latest + duration, duration))
     if not reasons:
         reasons.extend(_capacity_conflicts(groups, closures_by_court, problem['rest']))
+    if not reasons:
+        reason = _shared_order_conflict(groups, blocked, problem['rest'])
+        if reason:
+            reasons.append(reason)
     return reasons
+
+
+def _shared_order_conflict(groups, blocked, rest):
+    """Every pair in a clique shares a player, possibly different for each pair."""
+    neighbors = {}
+    by_id = {}
+    for (kind, label), jobs in groups.items():
+        if kind != 'player':
+            continue
+        if 2 <= len(jobs) <= 12 and any(blocked.get(j[0]) for j in jobs):
+            if not _player_order_exists(jobs, rest, blocked):
+                ids = ', '.join(j[0] for j in jobs)
+                return (f"Player {label} cannot fit matches {ids} around court closures "
+                        f"within their start windows with {rest} minutes of rest.")
+        if len(jobs) > 32:
+            return None
+        for job in jobs:
+            by_id[job[0]] = job
+            neighbors.setdefault(job[0], set())
+        for a, b in combinations(jobs, 2):
+            neighbors[a[0]].add(b[0])
+            neighbors[b[0]].add(a[0])
+    # Bound the additional diagnostic work on large draws.
+    if len(by_id) > 32:
+        return None
+    seen = set()
+    for a, b in combinations(by_id, 2):
+        if b not in neighbors[a]:
+            continue
+        clique = [a, b]
+        for c in sorted(neighbors[a] & neighbors[b]):
+            if all(c in neighbors[x] for x in clique):
+                clique.append(c)
+                if len(clique) == 12:
+                    break
+        key = frozenset(clique)
+        if len(key) < 3 or key in seen:
+            continue
+        seen.add(key)
+        if not _player_order_exists([by_id[x] for x in clique], rest, blocked):
+            return (f"Every pair of matches in {', '.join(clique)} shares a player. "
+                    f"No order fits their start windows and assigned court availability "
+                    f"with {rest} minutes of rest.")
+        if len(seen) >= 64:
+            break
+    return None
 
 
 def _open_lengths(left, right, closures):
@@ -119,19 +171,22 @@ def _capacity_conflicts(groups, closures_by_court, rest):
             yield reason
 
 
-def _player_order_exists(jobs, rest):
-    """Keep the earliest reachable finish for each subset of one player's matches."""
+def _player_order_exists(jobs, rest, blocked=None):
+    """Keep the earliest reachable finish for each subset of mutually conflicting matches."""
     # An earlier finish never reduces the options for the next match.
     finish = {0: -rest}
     full = (1 << len(jobs)) - 1
     for mask in range(full):
         if mask not in finish:
             continue
-        for index, (_, ready, deadline, duration) in enumerate(jobs):
+        for index, (key, ready, deadline, duration) in enumerate(jobs):
             bit = 1 << index
             if mask & bit:
                 continue
-            end = max(ready, finish[mask] + rest) + duration
+            start = max(ready, finish[mask] + rest)
+            if blocked:
+                start = _first_open_start(start, duration, blocked.get(key, ()))
+            end = start + duration
             if end <= deadline:
                 target = mask | bit
                 finish[target] = min(end, finish.get(target, end))

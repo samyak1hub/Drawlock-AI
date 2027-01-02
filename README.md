@@ -623,3 +623,22 @@ per match. Seed 55 guided development. Seed 87 used the same distribution.
 Each yielded 39 infeasible cases with explanations and 561 feasible cases
 without warnings. This measures explanation coverage against solver status.
 It does not establish coverage for real tournaments or mixed constraints.
+
+### Doubles scheduling diagnostics
+
+Run `python eval_doubles_conflicts.py` to reproduce the
+[900 simulated draws](doubles_conflict_results.json). Each draw uses six
+four-player matches sampled from 24 players, two courts, a closure on A,
+optional court assignments, start windows and 30 minutes of rest.
+
+On seeds 101 and 202, explanations rose from 152/346 infeasible draws
+(before this change, scheduler at 27cc773) to 252/346. The additional
+seed 303 yielded 119/158. No warnings appeared on the 396 feasible draws.
+The benchmark counts specific explanations against solver status. It does
+not assess explanation wording or represent a live venue trial.
+
+The order check now accounts for closures on assigned courts. It also
+looks for groups where every pair of matches shares a player, even if
+different players create each conflict. For draws up to 32 matches it
+tries up to 64 such groups of at most 12 matches each. This bounded search
+can miss interacting restrictions. The solver remains authoritative.

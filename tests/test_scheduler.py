@@ -221,3 +221,29 @@ def test_player_order_conflict_even_when_total_time_fits():
     assert 'A1 (28–37)' in reason and 'A2 (9–45)' in reason
     matches[0]['latest'] = 38
     assert schedule(problem)['status'] == 'OPTIMAL'
+
+
+def test_doubles_pairwise_rest_without_one_common_player():
+    from scheduler import schedule
+
+    matches = [dict(id=str(i), duration=20, players=list(team))
+               for i, team in enumerate(['ABCD', 'AEFG', 'BEHI'])]
+    problem = dict(courts=['A', 'B'], matches=matches, horizon=79, rest=10)
+    assert 'Every pair' in schedule(problem)['conflicts'][0]
+    problem['horizon'] = 80
+    assert schedule(problem)['status'] == 'OPTIMAL'
+    problem['horizon'] = 79
+    matches[2]['players'] = list('BJHI')
+    assert schedule(problem)['status'] == 'OPTIMAL'
+
+
+def test_rest_order_accounts_for_assigned_court_closure():
+    from scheduler import schedule
+
+    matches = [dict(id=str(i), players=['Lee'], duration=25, fixed_court=c)
+               for i, c in enumerate(['A', 'B'])]
+    problem = dict(courts=['A', 'B'], matches=matches, horizon=80, rest=20,
+                   closures=[dict(court=c, start=0, end=11) for c in ['A', 'B']])
+    assert 'Lee cannot fit' in schedule(problem)['conflicts'][0]
+    problem['closures'][0]['end'] = 10
+    assert schedule(problem)['status'] == 'OPTIMAL'

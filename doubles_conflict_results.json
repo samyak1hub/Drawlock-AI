@@ -1,0 +1,29 @@
+[
+  {
+    "seed": 101,
+    "total": 300,
+    "feasible": 136,
+    "false_warnings": 0,
+    "explained": 117,
+    "unexplained": 47,
+    "unknown": 0
+  },
+  {
+    "seed": 202,
+    "total": 300,
+    "feasible": 118,
+    "false_warnings": 0,
+    "explained": 135,
+    "unexplained": 47,
+    "unknown": 0
+  },
+  {
+    "seed": 303,
+    "total": 300,
+    "feasible": 142,
+    "false_warnings": 0,
+    "explained": 119,
+    "unexplained": 39,
+    "unknown": 0
+  }
+]
