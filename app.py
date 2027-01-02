@@ -98,6 +98,21 @@ def restore_result_entry(state):
                                             'problem':deepcopy(state['problem']), 'published':deepcopy(state['published'])}
 
 
+def replace_setup(updated):
+    """Validate and archive before changing the active event."""
+    schedule(updated, time_limit_seconds=1)
+    current = st.session_state
+    if current.published:
+        save_snapshot("Before setup change", current.problem, current.published,
+                      current.started, result_entry=recorded_entry())
+    current.problem = updated
+    current.published = []
+    current.started = []
+    clear_proposal()
+    invalidate_forecast()
+    st.rerun()
+
+
 def restore_event(restored):
     """Preserve a different approved event before replacing session state."""
     current = st.session_state
@@ -298,6 +313,9 @@ with tabs[0]:
                  "earliest": m.get("earliest", 0), "fixed_court": m.get("fixed_court", "")} for m in problem["matches"]]
         edited = st.data_editor(pd.DataFrame(rows), num_rows="dynamic", hide_index=True, width="stretch",
                                 column_config={"id": "Match ID", "players": "Players, comma-separated", "duration": "Duration (min)", "earliest": "Earliest start", "fixed_court": "Fixed court (optional)"})
+        if st.session_state.published:
+            st.caption('Changing the setup saves “Before setup change” locally and clears the '
+                       'approved schedule. Generate a new schedule after saving.')
         saved = st.form_submit_button("Save setup")
     if saved:
         try:
@@ -305,16 +323,14 @@ with tabs[0]:
                 raise ValueError("Cannot replace the setup while matches are marked started.")
             from setup_entry import updated_problem
             updated = updated_problem(problem, edited.to_dict('records'), courts, rest, horizon)
-            # The scheduler validates the full input before state is changed.
-            schedule(updated, time_limit_seconds=1)
-            st.session_state.problem = updated
-            st.session_state.published = []
-            clear_proposal()
-            st.session_state.started = []
-            invalidate_forecast()
-            st.success("Setup saved. Generate a new schedule.")
-            st.rerun()
-        except (ValueError, TypeError, KeyError, OverflowError) as exc:
+            original = updated_problem(problem, rows, ", ".join(problem["courts"]),
+                                       problem["rest"], problem["horizon"])
+            if updated == original:
+                st.info("Setup unchanged. The current schedule and draft are preserved.")
+            else:
+                replace_setup(updated)
+
+        except (ValueError, TypeError, KeyError, OverflowError, RuntimeError, OSError, sqlite3.Error) as exc:
             st.error(f"Could not save setup: {exc}")
     st.divider()
     a, b = st.columns([1, 2])

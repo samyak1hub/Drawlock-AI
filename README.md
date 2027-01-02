@@ -686,3 +686,10 @@ the incoming one. This includes changes to started flags and valid saved
 result-table entries. If the backup fails, the restore stops before replacing
 the active event. Unpublished setups and pending drafts are outside this
 backup. Download any setup or timing data you need before switching events.
+
+**Save setup** keeps the schedule and draft when the form is unchanged.
+Changing an approved setup saves **Before setup change** locally before
+clearing the timetable and draft. If storage fails, the active setup and
+schedule remain in place. Use **Open snapshot** to recover the previous
+approved event. Setup replacement stays blocked while any match is marked
+started. A saved setup still needs a new schedule and approval.

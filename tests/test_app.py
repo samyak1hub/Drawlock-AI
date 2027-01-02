@@ -1195,3 +1195,27 @@ def test_restore_preserves_newer_started_flags_and_handles_backup_failure():
     assert backup['name'] == 'Before event restore'
     assert event_store.load_snapshot(backup['id'])['started'] == ['Q1']
     assert event_store.load_snapshot(original['id'])['started'] == []
+
+
+def test_setup_change_archives_only_after_successful_save():
+    import event_store
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Generate schedule').click().run()
+    button(app, 'Approve draft').click().run()
+    original = app.session_state['problem']
+    published = app.session_state['published']
+    button(app, 'Save setup').click().run()
+    assert app.session_state['published'] == published and not event_store.list_snapshots()
+    rest = next(w for w in app.number_input if w.label == 'Minimum rest (minutes)')
+    rest.set_value(original['rest'] + 5)
+    with patch('event_store.save_snapshot', side_effect=OSError('disk full')):
+        button(app, 'Save setup').click().run()
+        assert any('disk full' in e.value for e in app.error)
+        assert app.session_state['published'] == published and app.session_state['problem'] == original
+    button(app, 'Save setup').click().run()
+    assert not app.exception and app.session_state['published'] == []
+    assert app.session_state['problem']['rest'] == original['rest'] + 5
+    saved, = event_store.list_snapshots()
+    assert saved['name'] == 'Before setup change'
+    button(app, 'Open snapshot').click().run()
+    assert app.session_state['published'] == published and app.session_state['problem'] == original
