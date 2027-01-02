@@ -18,6 +18,7 @@ def _first_open_start(start, duration, closures):
 def _direct_conflicts(problem, published, started_ids, closures_by_court):
     """Report only contradictions implied directly by the supplied bounds."""
     reasons = []
+    groups = {}
     for match in problem['matches']:
         key = match['id']
         duration = match['duration']
@@ -66,7 +67,46 @@ def _direct_conflicts(problem, published, started_ids, closures_by_court):
         if end > problem['horizon']:
             reasons.append(f"Match {key} cannot finish before minute {end}. "
                            f"The event ends at minute {problem['horizon']}.")
+        if ready <= latest:
+            resources = [('player', player) for player in match['players']]
+            locked = published[key]['court'] if key in started_ids else match.get('fixed_court')
+            if len(problem['courts']) == 1:
+                locked = problem['courts'][0]
+            if locked is not None:
+                resources.append(('court', locked))
+            if len(problem['courts']) > 1:
+                resources.append(('all', None))
+            for resource in resources:
+                groups.setdefault(resource, []).append((key, ready, latest + duration, duration))
+    if not reasons:
+        reasons.extend(_capacity_conflicts(groups, closures_by_court, problem['rest']))
     return reasons
+
+
+def _capacity_conflicts(groups, closures_by_court, rest):
+    """Compare mandatory work with an upper bound on available minutes."""
+    for (kind, label), jobs in groups.items():
+        if len(jobs) < 2:
+            continue
+        left = min(job[1] for job in jobs)
+        right = max(job[2] for job in jobs)
+        needed = sum(job[3] for job in jobs)
+        if kind == 'player':
+            needed += rest * (len(jobs) - 1)
+            available = right - left
+            subject = f"Player {label} needs {needed} minutes including required rest"
+        else:
+            courts = [label] if kind == 'court' else closures_by_court
+            blocked = sum(max(0, min(end, right) - max(start, left))
+                          for court in courts for start, end in closures_by_court[court])
+            available = len(courts) * (right - left) - blocked
+            location = f"on court {label}" if kind == 'court' else "across all courts"
+            subject = f"These matches need {needed} court minutes {location}"
+        if needed > available:
+            ids = ', '.join(job[0] for job in jobs)
+            yield (f"Matches {ids}. {subject}, but only {available} are available "
+                   f"between minutes {left} and {right}.")
+
 
 
 def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started_ids=()):

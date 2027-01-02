@@ -142,3 +142,25 @@ def test_prior_rest_and_closures_explain_tight_windows():
     assert 'any court' in schedule(problem)['conflicts'][0]
     problem['closures'][1]['end'] = 60
     assert schedule(problem)['matches'][0]['start'] == 60
+
+
+def test_collective_capacity_includes_rest_and_merged_closures():
+    from scheduler import schedule
+
+    matches = [dict(id=f'M{i}', duration=20, players=['Sam']) for i in range(3)]
+    problem = dict(matches=matches, courts=['A', 'B'], horizon=79, rest=10)
+    assert 'Sam needs 80 minutes' in schedule(problem)['conflicts'][0]
+    problem['horizon'] = 80
+    assert schedule(problem)['status'] == 'OPTIMAL'
+    for i, match in enumerate(matches):
+        match.update(players=[str(i)], fixed_court='A')
+    problem['closures'] = [dict(court='A', start=0, end=15), dict(court='A', start=10, end=21)]
+    assert 'only 59' in schedule(problem)['conflicts'][0]
+    problem['closures'][1]['end'] = 20
+    assert schedule(problem)['status'] == 'OPTIMAL'
+    for match in matches:
+        del match['fixed_court']
+    problem['horizon'] = 39
+    assert 'across all courts, but only 58' in schedule(problem)['conflicts'][0]
+    problem['horizon'] = 40
+    assert schedule(problem)['status'] == 'OPTIMAL'
