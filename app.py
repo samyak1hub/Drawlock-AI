@@ -105,6 +105,20 @@ def show_schedule(matches):
         st.caption("No approved schedule yet.")
 
 
+
+def show_trial_report(report, download_label='Download trial report JSON', filename='drawlock-trial-report.json'):
+    st.caption('Comparison source: ' + report.get('reference_source', 'current approved event'))
+    t1,t2,t3 = st.columns(3)
+    t1.metric('Observed late starts', report['late_starts'])
+    t2.metric('Total lateness', f"{report['total_late_minutes']} min")
+    t3.metric('Observed constraint violations', len(report['violations']))
+    st.dataframe(pd.DataFrame(report['details']), hide_index=True, width='stretch')
+    if report['violations']:
+        st.json(report['violations'])
+    st.caption(report['note'])
+    st.download_button(download_label, json.dumps(report, indent=2), file_name=filename, mime='application/json')
+
+
 initialize()
 assets = Path(__file__).with_name("assets")
 problem = st.session_state.problem
@@ -469,6 +483,7 @@ with tabs[2]:
                 from timing_entry import timing_csv
                 observed = timing_csv(entered_timings.to_dict('records'), reference)
             except (ValueError, KeyError, TypeError) as exc:
+                st.session_state.pop('recorded_timing_report', None)
                 st.error(f'Check timing entries: {exc}')
             else:
                 st.caption(f"Recorded {observed['completed']} of {observed['total']} complete match timings. Blank times are retained in partial CSVs; evaluation requires every match to be complete.")
@@ -482,11 +497,29 @@ with tabs[2]:
                 else:
                     st.download_button('Download resumable timing log JSON', log_backup,
                                        file_name='drawlock-timing-log.json', mime='application/json')
+                cached = st.session_state.get('recorded_timing_report')
+                if cached and (cached['editor_key'] != recording['editor_key'] or cached['event'] != reference or cached['rows'] != observed['rows']):
+                    st.session_state.pop('recorded_timing_report', None)
+                if st.button('Evaluate recorded timings', disabled=observed['completed'] != observed['total']):
+                    try:
+                        from evaluate_trial import evaluate
+                        report = evaluate(reference, observed['rows'])
+                        report['reference_source'] = 'frozen recording reference'
+                        st.session_state.recorded_timing_report = {'editor_key':recording['editor_key'],
+                            'event':deepcopy(reference), 'rows':deepcopy(observed['rows']), 'report':report}
+                    except (ValueError, KeyError, TypeError) as exc:
+                        st.session_state.pop('recorded_timing_report', None)
+                        st.error(f'Could not evaluate recorded timings: {exc}')
+                cached = st.session_state.get('recorded_timing_report')
+                if cached:
+                    show_trial_report(cached['report'], 'Download recorded timing report JSON',
+                                      'drawlock-recorded-timing-report.json')
             st.download_button('Download timing reference JSON', json.dumps(reference),
                                file_name='drawlock-timing-reference.json', mime='application/json')
-            st.caption('Evaluate the completed CSV against this timing reference in the comparison panel below. Download both files before discarding the session log.')
+            st.caption('Evaluate completed entries here, or upload the CSV and reference in the comparison panel below. Download progress before discarding the session log.')
             if st.button('Discard session timing log'):
                 st.session_state.pop('timing_log', None)
+                st.session_state.pop('recorded_timing_report', None)
                 st.rerun()
     with st.expander("Compare an actual timing log with this event"):
         st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
@@ -531,17 +564,7 @@ with tabs[2]:
             and trial['event']['published'] == st.session_state.published
             and trial['event']['started'] == st.session_state.started))):
             report = trial['report']
-            st.caption("Comparison source: " + report.get('reference_source', 'current approved event'))
-            t1,t2,t3 = st.columns(3)
-            t1.metric('Observed late starts', report['late_starts'])
-            t2.metric('Total lateness', f"{report['total_late_minutes']} min")
-            t3.metric('Observed constraint violations', len(report['violations']))
-            st.dataframe(pd.DataFrame(report['details']), hide_index=True, width='stretch')
-            if report['violations']:
-                st.json(report['violations'])
-            st.caption(report['note'])
-            st.download_button('Download trial report JSON', json.dumps(report, indent=2),
-                               file_name='drawlock-trial-report.json', mime='application/json')
+            show_trial_report(report)
     st.divider()
     st.subheader("Forecast a tournament draw")
     mode = st.radio("Draw type", ["Semifinal feeders", "Known participants"], horizontal=True)

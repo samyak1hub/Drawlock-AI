@@ -1,7 +1,7 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 195 tests, and the current GitHub workflow
+The latest full local suite passed 197 tests, and the current GitHub workflow
 runs 132 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 
@@ -71,3 +71,7 @@ This timing log is separate from saved event snapshots.
 Download the resumable timing-log JSON to continue partial observation entry
 after closing the browser. Resume it through its dedicated uploader; the
 embedded frozen reference stays separate from the active tournament setup.
+
+When all session timing rows are complete, Evaluate recorded timings produces
+a report directly against that log's frozen reference. Download the report and
+retain the raw observations and reference for independent review.

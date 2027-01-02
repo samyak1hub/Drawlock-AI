@@ -954,3 +954,69 @@ def test_bad_timing_log_import_preserves_current_event():
     assert app.session_state['published']==approved
     assert 'timing_log' not in app.session_state
     assert any('Could not resume timing log' in x.value for x in app.error)
+
+
+def test_recorded_timings_evaluate_frozen_reference_and_invalidate_after_edits():
+    from copy import deepcopy
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=deepcopy(app.session_state['published'])
+    shift=0
+    editor=st.data_editor
+    def observed(data,**kwargs):
+        if 'actual_start' in data:
+            data=data.copy();slots={m['id']:m for m in original}
+            data['actual_start']=[slots[key]['start']+shift for key in data['id']]
+            data['actual_end']=[slots[key]['end']+shift for key in data['id']]
+            return data
+        return editor(data,**kwargs)
+    with patch('streamlit.data_editor',side_effect=observed):
+        button(app,'Start timing log from approved schedule').click().run()
+        button(app,'Evaluate recorded timings').click().run()
+        report=app.session_state['recorded_timing_report']['report']
+        assert report['late_starts']==0
+        assert report['reference_event']['published']==original
+        next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+        next(x for x in app.number_input if x.label=='Updated match duration (minutes)').set_value(45)
+        button(app,'Propose manual repair').click().run()
+        button(app,'Approve draft').click().run()
+        assert app.session_state['published']!=original
+        assert app.session_state['recorded_timing_report']['report']==report
+        assert any(x.label=='Download recorded timing report JSON' for x in app.get('download_button'))
+        shift=5
+        app.run()
+        assert 'recorded_timing_report' not in app.session_state
+        assert not any(x.label=='Download recorded timing report JSON' for x in app.get('download_button'))
+        button(app,'Evaluate recorded timings').click().run()
+        revised=app.session_state['recorded_timing_report']['report']
+        assert revised['late_starts']==len(original)
+        assert revised['total_late_minutes']==5*len(original)
+    assert not app.exception
+
+
+def test_incomplete_recording_cannot_evaluate_and_discard_clears_report():
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    slots={m['id']:m for m in app.session_state['published']}
+    button(app,'Start timing log from approved schedule').click().run()
+    assert button(app,'Evaluate recorded timings').disabled
+    editor=st.data_editor
+    def complete(data,**kwargs):
+        if 'actual_start' in data:
+            data=data.copy()
+            data['actual_start']=[slots[key]['start'] for key in data['id']]
+            data['actual_end']=[slots[key]['end'] for key in data['id']]
+            return data
+        return editor(data,**kwargs)
+    with patch('streamlit.data_editor',side_effect=complete):
+        app.run()
+        button(app,'Evaluate recorded timings').click().run()
+        assert app.session_state['recorded_timing_report']
+        button(app,'Discard session timing log').click().run()
+    assert not app.exception
+    assert 'recorded_timing_report' not in app.session_state
+    assert 'timing_log' not in app.session_state
