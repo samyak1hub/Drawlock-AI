@@ -38,4 +38,4 @@ def timing_csv(rows, event):
     writer = csv.DictWriter(output,fieldnames=['id','court','actual_start','actual_end'])
     writer.writeheader()
     writer.writerows(normalized)
-    return dict(csv=output.getvalue(), completed=completed, total=len(expected))
+    return dict(csv=output.getvalue(), completed=completed, total=len(expected), rows=normalized)

@@ -909,3 +909,48 @@ def test_timing_log_blank_and_invalid_entries_and_discard():
     button(app,'Start timing log from approved schedule').click().run()
     assert app.session_state['timing_log']['editor_key']!=first_key
     assert any('Recorded 0 of' in x.value for x in app.caption)
+
+
+def test_partial_timing_log_resumes_in_fresh_session_without_replacing_event():
+    from copy import deepcopy
+    from io import BytesIO
+    import json
+    import streamlit as st
+    from timing_log_backup import encode_timing_log
+    example=json.loads(Path(APP).with_name('example_finals_input.json').read_text())
+    reference=dict(version=1,problem=example['problem'],published=example['published'],started=[])
+    rows=[dict(id=m['id'],court=m['court'],actual_start=m['start'] if i==0 else None,
+               actual_end=m['end'] if i==0 else None) for i,m in enumerate(reference['published'])]
+    upload=BytesIO(encode_timing_log(reference,rows))
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    original=deepcopy(app.session_state['problem'])
+    uploader=st.file_uploader
+    def supplied(label,*args,**kwargs):
+        return upload if label=='Resume timing log JSON' else uploader(label,*args,**kwargs)
+    with patch('streamlit.file_uploader',side_effect=supplied):
+        app.run()
+        button(app,'Resume uploaded timing log').click().run()
+    assert not app.exception
+    assert app.session_state['problem']==original and app.session_state['published']==[]
+    assert app.session_state['timing_log']['event']==reference
+    assert any('Recorded 1 of 4' in x.value for x in app.caption)
+    assert any(x.label=='Download resumable timing log JSON' for x in app.get('download_button'))
+
+
+def test_bad_timing_log_import_preserves_current_event():
+    from io import BytesIO
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    approved=list(app.session_state['published'])
+    uploader=st.file_uploader
+    def supplied(label,*args,**kwargs):
+        return BytesIO(b'{') if label=='Resume timing log JSON' else uploader(label,*args,**kwargs)
+    with patch('streamlit.file_uploader',side_effect=supplied):
+        app.run()
+        button(app,'Resume uploaded timing log').click().run()
+    assert not app.exception
+    assert app.session_state['published']==approved
+    assert 'timing_log' not in app.session_state
+    assert any('Could not resume timing log' in x.value for x in app.error)

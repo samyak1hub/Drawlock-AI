@@ -432,6 +432,18 @@ with tabs[2]:
                            file_name='scheduling-replay.json', mime='application/json')
     with st.expander('Record actual match timings'):
         st.caption('Freeze the approved schedule before play. Enter observed whole minutes since the agreed event start. Entries stay in this session; download progress before closing it.')
+        timing_upload = st.file_uploader('Resume timing log JSON', type=['json'])
+        if timing_upload is not None:
+            st.caption('Resuming loads only the timing log. Download and discard an existing session log before replacing it.')
+            if st.button('Resume uploaded timing log', disabled=bool(st.session_state.get('timing_log'))) and not st.session_state.get('timing_log'):
+                try:
+                    from timing_log_backup import parse_timing_log
+                    resumed = parse_timing_log(timing_upload.getvalue())
+                    serial = st.session_state.get('timing_log_serial', 0) + 1
+                    st.session_state.timing_log_serial = serial
+                    st.session_state.timing_log = dict(resumed, editor_key=f'observed_timing_{serial}')
+                except (ValueError, KeyError, TypeError) as exc:
+                    st.error(f'Could not resume timing log: {exc}')
         if st.button('Start timing log from approved schedule', disabled=not st.session_state.published or bool(st.session_state.get('timing_log'))):
             try:
                 frozen = parse_backup(json.dumps({'version':1, 'problem':st.session_state.problem,
@@ -445,9 +457,9 @@ with tabs[2]:
         if recording:
             reference = recording['event']
             if reference['problem'] != st.session_state.problem or reference['published'] != st.session_state.published:
-                st.info('The active event changed. This timing log keeps its original frozen reference.')
-            timing_rows = [{'id':slot['id'], 'court':slot['court'], 'actual_start':None, 'actual_end':None}
-                           for slot in reference['published']]
+                st.info('The active event differs from this timing log. This log keeps its original frozen reference.')
+            timing_rows = recording.get('rows') or [{'id':slot['id'], 'court':slot['court'], 'actual_start':None, 'actual_end':None}
+                                                   for slot in reference['published']]
             entered_timings = st.data_editor(pd.DataFrame(timing_rows), hide_index=True, width='stretch',
                 disabled=['id'], key=recording['editor_key'],
                 column_config={'court':st.column_config.SelectboxColumn('Actual court', options=reference['problem']['courts'], required=True),
@@ -462,6 +474,14 @@ with tabs[2]:
                 st.caption(f"Recorded {observed['completed']} of {observed['total']} complete match timings. Blank times are retained in partial CSVs; evaluation requires every match to be complete.")
                 st.download_button('Download recorded timings CSV', observed['csv'],
                                    file_name='drawlock-actual-timings.csv', mime='text/csv')
+                try:
+                    from timing_log_backup import encode_timing_log
+                    log_backup = encode_timing_log(reference, observed['rows'])
+                except (ValueError, KeyError, TypeError) as exc:
+                    st.warning(f'Timing log backup unavailable: {exc}')
+                else:
+                    st.download_button('Download resumable timing log JSON', log_backup,
+                                       file_name='drawlock-timing-log.json', mime='application/json')
             st.download_button('Download timing reference JSON', json.dumps(reference),
                                file_name='drawlock-timing-reference.json', mime='application/json')
             st.caption('Evaluate the completed CSV against this timing reference in the comparison panel below. Download both files before discarding the session log.')

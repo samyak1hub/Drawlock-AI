@@ -13,7 +13,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Evidence
 
-- Latest full suite ran 190 tests successfully.
+- Latest full suite ran 195 tests successfully.
 - The fixed-decision agent matrix passed 40/40 cases. It does not measure model interpretation.
 - Rulebook page retrieval found the annotated page first in 33/40 development queries and within three results in 37/40. A later set of 20 questions scored 15/20 first and 19/20 within three. Focused model excerpts included the annotated answer phrase for 16/20. Both sets use the same rulebook and project author.
 - The latest four-case live Ollama smoke test passed 4/4 after focused rule evidence shortened the model prompt. The scoring quote was verified against page 5. Four further live cases found an invented closure and an unrelated service-height citation. Both now pass after deterministic input checks and retrieval adjustment. The small set remains development-guided.
@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 129 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 190 tests.
+A GitHub Actions workflow now defines the 132 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 195 tests.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -93,3 +93,5 @@ A local-only Ollama launcher now locates an existing executable and model direct
 After restarting the existing local Ollama service, readiness passed 25/25 and a fresh repeat of the original four live smoke prompts passed 4/4. The new live_resume_results.json preserves every response/check, completion timestamp and server version; earlier reports remain unchanged. Its rule response also passed the new display validator. This repeats development prompts and is not independent evidence.
 
 Actual timing entry now supports a frozen approved reference, editable observed courts and blank start/end fields, partial CSV export and reference JSON download. Repair approval preserves the recording reference. Invalid minute values are rejected, while valid observations that reveal rest violations remain recordable. Logs are session-only and need separate downloads; no real venue observations have been collected.
+
+Partial observation logs now have a versioned resumable JSON export and import. It validates the embedded approved event, exact row schema, match coverage, courts and minute values before loading into a fresh editor. Imports leave the active tournament unchanged; existing session logs must be discarded explicitly before replacement. Limits are 5 MB overall and 2 MB for the reference. This remains operator-downloaded storage, separate from event snapshots.
