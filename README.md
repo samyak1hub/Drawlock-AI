@@ -651,8 +651,12 @@ deadlines. It minimizes total minutes of extension while preserving fixed
 starts, running matches, rest, court restrictions and the event end.
 A time-limited solution may be suboptimal. The verifier checks the revised
 problem before the app displays an option. The original request stays
-infeasible with no draft. Organizers must decide whether deadlines can
-change and submit the revised setup themselves.
+infeasible with no draft. In the schedule panel, compare the original and proposed deadlines.
+Choose **Preview revised schedule** to solve and verify a new draft with
+the requested changes and later deadlines. **Dismiss deadline option** or
+**Discard draft** keeps the existing timetable. Only **Approve revised
+deadlines and schedule** applies the changes. Replacing the event or changing
+which matches have started clears the suggestion.
 
 The current doubles benchmark produces [deadline results](deadline_results.json).
 The earlier report records direct explanations only. In 900 synthetic draws,

@@ -18,11 +18,44 @@ st.set_page_config(page_title="DrawLock AI", page_icon="🏸", layout="wide")
 EXAMPLE = Path(__file__).with_name("example_schedule.json")
 
 
+def clear_proposal():
+    st.session_state.pending = None
+    st.session_state.pop('deadline_preview', None)
+
+
+def review_deadlines():
+    option = st.session_state.get('deadline_preview')
+    if not option:
+        return
+    if (st.session_state.pending or option['baseline'] != st.session_state.problem
+            or option['published'] != st.session_state.published
+            or option['started'] != st.session_state.started):
+        st.session_state.pop('deadline_preview', None)
+        return
+    st.subheader('Later start deadlines')
+    st.caption('The original request is infeasible. Previewing keeps the current schedule in place.')
+    st.dataframe(pd.DataFrame(option['rows']), hide_index=True, width='stretch')
+    if st.button('Dismiss deadline option'):
+        clear_proposal()
+        st.rerun()
+    if st.button('Preview revised schedule'):
+        clear_proposal()
+        try:
+            revised = option['problem']
+            result = schedule(revised, published_schedule=option['published'], started_ids=option['started'])
+            propose(revised, result)
+            if st.session_state.pending:
+                st.session_state.pending['deadline_rows'] = option['rows']
+                st.rerun()
+        except (ValueError, RuntimeError) as exc:
+            st.error(str(exc))
+
+
 def initialize():
     if "problem" not in st.session_state:
         st.session_state.problem = json.loads(EXAMPLE.read_text())
         st.session_state.published = []
-        st.session_state.pending = None
+        clear_proposal()
         st.session_state.started = []
 
 
@@ -39,7 +72,7 @@ def invalidate_next_round_draft():
     pending = st.session_state.get('pending')
     had_draft = bool(pending and pending.get('next_round'))
     if had_draft:
-        st.session_state.pending = None
+        clear_proposal()
     if had_preview or had_draft:
         st.session_state.next_round_notice = 'Next-round inputs changed. Create a fresh preview before approval.'
 
@@ -66,9 +99,28 @@ def restore_result_entry(state):
 
 
 def propose(problem, result):
-    st.session_state.pending = None
+    clear_proposal()
     if not isinstance(result, dict) or result.get("status") not in ("OPTIMAL", "FEASIBLE"):
         if isinstance(result, dict) and result.get("status") == "INFEASIBLE" and result.get("conflicts"):
+            edits = result.get('deadline_option')
+            if edits:
+                revised = deepcopy(problem)
+                rows = []
+                for match in revised['matches']:
+                    key = match['id']
+                    if key in edits:
+                        old, new = edits[key]
+                        if (old != match.get('latest') or type(new) is not int or new <= old
+                                or key in st.session_state.started or match.get('fixed_start') is not None):
+                            raise ValueError('Invalid deadline option')
+                        match['latest'] = new
+                        rows.append({'Match': key, 'Original latest start': old, 'Proposed latest start': new})
+                if len(rows) != len(edits):
+                    raise ValueError('Unknown match in deadline option')
+                st.session_state.deadline_preview = dict(
+                    problem=revised, rows=rows, baseline=deepcopy(st.session_state.problem),
+                    published=deepcopy(st.session_state.published), started=list(st.session_state.started))
+                return
             for reason in result["conflicts"]:
                 st.error(reason)
             return
@@ -181,7 +233,7 @@ with tabs[0]:
                     st.session_state.problem = restored["problem"]
                     st.session_state.published = restored["published"]
                     st.session_state.started = restored["started"]
-                    st.session_state.pending = None
+                    clear_proposal()
                     invalidate_forecast()
                     restore_result_entry(restored)
                     st.rerun()
@@ -215,7 +267,7 @@ with tabs[0]:
                     st.session_state.problem = restored["problem"]
                     st.session_state.published = restored["published"]
                     st.session_state.started = restored["started"]
-                    st.session_state.pending = None
+                    clear_proposal()
                     invalidate_forecast()
                     restore_result_entry(restored)
                     st.rerun()
@@ -241,7 +293,7 @@ with tabs[0]:
             schedule(updated, time_limit_seconds=1)
             st.session_state.problem = updated
             st.session_state.published = []
-            st.session_state.pending = None
+            clear_proposal()
             st.session_state.started = []
             invalidate_forecast()
             st.success("Setup saved. Generate a new schedule.")
@@ -252,7 +304,7 @@ with tabs[0]:
     a, b = st.columns([1, 2])
     with a:
         if st.button("Generate schedule", type="primary", width="stretch"):
-            st.session_state.pending = None
+            clear_proposal()
             try:
                 propose(problem, schedule(problem, published_schedule=st.session_state.published,
                                           started_ids=st.session_state.started))
@@ -262,7 +314,7 @@ with tabs[0]:
                                  default=st.session_state.started)
         if started != st.session_state.started:
             st.session_state.started = started
-            st.session_state.pending = None
+            clear_proposal()
         with st.expander('Repair without the AI assistant'):
             repair_kind = st.selectbox('Manual repair type', ['Court closure', 'Match duration', 'Current event time'])
             with st.form('manual_repair'):
@@ -288,11 +340,11 @@ with tabs[0]:
                                              manual_changes, now=manual_now)
                     propose(repair['problem'], repair['result'])
                 except (ValueError, KeyError, TypeError, RuntimeError) as exc:
-                    st.session_state.pending = None
+                    clear_proposal()
                     st.error(f'Could not repair schedule: {exc}')
         request = st.text_area("Request a change", placeholder="Court 1 is closed from minute 90 to 120. Repair the schedule.")
         if st.button("Ask DrawLock", width="stretch", disabled=not request.strip()):
-            st.session_state.pending = None
+            clear_proposal()
             context = {"problem": problem, "published_schedule": st.session_state.published,
                        "started_ids": st.session_state.started}
             with st.spinner("Checking your request…"):
@@ -323,9 +375,13 @@ with tabs[0]:
     with b:
         st.subheader("Approved schedule")
         show_schedule(st.session_state.published)
+        review_deadlines()
         pending = st.session_state.pending
         if pending:
             st.subheader("Draft for review")
+            if pending.get('deadline_rows'):
+                st.warning('Approval will extend the following start deadlines and apply the draft.')
+                st.dataframe(pd.DataFrame(pending['deadline_rows']), hide_index=True, width='stretch')
             if pending.get('next_round'):
                 st.caption('Next-round draft. Approval saves a local snapshot of the completed round and results, then replaces the active schedule.')
             show_schedule(pending["matches"])
@@ -349,20 +405,21 @@ with tabs[0]:
                 st.download_button('Download draft comparison JSON', json.dumps(review, indent=2),
                                    file_name='drawlock-draft-comparison.json', mime='application/json')
             if st.button('Discard draft'):
-                st.session_state.pending = None
+                clear_proposal()
                 st.rerun()
-            if st.button("Approve draft", type="primary"):
+            approve_label = 'Approve revised deadlines and schedule' if pending.get('deadline_rows') else 'Approve draft'
+            if st.button(approve_label, type="primary"):
                 transition = pending.get('next_round', False)
                 if (pending["started"] != st.session_state.started or pending["published"] != st.session_state.published
                     or pending.get('baseline_problem', st.session_state.problem) != st.session_state.problem):
-                    st.session_state.pending = None
+                    clear_proposal()
                     st.error("The event changed. Generate the draft again.")
                 elif verify_schedule(
                     pending["problem"], pending["matches"],
                     started_ids=[] if transition else pending["started"],
                     published_schedule=pending["published"] or [],
                 ):
-                    st.session_state.pending = None
+                    clear_proposal()
                     st.error("The draft no longer passes verification.")
                 else:
                     if transition:
@@ -376,7 +433,7 @@ with tabs[0]:
                         st.session_state.started = []
                     st.session_state.problem = deepcopy(pending["problem"])
                     st.session_state.published = deepcopy(pending["matches"])
-                    st.session_state.pending = None
+                    clear_proposal()
                     invalidate_forecast()
                     st.success("Schedule approved.")
                     st.rerun()

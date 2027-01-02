@@ -1096,3 +1096,37 @@ def test_started_match_closure_explains_overlap_without_replacing_schedule():
     assert app.session_state['pending'] is None
     assert app.session_state['published'] == published
     assert app.session_state['problem'] == problem
+
+
+def test_deadline_preview_requires_separate_approval():
+    from event_store import save_snapshot
+    from scheduler import schedule
+
+    problem = dict(courts=['A'], horizon=120, rest=0, matches=[
+        dict(id='semi', duration=30, players=['a']),
+        dict(id='final', duration=20, players=['b'], predecessors=['semi'], latest=40)])
+    published = schedule(problem)['matches']
+    save_snapshot('Deadline', problem, published, [])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    next(x for x in app.number_input if x.label == 'Closure starts at minute').set_value(0)
+    next(x for x in app.number_input if x.label == 'Closure ends at minute').set_value(20)
+    button(app, 'Propose manual repair').click().run()
+    assert not app.exception and app.session_state['pending'] is None
+    button(app, 'Dismiss deadline option').click().run()
+    assert not any(b.label == 'Preview revised schedule' for b in app.button)
+    assert app.session_state['problem'] == problem
+    button(app, 'Propose manual repair').click().run()
+    button(app, 'Preview revised schedule').click().run()
+    button(app, 'Discard draft').click().run()
+    assert app.session_state['pending'] is None and app.session_state['published'] == published
+    button(app, 'Propose manual repair').click().run()
+    button(app, 'Preview revised schedule').click().run()
+    assert not app.exception and app.session_state['published'] == published
+    assert app.session_state['problem'] == problem
+    assert app.session_state['pending']['problem']['matches'][1]['latest'] == 50
+    button(app, 'Approve revised deadlines and schedule').click().run()
+    assert not app.exception
+    assert app.session_state['problem']['matches'][1]['latest'] == 50
+    assert app.session_state['problem']['closures'][0]['end'] == 20
+    assert app.session_state['published'][1]['start'] == 50
