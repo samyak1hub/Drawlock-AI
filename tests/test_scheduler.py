@@ -247,3 +247,19 @@ def test_rest_order_accounts_for_assigned_court_closure():
     assert 'Lee cannot fit' in schedule(problem)['conflicts'][0]
     problem['closures'][0]['end'] = 10
     assert schedule(problem)['status'] == 'OPTIMAL'
+
+
+def test_deadline_option_keeps_rejected_schedule_and_started_slot_intact():
+    from scheduler import schedule
+
+    problem = dict(courts=['A', 'B'], horizon=100, rest=10, matches=[
+        dict(id='semi', duration=45, players=['A']),
+        dict(id='final', duration=20, players=['B'], latest=40, predecessors=['semi'])])
+    published = [dict(id='semi', court='B', start=5, end=50)]
+    result = schedule(problem, published_schedule=published, started_ids=['semi'])
+    assert result['status'] == 'INFEASIBLE' and result['matches'] == []
+    assert result['deadline_option'] == {'final': [40, 50]}
+    assert problem['matches'][1]['latest'] == 40
+    assert published[0]['start'] == 5
+    problem['matches'][1]['fixed_start'] = 40
+    assert 'deadline_option' not in schedule(problem, published_schedule=published, started_ids=['semi'])

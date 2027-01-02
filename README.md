@@ -642,3 +642,22 @@ looks for groups where every pair of matches shares a player, even if
 different players create each conflict. For draws up to 32 matches it
 tries up to 64 such groups of at most 12 matches each. This bounded search
 can miss interacting restrictions. The solver remains authoritative.
+
+### Deadline options for rejected schedules
+
+If direct checks give no explanation after an infeasible solve, DrawLock
+can spend up to 0.5 additional solver seconds looking for later start
+deadlines. It minimizes total minutes of extension while preserving fixed
+starts, running matches, rest, court restrictions and the event end.
+A time-limited solution may be suboptimal. The verifier checks the revised
+problem before the app displays an option. The original request stays
+infeasible with no draft. Organizers must decide whether deadlines can
+change and submit the revised setup themselves.
+
+The current doubles benchmark produces [deadline results](deadline_results.json).
+The earlier report records direct explanations only. In 900 synthetic draws,
+371 infeasible cases received direct explanations and the other 133 received
+verified deadline options. The benchmark applied each option to a separate
+copy and solved it again successfully. This demonstrates a feasible alternative
+for those fixtures, without identifying a unique cause or establishing that
+the revised times would be acceptable at a venue.

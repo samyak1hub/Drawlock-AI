@@ -255,6 +255,10 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
     latest (latest start), fixed_court, fixed_start, and predecessors.
     Closures have court/start/end. Prior matches have players/end.
     """
+    return _solve(problem, time_limit_seconds, published_schedule, started_ids, False)
+
+
+def _solve(problem, time_limit_seconds, published_schedule, started_ids, diagnostic):
     if not isinstance(time_limit_seconds, (int, float)) or not 0 < time_limit_seconds < float('inf'):
         raise ValueError('time_limit_seconds must be positive and finite')
 
@@ -345,6 +349,7 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
             court_intervals[court].append(model.new_fixed_size_interval_var(
                 start, end - start, f'closure_{court}_{index}'))
 
+    extensions = {}
     for match in matches:
         key = match['id']
         duration = match['duration']
@@ -352,7 +357,12 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
         ends[key] = model.new_int_var(0, horizon, f'end_{key}')
         model.add(ends[key] == starts[key] + duration)
         model.add(starts[key] >= max(0 if key in started_ids else notice, match.get('earliest', 0)))
-        model.add(starts[key] <= match.get('latest', horizon))
+        latest = match.get('latest', horizon)
+        if diagnostic and latest < horizon and key not in started_ids and match.get('fixed_start') is None:
+            extensions[key] = model.new_int_var(0, horizon - latest, f'extension_{key}')
+            model.add(starts[key] <= latest + extensions[key])
+        else:
+            model.add(starts[key] <= latest)
         if match.get('fixed_start') is not None:
             model.add(starts[key] == match['fixed_start'])
         if key in started_ids:
@@ -407,7 +417,7 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
         model.add_bool_or([same_start.Not(), same_end.Not(), same_court.Not(), changed.Not()])
         changes.append(changed)
     # A single extra changed match outweighs any possible makespan reduction.
-    model.minimize(sum(changes) * (horizon + 1) + makespan)
+    model.minimize(sum(extensions.values()) if diagnostic else sum(changes) * (horizon + 1) + makespan)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_seconds
     solver.parameters.num_search_workers = 1
@@ -415,10 +425,21 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
     label = solver.status_name(status)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         result = {'status': label, 'matches': [], 'makespan': None}
-        if status == cp_model.INFEASIBLE:
+        if status == cp_model.INFEASIBLE and not diagnostic:
             reasons = _direct_conflicts(problem, published, started_ids, closures_by_court)
             if reasons:
                 result['conflicts'] = reasons
+            elif any('latest' in m for m in matches):
+                alternative = _solve(problem, min(0.5, time_limit_seconds), published_schedule,
+                                     started_ids, True)
+                edits = alternative.get('deadline_option')
+                if edits:
+                    result['deadline_option'] = edits
+                    details = ', '.join(f"{key} from minute {old} to {new}"
+                                        for key, (old, new) in edits.items())
+                    result['conflicts'] = [
+                        f"One verified option is to extend the latest allowed starts for {details}. "
+                        "No changes have been applied."]
         return result
     result = []
     for match in matches:
@@ -426,6 +447,16 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
         court = next(c for c in courts if solver.boolean_value(assignments[key, c]))
         result.append({'id': key, 'court': court, 'start': solver.value(starts[key]), 'end': solver.value(ends[key])})
     result.sort(key=lambda item: (item['start'], item['court'], item['id']))
+    if diagnostic:
+        actual = {slot['id']: slot['start'] for slot in result}
+        edits = {m['id']: [m['latest'], actual[m['id']]] for m in matches
+                 if m['id'] in extensions and actual[m['id']] > m['latest']}
+        adjusted = dict(problem, matches=[
+            dict(m, latest=edits[m['id']][1]) if m['id'] in edits else m for m in matches])
+        if verify_schedule(adjusted, result, started_ids=started_ids,
+                           published_schedule=published_schedule or []):
+            return {}
+        return {'deadline_option': edits}
     violations = verify_schedule(problem, result, started_ids=started_ids)
     if violations:
         raise RuntimeError(f'Independent schedule verification failed: {violations}')
