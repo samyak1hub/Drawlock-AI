@@ -164,3 +164,23 @@ def test_collective_capacity_includes_rest_and_merged_closures():
     assert 'across all courts, but only 58' in schedule(problem)['conflicts'][0]
     problem['horizon'] = 40
     assert schedule(problem)['status'] == 'OPTIMAL'
+
+
+def test_fragmented_court_time_identifies_long_matches_only():
+    from scheduler import schedule
+
+    matches = [dict(id=name, duration=duration, players=[name])
+               for name, duration in [('L1', 30), ('L2', 30), ('S', 10)]]
+    problem = dict(matches=matches, courts=['A'], rest=0, horizon=90,
+                   closures=[dict(court='A', start=45, end=55),
+                             dict(court='A', start=50, end=65)])
+    result = schedule(problem)
+    assert result['status'] == 'INFEASIBLE'
+    reason, = result['conflicts']
+    assert 'L1, L2 each need at least 30' in reason
+    assert 'at most 1 of these 2 matches fit on court A' in reason
+    problem['horizon'] = 95
+    assert schedule(problem)['status'] == 'OPTIMAL'
+    problem.update(horizon=45, courts=['A', 'B'], closures=[])
+    matches[-1]['duration'] = 30
+    assert 'at most 2 of these 3 matches fit across all courts' in schedule(problem)['conflicts'][0]

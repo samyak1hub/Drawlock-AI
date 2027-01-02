@@ -83,6 +83,19 @@ def _direct_conflicts(problem, published, started_ids, closures_by_court):
     return reasons
 
 
+def _open_lengths(left, right, closures):
+    """Yield continuous gaps inside the window using sorted, merged closures."""
+    cursor = left
+    for start, end in closures:
+        if start >= right:
+            break
+        if start > cursor:
+            yield start - cursor
+        cursor = max(cursor, end)
+    if cursor < right:
+        yield right - cursor
+
+
 def _capacity_conflicts(groups, closures_by_court, rest):
     """Compare mandatory work with an upper bound on available minutes."""
     for (kind, label), jobs in groups.items():
@@ -97,10 +110,22 @@ def _capacity_conflicts(groups, closures_by_court, rest):
             subject = f"Player {label} needs {needed} minutes including required rest"
         else:
             courts = [label] if kind == 'court' else closures_by_court
-            blocked = sum(max(0, min(end, right) - max(start, left))
-                          for court in courts for start, end in closures_by_court[court])
-            available = len(courts) * (right - left) - blocked
+            gaps = [gap for court in courts
+                    for gap in _open_lengths(left, right, closures_by_court[court])]
+            available = sum(gaps)
             location = f"on court {label}" if kind == 'court' else "across all courts"
+            if needed <= available:
+                # Even ignoring individual start windows, each qualifying match
+                # consumes at least one whole duration block in a single gap.
+                for duration in sorted({job[3] for job in jobs}, reverse=True):
+                    ids = [job[0] for job in jobs if job[3] >= duration]
+                    capacity = sum(gap // duration for gap in gaps)
+                    if len(ids) > capacity:
+                        yield (f"Matches {', '.join(ids)} each need at least {duration} "
+                               f"uninterrupted minutes. Between minutes {left} and {right}, "
+                               f"at most {capacity} of these {len(ids)} matches fit {location}.")
+                        break
+                continue
             subject = f"These matches need {needed} court minutes {location}"
         if needed > available:
             ids = ', '.join(job[0] for job in jobs)
