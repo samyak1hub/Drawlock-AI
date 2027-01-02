@@ -693,3 +693,9 @@ clearing the timetable and draft. If storage fails, the active setup and
 schedule remain in place. Use **Open snapshot** to recover the previous
 approved event. Setup replacement stays blocked while any match is marked
 started. A saved setup still needs a new schedule and approval.
+
+The evaluation tab includes a **Doubles scheduling benchmark** with totals,
+per-seed outcomes and a JSON download. The agent evidence selector also
+includes single repairs, combined edits, their clarification replays and
+the during-play experiment. These panels read stored reports and do not
+start Ollama or rerun the scheduler. Replays reuse earlier prompts.

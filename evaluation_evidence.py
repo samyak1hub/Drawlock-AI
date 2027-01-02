@@ -11,6 +11,11 @@ REPORTS = {
     'Ollama smoke cases': ('live_eval_results.json', 'live', 'Real local inference on a small development set.'),
     'Additional Ollama first attempts': ('live_extra_initial.json', 'live', 'Original attempts, including failures before targeted changes.'),
     'Additional Ollama latest responses': ('live_extra_results.json', 'live', 'Latest responses for the same extra cases after targeted fixes. These are not new independent cases.'),
+    'Ollama single repairs': ('live_repairs_initial.json', 'live', 'Three repairs and three incomplete requests on one simulated event.'),
+    'Ollama clarification replay': ('live_clarifications_retest.json', 'live', 'Three repeated prompts after tuning. The score checks for a question and no proposal.'),
+    'Ollama combined repairs': ('live_combined_initial.json', 'live', 'Three combined edits and one clarification. The first run accepted a generic follow-up.'),
+    'Ollama combined clarification replay': ('live_combined_clarification_retest.json', 'live', 'One repeated prompt with an exact wording check.'),
+    'Ollama during play': ('live_started_initial.json', 'live', 'Two repairs and one blocked closure on a synthetic four-match event with two matches underway.'),
 }
 
 
@@ -55,3 +60,23 @@ def load_evidence(root=ROOT):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors[name] = str(exc)
     return reports, errors
+
+def load_doubles(root=ROOT):
+    """Validate disjoint schedule outcomes before aggregating across seeds."""
+    rows = json.loads((root / 'deadline_results.json').read_text())
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('Expected at least one simulation run')
+    outcomes = ('feasible', 'explained', 'verified_options', 'unexplained', 'unknown')
+    fields = (*outcomes, 'total', 'false_warnings')
+    seeds = set()
+    for row in rows:
+        if not isinstance(row, dict) or any(type(row.get(k)) is not int or row[k] < 0
+                                            for k in (*fields, 'seed')):
+            raise ValueError('Simulation counts and seeds must be nonnegative integers')
+        if row['seed'] in seeds:
+            raise ValueError('Duplicate simulation seed')
+        seeds.add(row['seed'])
+        if (not row['total'] or sum(row[k] for k in outcomes) != row['total']
+                or row['false_warnings'] > row['feasible']):
+            raise ValueError('Inconsistent simulation totals')
+    return rows, {k: sum(row[k] for row in rows) for k in fields}

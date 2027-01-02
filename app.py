@@ -528,6 +528,25 @@ with tabs[2]:
     columns[1].metric("P80 coverage", f"{results['duration']['model']['p80_coverage']:.1%}")
     columns[2].metric("Winner log loss", f"{results['winner']['logistic_elo']['log_loss']:.3f}")
     st.caption("These are historical test results. P80 coverage is an observed proportion, not a guarantee.")
+    with st.expander('Doubles scheduling benchmark'):
+        from evaluation_evidence import load_doubles
+        try:
+            runs, totals = load_doubles()
+        except (OSError, ValueError) as exc:
+            st.warning(f'Doubles benchmark unavailable. {exc}')
+        else:
+            infeasible = totals['explained'] + totals['verified_options'] + totals['unexplained']
+            st.write(f"Of {totals['total']} simulated draws, {totals['feasible']} were feasible, "
+                     f"{infeasible} were infeasible and {totals['unknown']} had no solver decision.")
+            direct, revised, unresolved = st.columns(3)
+            direct.metric('Direct explanations', totals['explained'])
+            revised.metric('Verified deadline options', totals['verified_options'])
+            unresolved.metric('Unresolved conflicts', totals['unexplained'])
+            st.caption('Each option required later start deadlines. The original draw remained infeasible. '
+                       'These simulations use six doubles matches and two courts per draw.')
+            st.dataframe(pd.DataFrame(runs), hide_index=True, width='stretch')
+            st.download_button('Download doubles benchmark JSON', json.dumps(runs, indent=2),
+                               file_name='deadline_results.json', mime='application/json')
     with st.expander('Rule retrieval and agent evaluation evidence'):
         from evaluation_evidence import load_evidence
         evidence, evidence_errors = load_evidence()

@@ -867,6 +867,10 @@ def test_evaluation_evidence_keeps_initial_live_failures_visible():
     assert len(tables)==1
     rows=tables[0].set_index('Evaluation')
     assert rows.loc['LangGraph fixed decisions','passed']==40
+    assert rows.loc['Ollama during play','passed']==3
+    assert rows.loc['Ollama combined repairs','total']==4
+    assert rows.loc['Ollama combined clarification replay','total']==1
+    assert next(m.value for m in app.metric if m.label=='Verified deadline options')=='133'
     assert rows.loc['Additional Ollama first attempts','passed']==2
     assert rows.loc['Additional Ollama latest responses','passed']==4
     assert rows.loc['Rule retrieval additional questions','hit_at_3']==19
