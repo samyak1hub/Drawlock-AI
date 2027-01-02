@@ -1038,3 +1038,27 @@ def test_invalid_event_serialization_hides_backup_without_crashing_interface():
     app.run()
     assert not app.exception
     assert any(x.label=='Download current event JSON' for x in app.get('download_button'))
+
+
+def test_closure_only_repair_shows_input_change_with_unchanged_slots(tmp_path,monkeypatch):
+    import json
+    from event_store import save_snapshot
+    from scheduler import schedule
+    monkeypatch.setenv('DRAWLOCK_DB_PATH',str(tmp_path/'snapshots.sqlite3'))
+    problem={'courts':['A'],'rest':10,'horizon':100,'matches':[{'id':'m','players':['x','y'],'duration':20}]}
+    published=schedule(problem)['matches']
+    save_snapshot('One match',problem,published,[])
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Open snapshot').click().run()
+    next(x for x in app.number_input if x.label=='Closure starts at minute').set_value(50)
+    next(x for x in app.number_input if x.label=='Closure ends at minute').set_value(60)
+    button(app,'Propose manual repair').click().run()
+    assert not app.exception
+    assert app.session_state['pending']['matches']==published
+    changes=[x.value for x in app.dataframe if 'field' in x.value.columns and 'scope' in x.value.columns]
+    assert len(changes)==1 and changes[0].iloc[0]['field']=='closures'
+    assert json.loads(changes[0].iloc[0]['proposed'])==[dict(court='A',start=50,end=60)]
+    button(app,'Approve draft').click().run()
+    assert app.session_state['published']==published
+    assert app.session_state['problem']['closures']==[dict(court='A',start=50,end=60)]
+    assert not app.exception

@@ -326,12 +326,20 @@ with tabs[0]:
             show_schedule(pending["matches"])
             if pending['published'] and not pending.get('next_round'):
                 from schedule_review import compare_schedules
-                review = compare_schedules(pending['published'], pending['matches'])
+                review = compare_schedules(pending['published'], pending['matches'],
+                                           approved_problem=pending.get('baseline_problem', st.session_state.problem),
+                                           proposed_problem=pending['problem'])
+                review['started_ids'] = list(pending['started'])
                 counts = review['counts']
                 st.caption(f"Compared with the approved schedule: {counts['changed']} changed, {counts['unchanged']} unchanged, {counts['added']} added and {counts['removed']} removed matches.")
                 st.caption(f"{counts['start_changes']} start changes, {counts['court_changes']} court changes and {counts['duration_changes']} duration changes. Total absolute start shift: {review['total_absolute_start_shift_minutes']} minutes.")
                 if review['changes']:
                     st.dataframe(pd.DataFrame(review['changes']), hide_index=True, width='stretch')
+                if review['problem_changes']:
+                    st.write('Proposed input changes')
+                    st.dataframe(pd.DataFrame([dict(row, previous=json.dumps(row['previous'], ensure_ascii=False),
+                                                      proposed=json.dumps(row['proposed'], ensure_ascii=False))
+                                               for row in review['problem_changes']]), hide_index=True, width='stretch')
                 st.caption(review['note'])
                 st.download_button('Download draft comparison JSON', json.dumps(review, indent=2),
                                    file_name='drawlock-draft-comparison.json', mime='application/json')

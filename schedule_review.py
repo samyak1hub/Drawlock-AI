@@ -1,17 +1,43 @@
-"""Compare approved and proposed match slots for organizer review."""
+"""Compare approved and proposed slots and input definitions for organizer review."""
 from copy import deepcopy
 
 
-def compare_schedules(approved, proposed):
-    def indexed(entries):
-        result = {}
-        for entry in entries:
-            key = entry['id']
-            if key in result:
-                raise ValueError('Comparison requires unique match IDs')
-            result[key] = entry
-        return result
-    before, after = indexed(approved), indexed(proposed)
+def _indexed(entries):
+    result = {}
+    for entry in entries:
+        key = entry['id']
+        if key in result:
+            raise ValueError('Comparison requires unique match IDs')
+        result[key] = entry
+    return result
+
+
+def compare_problems(before, after):
+    """List supplied input changes, treating common omitted defaults equally."""
+    changes = []
+    defaults = {'notice':0, 'closures':[], 'prior':[]}
+    for field in sorted((before.keys() | after.keys()) - {'matches'}):
+        old, new = before.get(field, defaults.get(field)), after.get(field, defaults.get(field))
+        if old != new:
+            changes.append(dict(scope='event', id=None, field=field, previous=deepcopy(old), proposed=deepcopy(new)))
+    old_matches, new_matches = _indexed(before.get('matches', [])), _indexed(after.get('matches', []))
+    defaults = {'earliest':0, 'predecessors':[]}
+    for key in sorted(old_matches.keys() | new_matches.keys()):
+        old, new = old_matches.get(key), new_matches.get(key)
+        if old is None or new is None:
+            changes.append(dict(scope='match', id=key, field='definition', previous=deepcopy(old), proposed=deepcopy(new)))
+            continue
+        for field in sorted((old.keys() | new.keys()) - {'id'}):
+            previous, proposed = old.get(field, defaults.get(field)), new.get(field, defaults.get(field))
+            if previous != proposed:
+                changes.append(dict(scope='match', id=key, field=field, previous=deepcopy(previous), proposed=deepcopy(proposed)))
+    return changes
+
+
+def compare_schedules(approved, proposed, *, approved_problem=None, proposed_problem=None):
+    if (approved_problem is None) != (proposed_problem is None):
+        raise ValueError('Supply both problems to compare input definitions')
+    before, after = _indexed(approved), _indexed(proposed)
     rows = []
     counts = dict(added=0, removed=0, changed=0, unchanged=0, start_changes=0,
                   court_changes=0, duration_changes=0, later_starts=0, earlier_starts=0)
@@ -42,6 +68,11 @@ def compare_schedules(approved, proposed):
                              previous_start=old['start'] if old else None, proposed_start=new['start'] if new else None,
                              previous_end=old['end'] if old else None, proposed_end=new['end'] if new else None,
                              start_shift_minutes=shift))
-    return dict(counts=counts, total_absolute_start_shift_minutes=absolute_shift, changes=rows,
+    report = dict(counts=counts, total_absolute_start_shift_minutes=absolute_shift, changes=rows,
                 approved=deepcopy(approved), proposed=deepcopy(proposed),
-                note='Compares announced slots only. Start shifts apply to IDs present in both schedules. This is a draft review, not an observed delay log or a proof that disruption is minimal.')
+                note='Slot counts compare announced times and courts; supplied input changes are listed separately. Start shifts apply to IDs present in both schedules. This is a draft review, not an observed delay log or a proof that disruption is minimal.')
+    if approved_problem is not None:
+        report['problem_changes'] = compare_problems(approved_problem, proposed_problem)
+        report['approved_problem'] = deepcopy(approved_problem)
+        report['proposed_problem'] = deepcopy(proposed_problem)
+    return report

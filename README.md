@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 135 core tests cover scheduling, independent verification, feeder ranking,
+The 137 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 201 tests and also requires excluded resources.
+The full workspace suite has 204 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -481,3 +481,13 @@ backups must remain serializable within that limit; nonfinite numbers, invalid
 Unicode and excessively nested states are rejected as validation errors.
 Existing valid version-1 backup schemas remain supported. An invalid active
 event shows an export warning while the rest of the interface stays available.
+
+Draft comparisons now list input-definition changes separately from slot
+changes. A closure outside all planned matches can leave every announced slot
+unchanged while still appearing as a proposed input change. Event fields and
+per-match participants, duration, bounds, fixed assignments and dependencies
+are compared. Common omitted defaults such as zero notice are treated equally.
+The review JSON retains both problem definitions, both schedules and started IDs
+for inspection. Counts of moved matches remain slot-based; input changes do not
+imply measured disruption or a minimum-disruption proof. Next-round advancement
+continues to use its separate review flow.

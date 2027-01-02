@@ -32,3 +32,32 @@ def test_duplicate_ids_are_rejected():
     for old,new in (([slot('a'),slot('a')],[]),([],[slot('a'),slot('a')])):
         with pytest.raises(ValueError,match='unique'):
             compare_schedules(old,new)
+
+
+def test_input_only_closure_change_is_visible_without_match_movement():
+    before={'courts':['A'],'rest':10,'horizon':100,'matches':[{'id':'a','players':['x','y'],'duration':20}]}
+    after=deepcopy(before);after['notice']=0
+    after['closures']=[dict(court='A',start=50,end=60)]
+    original=deepcopy((before,after))
+    report=compare_schedules([slot('a')],[slot('a')],approved_problem=before,proposed_problem=after)
+    assert report['counts']['changed']==0 and report['counts']['unchanged']==1
+    assert report['problem_changes']==[dict(scope='event',id=None,field='closures',previous=[],proposed=after['closures'])]
+    assert (before,after)==original
+    after['closures'][0]['end']=70
+    assert report['proposed_problem']['closures'][0]['end']==60
+
+
+def test_problem_review_covers_participants_bounds_and_added_removed_definitions():
+    from schedule_review import compare_problems
+    before={'courts':['A'],'rest':10,'horizon':100,'matches':[{'id':'a','players':['x','y'],'duration':20}]}
+    after=deepcopy(before)
+    after['matches'][0].update(players=['new-x','new-y'],latest=80,fixed_court='A',earliest=0)
+    changes=compare_problems(before,after)
+    assert {row['field'] for row in changes}=={'players','latest','fixed_court'}
+    assert all(row['scope']=='match' and row['id']=='a' for row in changes)
+    after['matches'][0]['id']='b'
+    replacements=compare_problems(before,after)
+    assert {row['id'] for row in replacements}=={'a','b'}
+    assert all(row['field']=='definition' for row in replacements)
+    with pytest.raises(ValueError,match='both problems'):
+        compare_schedules([],[],approved_problem=before)

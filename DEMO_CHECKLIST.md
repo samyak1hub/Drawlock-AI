@@ -5,7 +5,7 @@ trained artifact and installed Ollama model available. Use a fresh sample
 session so demonstration changes do not overwrite a live tournament.
 
 1. Run `.venv/bin/python check_setup.py --ollama` and `.venv/bin/python -m pytest -q`. Explain that the latest saved run passed
-   201 tests and identify any changes since that run.
+   204 tests and identify any changes since that run.
 2. Start Ollama and the app using the workspace runtime instructions. Launch
    `.venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 3000`.
 3. Generate the example schedule, review it, and approve the draft. Explain
@@ -23,7 +23,9 @@ session so demonstration changes do not overwrite a live tournament.
    update or court closure. This path works without local model inference.
    Inspect the draft comparison and download its JSON before approval. Explain
    the difference between changed starts, courts and duration-only updates.
-   Discard an unwanted draft and confirm that the approved timetable stays active.
+   Propose a closure outside all match slots and inspect its input change even
+   though no match moves. Discard an unwanted draft and confirm that the
+   approved timetable stays active.
 7. Ask the scoring question and inspect its page 5 source quote. Explain that
    provenance checking is separate from semantic correctness. Show the literal
    quote and download the rule-answer JSON. Edit the question to demonstrate
