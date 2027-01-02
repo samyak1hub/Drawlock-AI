@@ -99,3 +99,22 @@ class SchedulerTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_direct_repair_conflicts_use_updated_duration_and_notice():
+    from scheduler import schedule
+
+    original = [dict(id='m', court='A', start=0, end=20)]
+    problem = dict(courts=['A'], rest=10, horizon=100, notice=25,
+                   closures=[dict(court='A', start=35, end=60)],
+                   matches=[dict(id='m', players=['a'], duration=40)])
+    result = schedule(problem, published_schedule=original, started_ids=['m'])
+    assert result['status'] == 'INFEASIBLE'
+    assert '0–40' in result['conflicts'][0]
+    problem['matches'][0]['duration'] = 35
+    assert schedule(problem, published_schedule=original, started_ids=['m'])['status'] == 'OPTIMAL'
+    problem['matches'][0].update(duration=80, latest=20)
+    result = schedule(problem)
+    assert result['status'] == 'INFEASIBLE'
+    assert any('latest start of 20' in reason for reason in result['conflicts'])
+    assert any('minute 105' in reason for reason in result['conflicts'])

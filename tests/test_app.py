@@ -1076,3 +1076,23 @@ def test_closure_only_repair_shows_input_change_with_unchanged_slots(tmp_path,mo
     assert app.session_state['published']==published
     assert app.session_state['problem']['closures']==[dict(court='A',start=50,end=60)]
     assert not app.exception
+
+
+def test_started_match_closure_explains_overlap_without_replacing_schedule():
+    from event_store import save_snapshot
+    from scheduler import schedule
+
+    problem = dict(courts=['A'], rest=10, horizon=100,
+                   matches=[dict(id='S1', players=['x', 'y'], duration=40)])
+    published = schedule(problem)['matches']
+    save_snapshot('Running', problem, published, ['S1'])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    next(x for x in app.number_input if x.label == 'Closure starts at minute').set_value(25)
+    next(x for x in app.number_input if x.label == 'Closure ends at minute').set_value(55)
+    button(app, 'Propose manual repair').click().run()
+    assert not app.exception
+    assert any(all(word in e.value for word in ('S1', 'court A', '0–40', '25–55')) for e in app.error)
+    assert app.session_state['pending'] is None
+    assert app.session_state['published'] == published
+    assert app.session_state['problem'] == problem

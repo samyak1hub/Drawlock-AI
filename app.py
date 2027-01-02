@@ -68,6 +68,10 @@ def restore_result_entry(state):
 def propose(problem, result):
     st.session_state.pending = None
     if not isinstance(result, dict) or result.get("status") not in ("OPTIMAL", "FEASIBLE"):
+        if isinstance(result, dict) and result.get("status") == "INFEASIBLE" and result.get("conflicts"):
+            for reason in result["conflicts"]:
+                st.error(reason)
+            return
         st.error(f"Schedule unavailable: {result.get('status', 'unknown') if isinstance(result, dict) else 'invalid result'}")
         return
     if not isinstance(result.get('matches'), list):

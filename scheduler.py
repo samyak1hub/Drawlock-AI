@@ -7,6 +7,35 @@ from ortools.sat.python import cp_model
 from verifier import verify_schedule
 
 
+def _direct_conflicts(problem, published, started_ids):
+    """Report only contradictions implied directly by the supplied bounds."""
+    reasons = []
+    for match in problem['matches']:
+        key = match['id']
+        duration = match['duration']
+        if key in started_ids:
+            slot = published[key]
+            start, court = slot['start'], slot['court']
+            end = start + duration
+            for closure in problem.get('closures', []):
+                if (court == closure['court'] and start < closure['end']
+                        and closure['start'] < end):
+                    reasons.append(
+                        f"Match {key} has started on court {court} and occupies minutes "
+                        f"{start}–{end}. The closure at minutes {closure['start']}–{closure['end']} "
+                        "overlaps it. Check the closure times or the match duration.")
+        else:
+            start = max(problem.get('notice', 0), match.get('earliest', 0))
+            end = start + duration
+            if start > match.get('latest', start):
+                reasons.append(f"Match {key} cannot start before minute {start}, "
+                               f"past its latest start of {match['latest']}.")
+        if end > problem['horizon']:
+            reasons.append(f"Match {key} cannot finish before minute {end}. "
+                           f"The event ends at minute {problem['horizon']}.")
+    return reasons
+
+
 def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started_ids=()):
     """Schedule known participants with player rest and court restrictions.
 
@@ -171,7 +200,12 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
     status = solver.solve(model)
     label = solver.status_name(status)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return {'status': label, 'matches': [], 'makespan': None}
+        result = {'status': label, 'matches': [], 'makespan': None}
+        if status == cp_model.INFEASIBLE:
+            reasons = _direct_conflicts(problem, published, started_ids)
+            if reasons:
+                result['conflicts'] = reasons
+        return result
     result = []
     for match in matches:
         key = match['id']
