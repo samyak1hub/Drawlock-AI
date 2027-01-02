@@ -1,9 +1,16 @@
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
+
+
+
+@pytest.fixture(autouse=True)
+def isolated_snapshot_storage(tmp_path, monkeypatch):
+    monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path / 'ui-snapshots.sqlite3'))
 
 
 def button(at, label):
@@ -70,6 +77,7 @@ def test_regeneration_preserves_started_match():
     assert draft[entry["id"]]["court"] == entry["court"]
 
 
+@pytest.mark.local_models
 def test_duration_and_feeder_controls():
     app = AppTest.from_file(APP, default_timeout=30).run()
     button(app, "Estimate duration").click().run()
@@ -96,6 +104,7 @@ def test_snapshot_reopens_approved_schedule(tmp_path, monkeypatch):
     assert fresh.session_state['pending'] is None
 
 
+@pytest.mark.local_models
 def test_ml_forecast_can_be_reviewed_and_approved():
     app = AppTest.from_file(APP, default_timeout=90).run()
     button(app, 'Forecast and verify semifinals').click().run()
@@ -120,6 +129,7 @@ def test_ml_forecast_can_be_reviewed_and_approved():
     assert button(app, 'Use forecast as draft').disabled
 
 
+@pytest.mark.local_models
 def test_forecast_save_reopen_repair_and_started_guard(tmp_path, monkeypatch):
     from copy import deepcopy
     from scheduler import schedule
@@ -162,6 +172,7 @@ def test_forecast_save_reopen_repair_and_started_guard(tmp_path, monkeypatch):
     assert not fresh.exception
 
 
+@pytest.mark.local_models
 def test_reopening_snapshot_clears_stale_forecast(tmp_path, monkeypatch):
     monkeypatch.setenv('DRAWLOCK_DB_PATH', str(tmp_path/'state.sqlite3'))
     app = AppTest.from_file(APP, default_timeout=90).run()
@@ -173,6 +184,7 @@ def test_reopening_snapshot_clears_stale_forecast(tmp_path, monkeypatch):
     assert not any(b.label == 'Use forecast as draft' for b in app.button)
 
 
+@pytest.mark.local_models
 def test_known_round_forecast_review_and_approval():
     app = AppTest.from_file(APP, default_timeout=90).run()
     next(r for r in app.radio if r.label == 'Draw type').set_value('Known participants').run()
@@ -407,6 +419,7 @@ def test_trial_uses_uploaded_original_schedule(tmp_path,monkeypatch):
         assert not any(b.label=='Download trial report JSON' for b in app.get('download_button'))
 
 
+@pytest.mark.local_models
 def test_known_draw_table_forecast_and_input_invalidation():
     from verifier import verify_schedule
     app = AppTest.from_file(APP, default_timeout=90).run()
@@ -439,6 +452,7 @@ def test_trial_pack_available_only_after_schedule_approval():
     assert 'Download trial pack before play' in downloads()
 
 
+@pytest.mark.local_models
 def test_next_round_real_ml_preview_and_stale_date(tmp_path, monkeypatch):
     import json
     from event_store import save_snapshot

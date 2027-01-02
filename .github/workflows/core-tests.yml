@@ -1,4 +1,4 @@
-name: Core scheduling tests
+name: Core and UI tests
 on:
   push:
   pull_request:
@@ -19,3 +19,5 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Check core scheduling and bracket behavior
         run: python -m pytest -c pytest-core.ini -q
+      - name: Check UI workflows without local datasets or LLM
+        run: python -m pytest -c pytest-ui.ini -q

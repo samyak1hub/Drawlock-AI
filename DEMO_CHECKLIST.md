@@ -59,3 +59,8 @@ Useful commands for reproducing stored evidence include
 `python eval_agent_matrix.py` and `python live_eval.py` from the virtual
 environment. Live evaluations are slow and stored reports may be preferable
 when presentation time is limited. Say explicitly when showing stored results.
+
+For the resource-independent CI selections, use `python -m pytest -c pytest-core.ini -q`
+and `python -m pytest -c pytest-ui.ini -q`. The UI selection mocks assistant
+responses and excludes seven model-dependent UI tests. Keep these regression
+results distinct from real-model interpretation or retrieval-quality evidence.

@@ -250,11 +250,21 @@ availability does not prove a successful inference run.
 
 ### Continuous integration
 
-The Core scheduling tests GitHub workflow runs on pushes and pull requests.
-It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 137 core tests cover scheduling, independent verification, feeder ranking,
-repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 204 tests and also requires excluded resources.
+The Core and UI tests GitHub workflow runs on pushes and pull requests.
+It installs the pinned dependencies and executes two selections:
+
+- `python -m pytest -c pytest-core.ini -q` runs 137 core scheduling, verification,
+  feeder, repair, advancement and storage tests.
+- `python -m pytest -c pytest-ui.ini -q` runs 43 Streamlit workflow tests without
+  datasets, trained artifacts, rulebook PDF or a running LLM. Assistant responses
+  are mocked where interpretation is outside the test's scope.
+
+The 180 CI checks cover software regression behavior rather than real-model
+accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
+the UI CI selection excludes them explicitly. The full default local suite still
+runs all 204 tests and requires the excluded resources. UI tests use an isolated
+snapshot database per test. A clean source copy with local assets absent passed
+the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 

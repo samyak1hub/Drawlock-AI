@@ -40,7 +40,7 @@ Discipline-level duration and winner results are saved in discipline_results.jso
 
 The read-only check_setup.py command checks pinned dependencies, resource presence and optional local Ollama availability. The latest workspace run passed 23/23 readiness checks after starting Ollama.
 
-A GitHub Actions workflow now defines the 137 core scheduling, bracket and storage tests. A local tracked-file-only copy passed this test selection without excluded resources. The full local suite contains 204 tests.
+GitHub Actions now defines 137 core tests and 43 resource-independent Streamlit UI tests (180 checks total). A clean source copy passed the UI selection without excluded datasets, model artifact or PDF. Seven model-dependent UI tests are tagged and remain included in the full default local suite of 204 tests. UI snapshot storage is isolated per test.
 
 The advancement panel now offers result-table entry with immutable teams and match IDs. Recorded rows are validated and unrecorded rows are excluded. Fixture mappings still require JSON.
 
@@ -101,3 +101,5 @@ The timing recorder now evaluates complete observations directly against its fro
 Event export now uses validated compact encoding consistently across current events, next-round setup, trial packs and timing references. Snapshot saves enforce the restore-size limit before database writes. Parsing rejects nonfinite JSON and handles nested/copy failures as validation errors. Tests exercise the compact-versus-pretty size boundary, invalid Unicode, nonfinite metadata, failed writes and UI recovery.
 
 Draft review now exposes problem-definition changes even when no match moves, including closures, notice, rest/horizon, participants, bounds and fixed assignments. Downloads preserve original/proposed problems and started IDs alongside slots. A closure-only app test proves that the unchanged timetable can still carry a visible, reviewable constraint update before approval.
+
+The CI workflow now exercises scheduling approval, manual repair, timing logs, backups, source display and failure recovery through Streamlit AppTest. Mocked assistant responses and stored reports are not a live-LLM evaluation. Model-dependent UI tests remain part of the full local run.
