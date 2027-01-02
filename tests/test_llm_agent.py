@@ -126,3 +126,29 @@ def test_partial_repairs_ask_only_for_missing_details():
     ambiguous = natural_request("m1 and m2 will take longer", context=context,
                                 model_call=responses({"action": "clarify", "question": "Both durations?"}))
     assert ambiguous["question"] == "Both durations?"
+
+
+def test_numeric_identifiers_do_not_supply_missing_minutes():
+    context = {"problem": {"courts": ["2"], "rest": 60, "horizon": 200,
+                           "matches": [{"id": "17", "players": ["p"], "duration": 30}]},
+               "published_schedule": [{"id": "17", "court": "2", "start": 0, "end": 30}]}
+    closure = dict(kind="closure", court="2", start=2, end=50)
+    duration = dict(kind="duration", id="17", duration=17)
+
+    def repair(message, change):
+        return natural_request(message, context=context, model_call=responses(
+            {"action": "repair", "changes": [change]}))
+
+    for message, change in [
+        ("Court 2 closed until minute 50", closure),
+        ("Match 17 will take longer", duration),
+        ("A match now takes 17 minutes", duration),
+        ("Match 17 takes 17.5 minutes", duration),
+        ("Match 17 takes 45 minutes on court 2", dict(duration, duration=2)),
+    ]:
+        result = repair(message, change)
+        assert result.get("action") == "clarify", message
+        assert not result.get("result")
+    assert repair("Court 2 closed from minute 2 until minute 50", closure)["requires_approval"]
+    assert repair("Court 2 closed 2-50", closure)["requires_approval"]
+    assert repair("Match 17 takes 17 minutes", duration)["requires_approval"]

@@ -133,6 +133,25 @@ def ollama_json(prompt, model="qwen3:8b", base_url="http://127.0.0.1:11434", tim
     return parsed
 
 
+def _identifier_pattern(kind, value):
+    import re
+    # Numeric labels need a role so a time cannot stand in for an ID.
+    prefix = rf"{kind}\s+(?:id\s+)?#?" if value.isdecimal() else ""
+    return r"(?<!\w)" + prefix + re.escape(value) + r"(?!\w)"
+
+
+def _minute_values(message, problem):
+    import re
+    # Mask identifiers before extracting minutes, including IDs like SF-17.
+    labels = [("court", str(c)) for c in problem.get("courts", [])]
+    labels.extend(("match", str(m["id"])) for m in problem.get("matches", []))
+    for kind, label in sorted(labels, key=lambda pair: -len(pair[1])):
+        if any(ch.isdigit() for ch in label):
+            message = re.sub(_identifier_pattern(kind, label), " ", message, flags=re.I)
+    message = re.sub(r"(?<=\d)-(?=\d)", " ", message)
+    return {int(x) for x in re.findall(r"(?<![\w:+-])(?<!\d\.)\d+(?!\w|[.:]\d)", message)}
+
+
 def _clarify(message, problem, fallback):
     """Narrow a follow-up using explicit details only. Never create edits."""
     import re
@@ -144,7 +163,7 @@ def _clarify(message, problem, fallback):
         return ask(fallback)
     courts = [court for court in problem.get("courts", [])
               if re.search(r"\bcourt\s+" + re.escape(str(court)) + r"(?!\w)", message, re.I)]
-    numbers = re.findall(r"(?<!\w)\d+(?!\w)", message)
+    numbers = _minute_values(message, problem)
     if len(courts) == 1 and re.search(r"\b(closed|unavailable|closure|shutdown)\b", message, re.I):
         court = courts[0]
         if len(numbers) == 1:
@@ -156,7 +175,7 @@ def _clarify(message, problem, fallback):
             return ask(f"At what minutes does court {court} close and reopen?")
     if not courts and re.search(r"\b(?:takes?|taking|duration|lasts?)\b", message, re.I):
         ids = [m["id"] for m in problem.get("matches", [])
-               if re.search(r"(?<!\w)" + re.escape(str(m["id"])) + r"(?!\w)", message, re.I)]
+               if re.search(_identifier_pattern("match", str(m["id"])), message, re.I)]
         if len(ids) == 1 and not numbers:
             return ask(f"What is the new total duration of {ids[0]} in minutes?")
         if not ids and len(numbers) == 1 and re.search(r"\b\d+\s+minutes?\b", message, re.I):
@@ -254,9 +273,9 @@ def natural_request(message, *, context=None, model_call=ollama_json):
                 if set(change) != {"kind", "court", "start", "end"}:
                     raise ValueError("Invalid closure.")
                 import re
-                explicit_numbers = {int(x) for x in re.findall(r"(?<!\w)\d+(?!\w)", message)}
+                explicit_numbers = _minute_values(message, problem)
                 if (not isinstance(change["court"], str)
-                    or not re.search(r"(?<!\w)" + re.escape(change["court"]) + r"(?!\w)", message, re.I)
+                    or not re.search(_identifier_pattern("court", change["court"]), message, re.I)
                     or type(change["start"]) is not int or type(change["end"]) is not int
                     or change["start"] not in explicit_numbers or change["end"] not in explicit_numbers):
                     return _clarify(message, problem, "Which court is closed, and what are its start and end times in minutes?")
@@ -266,9 +285,9 @@ def natural_request(message, *, context=None, model_call=ollama_json):
                     raise ValueError("Invalid duration change.")
                 import re
                 if (not isinstance(change["id"], str)
-                    or not re.search(r"(?<!\w)" + re.escape(change["id"]) + r"(?!\w)", message, re.I)
+                    or not re.search(_identifier_pattern("match", change["id"]), message, re.I)
                     or type(change["duration"]) is not int
-                    or change["duration"] not in {int(x) for x in re.findall(r"(?<!\w)\d+(?!\w)", message)}):
+                    or change["duration"] not in _minute_values(message, problem)):
                     return _clarify(message, problem, "Which match changed, and what is its new duration in minutes?")
                 matches = [match for match in problem.get("matches", []) if match["id"] == change["id"]]
                 if len(matches) != 1:

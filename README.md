@@ -262,7 +262,7 @@ It installs the pinned dependencies and executes two selections:
 The 183 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 208 tests and requires the excluded resources. UI tests use an isolated
+runs all 209 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -535,3 +535,10 @@ reused during development. The automated live score still checks only for
 a question without a proposal. The regression test checks exact wording.
 For unclear wording or multiple matches the assistant may still ask a broader
 question. Include the original details when resubmitting a corrected request.
+
+For numeric identifiers in assistant repairs, write “match 17” or “court 2”
+and supply times separately in whole minutes. For example, “Court 2 closed
+until minute 50” lacks a start time. “Court 2 closed from minute 2 until
+minute 50” includes both times. The guard checks explicit values in the
+message. Review which times belong to each edit before approving a draft,
+especially when combining multiple changes.
