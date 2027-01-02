@@ -55,3 +55,18 @@ def test_invalid_observations_and_crossing_quantiles_are_rejected():
         return result
     with pytest.raises(ValueError,match='Invalid duration'):
         compare(data(),crossed)
+
+
+def test_excluding_an_edition_removes_its_outcomes_from_scoring():
+    source = data()
+    original = compare(source, predict)['leave_one_edition_out']
+    assert original['new-a']['retained_matches'] == 1
+    delta = original['new-a']['model_minus_baseline']['discipline_round']
+    assert delta['mae_minutes'] == -15
+    assert delta['p80_pinball'] == pytest.approx(-11.2)
+    source.loc[7, 'duration_minutes'] = 300
+    changed = compare(source, predict)['leave_one_edition_out']
+    assert changed['new-a'] == original['new-a']
+    assert changed['new-b'] != original['new-b']
+    source.loc[7, 'edition'] = 'new-b'
+    assert compare(source, predict)['leave_one_edition_out'] == {}

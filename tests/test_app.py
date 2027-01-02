@@ -865,6 +865,11 @@ def test_evaluation_evidence_keeps_initial_live_failures_visible():
     assert not app.exception
     tables=[x.value for x in app.dataframe if 'Evaluation' in x.value.columns]
     assert len(tables)==1
+    sensitivity = next(x.value for x in app.dataframe if 'Excluded edition' in x.value.columns)
+    assert len(sensitivity) == 4 and sensitivity['Matches scored'].sum() == 3 * 540
+    next(x for x in app.selectbox if x.label == 'Compare duration forecasts with').set_value('Discipline').run()
+    changed = next(x.value for x in app.dataframe if 'Excluded edition' in x.value.columns)
+    assert not changed.equals(sensitivity)
     rows=tables[0].set_index('Evaluation')
     assert rows.loc['LangGraph fixed decisions','passed']==40
     assert rows.loc['Ollama during play','passed']==3

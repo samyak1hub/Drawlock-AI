@@ -699,3 +699,18 @@ per-seed outcomes and a JSON download. The agent evidence selector also
 includes single repairs, combined edits, their clarification replays and
 the during-play experiment. These panels read stored reports and do not
 start Ollama or rerun the scheduler. Replays reuse earlier prompts.
+
+### Duration sensitivity by tournament
+
+Run `python compare_durations.py` with the local duration data and trained
+artifact to regenerate the dashboard's comparison. Each omission scores the
+remaining matches together using unchanged predictions. Negative differences
+favor the model for MAE and P80 pinball loss. Positive allowance differences
+mean more court time reserved.
+
+On 540 matches from four editions, the model had lower P80 loss than each
+baseline across all four omissions. Against the discipline-and-round baseline
+its median forecast had lower MAE only when Syed Modi India International
+was excluded. The four subsets overlap and reuse the existing holdout.
+These comparisons show sensitivity to event mix, with no independent
+replication or evidence of statistical significance.

@@ -574,6 +574,26 @@ with tabs[2]:
         st.dataframe(pd.DataFrame([dict(Method=name, **metrics) for name, metrics in comparison['overall'].items()]),
                      hide_index=True, width='stretch')
         st.caption('Lower MAE and pinball loss are better. Compare coverage alongside average allowance; larger allowances can raise coverage.')
+        omissions = comparison.get('leave_one_edition_out')
+        if omissions:
+            st.write('Does one tournament drive the result?')
+            st.caption('Each row excludes one edition from scoring. Forecasts stay fixed. '
+                       'Negative error differences favor the model. Positive allowance differences reserve more time.')
+            baselines = {
+                'Discipline and round': 'discipline_round',
+                'Discipline': 'discipline',
+                'Discipline and round plus two minutes': 'discipline_round_plus_two',
+            }
+            baseline = st.selectbox('Compare duration forecasts with', list(baselines))
+            method = baselines[baseline]
+            rows = []
+            for edition, item in omissions.items():
+                delta = item['model_minus_baseline'][method]
+                rows.append({'Excluded edition': edition, 'Matches scored': item['retained_matches'],
+                             'MAE difference (min)': delta['mae_minutes'],
+                             'P80 loss difference': delta['p80_pinball'],
+                             'Allowance difference (min)': delta['mean_allowance_minutes']})
+            st.dataframe(pd.DataFrame(rows).round(3), hide_index=True, width='stretch')
         st.caption(comparison['limitations'])
         st.download_button('Download duration baseline comparison', json.dumps(comparison, indent=2),
                            file_name='duration-comparison.json', mime='application/json')

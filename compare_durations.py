@@ -56,9 +56,26 @@ def compare(data, predictor=predict_duration):
                        'mean_allowance_minutes': float(upper[mask].mean())}
                 for name, (median, upper) in estimates.items()}
 
+    if test.edition.isna().any():
+        raise ValueError('Every test match requires an edition')
+    sensitivity = {}
+    if test.edition.nunique() > 1:
+        for edition in sorted(test.edition.unique()):
+            retained = test.edition.ne(edition).to_numpy()
+            scores = metrics(retained)
+            sensitivity[str(edition)] = {
+                'retained_matches': int(retained.sum()),
+                'model_minus_baseline': {
+                    name: {field: scores['model'][field] - baseline[field]
+                           for field in ('mae_minutes', 'p80_pinball', 'mean_allowance_minutes')}
+                    for name, baseline in scores.items() if name != 'model'
+                },
+            }
+
     return {'training_matches': len(train), 'test_matches': len(test),
             'training_through': str(train.date.max()), 'test_from': str(test.date.min()),
             'discipline_round_fallback_matches': int(fallback),
+            'leave_one_edition_out': sensitivity,
             'overall': metrics(np.ones(len(test), dtype=bool)),
             'editions': {str(edition): {'matches': int(mask.sum()), 'methods': metrics(mask)}
                          for edition in sorted(test.edition.unique())

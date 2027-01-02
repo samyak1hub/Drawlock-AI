@@ -4,6 +4,88 @@
   "training_through": "2022-10-23",
   "test_from": "2025-01-07",
   "discipline_round_fallback_matches": 0,
+  "leave_one_edition_out": {
+    "2025 KAPAL API Indonesia Open 2025": {
+      "retained_matches": 411,
+      "model_minus_baseline": {
+        "discipline": {
+          "mae_minutes": -0.146057930102387,
+          "p80_pinball": -0.10625127179324778,
+          "mean_allowance_minutes": 1.5500425646409113
+        },
+        "discipline_round": {
+          "mae_minutes": 0.26148464897303825,
+          "p80_pinball": -0.08046051753534122,
+          "mean_allowance_minutes": 2.873643537876923
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 0.26148464897303825,
+          "p80_pinball": -0.10430479977378315,
+          "mean_allowance_minutes": 0.873643537876923
+        }
+      }
+    },
+    "2025 PETRONAS Malaysia Open 2025": {
+      "retained_matches": 405,
+      "model_minus_baseline": {
+        "discipline": {
+          "mae_minutes": -0.08528793088052034,
+          "p80_pinball": -0.039685752422868426,
+          "mean_allowance_minutes": 1.45632150606572
+        },
+        "discipline_round": {
+          "mae_minutes": 0.32458861232935554,
+          "p80_pinball": -0.011833900571016187,
+          "mean_allowance_minutes": 2.840025209769429
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 0.32458861232935554,
+          "p80_pinball": -0.025661061064843338,
+          "mean_allowance_minutes": 0.8400252097694292
+        }
+      }
+    },
+    "2025 SYED MODI India International 2025": {
+      "retained_matches": 398,
+      "model_minus_baseline": {
+        "discipline": {
+          "mae_minutes": -0.5592807299813938,
+          "p80_pinball": -0.2315191027007435,
+          "mean_allowance_minutes": 0.7158139664580858
+        },
+        "discipline_round": {
+          "mae_minutes": -0.19872796616229849,
+          "p80_pinball": -0.33011206752486455,
+          "mean_allowance_minutes": 1.971592860930457
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": -0.19872796616229849,
+          "p80_pinball": -0.2461924695349138,
+          "mean_allowance_minutes": -0.028407139069543064
+        }
+      }
+    },
+    "2025 YONEX All England Open Badminton Championships 2025": {
+      "retained_matches": 406,
+      "model_minus_baseline": {
+        "discipline": {
+          "mae_minutes": 0.04120117323398986,
+          "p80_pinball": -0.04720149286855513,
+          "mean_allowance_minutes": 1.5312830308845378
+        },
+        "discipline_round": {
+          "mae_minutes": 0.3663243259433493,
+          "p80_pinball": -0.13537883277003182,
+          "mean_allowance_minutes": 2.784977612165328
+        },
+        "discipline_round_plus_two": {
+          "mae_minutes": 0.3663243259433493,
+          "p80_pinball": -0.12355617267150976,
+          "mean_allowance_minutes": 0.7849776121653278
+        }
+      }
+    }
+  },
   "overall": {
     "model": {
       "mae_minutes": 11.762692916371426,
