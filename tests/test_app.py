@@ -1170,3 +1170,28 @@ def test_deadline_preview_requires_separate_approval(monkeypatch):
     button(app, 'Open snapshot').click().run()
     assert not app.exception and app.session_state['problem'] == problem
     assert app.session_state['published'] == published and app.session_state['pending'] is None
+
+
+def test_restore_preserves_newer_started_flags_and_handles_backup_failure():
+    import event_store
+    from scheduler import schedule
+
+    problem = dict(courts=['A'], horizon=120, rest=0,
+                   matches=[dict(id='Q1', duration=30, players=['a'])])
+    published = schedule(problem)['matches']
+    event_store.save_snapshot('Original', problem, published, [])
+    app = AppTest.from_file(APP, default_timeout=30).run()
+    button(app, 'Open snapshot').click().run()
+    button(app, 'Open snapshot').click().run()
+    assert len(event_store.list_snapshots()) == 1
+    next(w for w in app.multiselect if w.label == 'Matches already started').select('Q1').run()
+    with patch('event_store.save_snapshot', side_effect=OSError('disk full')):
+        button(app, 'Open snapshot').click().run()
+        assert any('Restore cancelled' in e.value for e in app.error)
+        assert app.session_state['started'] == ['Q1']
+    button(app, 'Open snapshot').click().run()
+    assert not app.exception and app.session_state['started'] == []
+    backup, original = event_store.list_snapshots()
+    assert backup['name'] == 'Before event restore'
+    assert event_store.load_snapshot(backup['id'])['started'] == ['Q1']
+    assert event_store.load_snapshot(original['id'])['started'] == []

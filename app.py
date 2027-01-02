@@ -98,6 +98,29 @@ def restore_result_entry(state):
                                             'problem':deepcopy(state['problem']), 'published':deepcopy(state['published'])}
 
 
+def restore_event(restored):
+    """Preserve a different approved event before replacing session state."""
+    current = st.session_state
+    entry = recorded_entry()
+    if current.published and (
+        current.problem != restored["problem"]
+        or current.published != restored["published"]
+        or set(current.started) != set(restored["started"])
+        or entry != restored.get("result_entry")
+    ):
+        try:
+            save_snapshot("Before event restore", current.problem, current.published,
+                          current.started, result_entry=entry)
+        except (ValueError, OSError, sqlite3.Error) as exc:
+            raise ValueError(f"Could not back up the active tournament. Restore cancelled. {exc}") from exc
+    current.problem = restored["problem"]
+    current.published = restored["published"]
+    current.started = restored["started"]
+    clear_proposal()
+    invalidate_forecast()
+    restore_result_entry(restored)
+
+
 def propose(problem, result):
     clear_proposal()
     if not isinstance(result, dict) or result.get("status") not in ("OPTIMAL", "FEASIBLE"):
@@ -224,18 +247,16 @@ with tabs[0]:
         except (ValueError, OSError, sqlite3.Error) as exc:
             snapshots = []
             st.warning(f'Local snapshots unavailable. Download the current event JSON for backup: {exc}')
+        if st.session_state.published:
+            st.caption('Opening a different event saves your approved tournament locally as '
+                       '“Before event restore”. Pending drafts are discarded.')
         if snapshots:
             choices = {f"{item['name']} · {item['created_at']}": item['id'] for item in snapshots}
             selected = st.selectbox("Saved tournaments", list(choices))
             if st.button("Open snapshot"):
                 try:
                     restored = load_snapshot(choices[selected])
-                    st.session_state.problem = restored["problem"]
-                    st.session_state.published = restored["published"]
-                    st.session_state.started = restored["started"]
-                    clear_proposal()
-                    invalidate_forecast()
-                    restore_result_entry(restored)
+                    restore_event(restored)
                     st.rerun()
                 except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
                     st.error(f"Could not open tournament: {exc}")
@@ -260,16 +281,11 @@ with tabs[0]:
         download_event_backup("Download current event JSON", export, "drawlock-tournament.json")
         uploaded = st.file_uploader("Restore event JSON", type=["json"], help="Choose a previously downloaded DrawLock event.")
         if uploaded is not None:
-            st.caption("Restoring replaces the current session. Save a snapshot first if you need to keep it.")
+            st.caption("Restoring replaces the current event. Download any unsaved setup first.")
             if st.button("Restore uploaded event"):
                 try:
                     restored = parse_backup(uploaded.getvalue())
-                    st.session_state.problem = restored["problem"]
-                    st.session_state.published = restored["published"]
-                    st.session_state.started = restored["started"]
-                    clear_proposal()
-                    invalidate_forecast()
-                    restore_result_entry(restored)
+                    restore_event(restored)
                     st.rerun()
                 except (ValueError, RuntimeError, OverflowError) as exc:
                     st.error(f"Could not restore event: {exc}")

@@ -679,3 +679,10 @@ when it changes the published timetable or event setup, including a closure
 that leaves every match in place. Initial publication and unchanged approvals
 skip this backup. If storage fails, the draft stays available for retry.
 Use **Open snapshot** and the timestamp to recover the earlier event.
+
+Opening a saved snapshot or restoring an uploaded event JSON first saves
+**Before event restore** locally if the active approved event differs from
+the incoming one. This includes changes to started flags and valid saved
+result-table entries. If the backup fails, the restore stops before replacing
+the active event. Unpublished setups and pending drafts are outside this
+backup. Download any setup or timing data you need before switching events.
