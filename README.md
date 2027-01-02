@@ -513,3 +513,16 @@ calibration overflow fail before scheduling. Nonnegative P50 and noncrossing
 P80 behavior are retained. All 540 historical test rows produced exactly the
 same predictions as the previous formula after these validation changes; this
 is a compatibility check, not evidence of improved predictive accuracy.
+
+### Live repair evaluation
+
+With local Ollama serving qwen3:8b, run `python eval_live_repairs.py` from
+the repository root. It overwrites `repair_rerun.json` after each case.
+The first run in [live_repairs_initial.json](live_repairs_initial.json)
+passed 6/6 using the same two-match fixture throughout. All three explicit
+edits matched exactly and yielded independently verified drafts requiring
+approval. All three incomplete requests produced questions without drafts.
+The questions repeated details already supplied. The score checks for a
+nonempty question and absence of a proposal, so it misses that usability issue.
+These project-authored prompts exercise the combined model and deterministic
+guards. The sample is too small to estimate reliability across tournaments.

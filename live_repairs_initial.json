@@ -1,0 +1,188 @@
+{
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "message": "Please redo the timetable with m1 taking 57 minutes in total.",
+      "expected": {
+        "kind": "duration",
+        "id": "m1",
+        "duration": 57
+      },
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "duration",
+            "id": "m1",
+            "duration": 57
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 100,
+              "end": 130
+            },
+            {
+              "id": "m1",
+              "court": "B",
+              "start": 190,
+              "end": 247
+            }
+          ],
+          "makespan": 247,
+          "changed_matches": 1,
+          "best_bound": 548.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Replan after a maintenance shutdown on court A from minute 0 until minute 48.",
+      "expected": {
+        "kind": "closure",
+        "court": "A",
+        "start": 0,
+        "end": 48
+      },
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "A",
+            "start": 0,
+            "end": 48
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "B",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 100,
+              "end": 130
+            }
+          ],
+          "makespan": 130,
+          "changed_matches": 1,
+          "best_bound": 431.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "m2 will take longer. Can you fix the schedule?",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "Which match changed, and what is its new duration in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the draw. Court B is unavailable starting at minute 84.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "Which court is closed, and what are its start and end times in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Use a new duration of 46 minutes for m2 and repair the published times.",
+      "expected": {
+        "kind": "duration",
+        "id": "m2",
+        "duration": 46
+      },
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "duration",
+            "id": "m2",
+            "duration": 46
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "m1",
+              "court": "A",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "m2",
+              "court": "B",
+              "start": 100,
+              "end": 146
+            }
+          ],
+          "makespan": 146,
+          "changed_matches": 1,
+          "best_bound": 447.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_edit": true,
+        "approval": true,
+        "verified": true
+      },
+      "passed": true
+    },
+    {
+      "message": "A match now takes 52 minutes. Repair the schedule please.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "Which match changed, and what is its new duration in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    }
+  ]
+}

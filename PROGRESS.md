@@ -22,7 +22,7 @@ The repository is https://github.com/samyak1hub/Drawlock-AI.
 
 ## Remaining work
 
-1. Expand live model answer evaluation beyond the eight development cases, preferably with a held-out question set.
+1. Collect independently authored rule questions and repair scenarios across multiple fixtures. Six additional live repair prompts passed on one fixture (see live_repairs_initial.json).
 2. Integrate predictions into the editable match workflow where useful. Partial-round preview supports running feeders with explicit projected end times and can propose repairs to future feeders without publishing them.
 3. Add authenticated shared storage and automated backup if the app is deployed beyond a single organizer.
 4. Evaluate feeder decisions on more measured conflict cases, then extend the consolidated evaluation report and demo checklist with those findings.
