@@ -7,7 +7,15 @@ from ortools.sat.python import cp_model
 from verifier import verify_schedule
 
 
-def _direct_conflicts(problem, published, started_ids):
+def _first_open_start(start, duration, closures):
+    for left, right in closures:
+        if start + duration <= left:
+            break
+        start = max(start, right)
+    return start
+
+
+def _direct_conflicts(problem, published, started_ids, closures_by_court):
     """Report only contradictions implied directly by the supplied bounds."""
     reasons = []
     for match in problem['matches']:
@@ -30,6 +38,31 @@ def _direct_conflicts(problem, published, started_ids):
             if start > match.get('latest', start):
                 reasons.append(f"Match {key} cannot start before minute {start}, "
                                f"past its latest start of {match['latest']}.")
+        latest = min(problem['horizon'] - duration, match.get('latest', problem['horizon']))
+        fixed = start if key in started_ids else match.get('fixed_start')
+        if fixed is not None:
+            latest = min(latest, fixed)
+            start = max(start, fixed)
+        ready = start
+        for record in problem.get('prior', []):
+            shared = sorted(set(match['players']).intersection(record['players']))
+            if shared:
+                rested = record['end'] + problem['rest']
+                if rested > latest and start <= latest:
+                    reasons.append(
+                        f"Match {key} must start by minute {latest}. After finishing at minute "
+                        f"{record['end']}, {', '.join(shared)} must rest for {problem['rest']} "
+                        f"minutes and can play again at minute {rested}.")
+                ready = max(ready, rested)
+        if key not in started_ids and ready <= latest:
+            court = match.get('fixed_court')
+            eligible = [court] if court is not None else problem['courts']
+            first = min(_first_open_start(ready, duration, closures_by_court[c]) for c in eligible)
+            if first > latest:
+                location = f"court {court}" if court is not None else "any court"
+                reasons.append(
+                    f"Match {key} needs {duration} uninterrupted minutes. Closures prevent "
+                    f"a start on {location} between minutes {ready} and {latest}.")
         if end > problem['horizon']:
             reasons.append(f"Match {key} cannot finish before minute {end}. "
                            f"The event ends at minute {problem['horizon']}.")
@@ -118,6 +151,7 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
     model = cp_model.CpModel()
     starts, ends, assignments = {}, {}, {}
     court_intervals = {court: [] for court in courts}
+    closures_by_court = {}
     # Union overlapping closures so they do not conflict with each other.
     for court in courts:
         blocked = sorted((c['start'], c['end']) for c in closures if c['court'] == court)
@@ -127,6 +161,7 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
                 merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
             else:
                 merged.append((start, end))
+        closures_by_court[court] = merged
         for index, (start, end) in enumerate(merged):
             court_intervals[court].append(model.new_fixed_size_interval_var(
                 start, end - start, f'closure_{court}_{index}'))
@@ -202,7 +237,7 @@ def schedule(problem, *, time_limit_seconds=10, published_schedule=None, started
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         result = {'status': label, 'matches': [], 'makespan': None}
         if status == cp_model.INFEASIBLE:
-            reasons = _direct_conflicts(problem, published, started_ids)
+            reasons = _direct_conflicts(problem, published, started_ids, closures_by_court)
             if reasons:
                 result['conflicts'] = reasons
         return result

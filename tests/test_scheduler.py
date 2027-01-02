@@ -118,3 +118,27 @@ def test_direct_repair_conflicts_use_updated_duration_and_notice():
     assert result['status'] == 'INFEASIBLE'
     assert any('latest start of 20' in reason for reason in result['conflicts'])
     assert any('minute 105' in reason for reason in result['conflicts'])
+
+
+def test_prior_rest_and_closures_explain_tight_windows():
+    from scheduler import schedule
+
+    match = dict(id='F', players=['Lee', 'Jo'], duration=30, latest=60)
+    problem = dict(courts=['A', 'B'], horizon=120, rest=40, matches=[match],
+                   prior=[dict(players=['Lee'], end=21), dict(players=['Kim'], end=90)])
+    result = schedule(problem)
+    assert result['status'] == 'INFEASIBLE'
+    assert len(result['conflicts']) == 1
+    assert all(x in result['conflicts'][0] for x in ('Lee', 'minute 61', 'minute 60'))
+    problem['prior'][0]['end'] = 20
+    problem['closures'] = [dict(court='A', start=0, end=45),
+                           dict(court='A', start=40, end=61),
+                           dict(court='B', start=90, end=110)]
+    assert schedule(problem)['matches'][0]['court'] == 'B'
+    match['fixed_court'] = 'A'
+    assert 'court A' in schedule(problem)['conflicts'][0]
+    del match['fixed_court']
+    problem['closures'][-1]['start'] = 89
+    assert 'any court' in schedule(problem)['conflicts'][0]
+    problem['closures'][1]['end'] = 60
+    assert schedule(problem)['matches'][0]['start'] == 60
