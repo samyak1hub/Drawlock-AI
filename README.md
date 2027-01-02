@@ -253,16 +253,16 @@ availability does not prove a successful inference run.
 The Core and UI tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes two selections:
 
-- `python -m pytest -c pytest-core.ini -q` runs 143 core scheduling, verification,
+- `python -m pytest -c pytest-core.ini -q` runs 144 core scheduling, verification,
   feeder, repair, advancement and storage tests.
 - `python -m pytest -c pytest-ui.ini -q` runs 44 Streamlit workflow tests without
   datasets, trained artifacts, rulebook PDF or a running LLM. Assistant responses
   are mocked where interpretation is outside the test's scope.
 
-The 187 CI checks cover software regression behavior rather than real-model
+The 188 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 216 tests and requires the excluded resources. UI tests use an isolated
+runs all 217 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -599,5 +599,8 @@ unassigned matches may still return only the solver status.
 For competing matches, DrawLock can identify when the total playing time
 plus mandatory rest exceeds a player's window, or when court demand exceeds
 the open minutes on one assigned court or across all courts. These checks
-use the full window for each group. They can miss conflicts confined to a
-smaller subset of matches or caused by fragmented availability.
+use the full window for each group. DrawLock also counts how many uninterrupted slots fit at each match
+duration. For example, gaps of 45 and 25 minutes can hold only one
+30-minute match even though 70 minutes are open. This upper bound can
+miss conflicts involving different durations or narrower start windows.
+The solver still determines feasibility.
