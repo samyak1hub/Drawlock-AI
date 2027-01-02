@@ -380,13 +380,11 @@ with tabs[0]:
         if pending:
             st.subheader("Draft for review")
             if pending.get('deadline_rows'):
-                if pending['published']:
-                    st.caption('Approval first saves the current schedule locally as “Before deadline change”. '
-                               'Use Open snapshot to recover it.')
                 st.warning('Approval will extend the following start deadlines and apply the draft.')
                 st.dataframe(pd.DataFrame(pending['deadline_rows']), hide_index=True, width='stretch')
             if pending.get('next_round'):
                 st.caption('Next-round draft. Approval saves a local snapshot of the completed round and results, then replaces the active schedule.')
+            backup_name = None
             show_schedule(pending["matches"])
             if pending['published'] and not pending.get('next_round'):
                 from schedule_review import compare_schedules
@@ -394,6 +392,13 @@ with tabs[0]:
                                            approved_problem=pending.get('baseline_problem', st.session_state.problem),
                                            proposed_problem=pending['problem'])
                 review['started_ids'] = list(pending['started'])
+                if pending.get('deadline_rows'):
+                    backup_name = 'Before deadline change'
+                elif review['changes'] or pending['problem'] != st.session_state.problem:
+                    backup_name = 'Before schedule repair'
+                if backup_name:
+                    st.caption(f'Approval first saves the current schedule locally as “{backup_name}”. '
+                               'Use Open snapshot to recover it.')
                 counts = review['counts']
                 st.caption(f"Compared with the approved schedule: {counts['changed']} changed, {counts['unchanged']} unchanged, {counts['added']} added and {counts['removed']} removed matches.")
                 st.caption(f"{counts['start_changes']} start changes, {counts['court_changes']} court changes and {counts['duration_changes']} duration changes. Total absolute start shift: {review['total_absolute_start_shift_minutes']} minutes.")
@@ -425,9 +430,9 @@ with tabs[0]:
                     clear_proposal()
                     st.error("The draft no longer passes verification.")
                 else:
-                    if pending.get('deadline_rows') and pending['published']:
+                    if backup_name:
                         try:
-                            save_snapshot('Before deadline change', st.session_state.problem,
+                            save_snapshot(backup_name, st.session_state.problem,
                                           st.session_state.published, st.session_state.started,
                                           result_entry=recorded_entry())
                         except (ValueError, OSError, sqlite3.Error) as exc:

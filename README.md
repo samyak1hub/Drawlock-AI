@@ -673,3 +673,9 @@ Previewing and discarding create no snapshots. To recover the earlier event,
 select the snapshot by timestamp and choose **Open snapshot**. This restores
 the entire saved event, including its previous started flags. Save subsequent
 progress before restoring. Download the snapshots ZIP for an external copy.
+
+Approving a manual or assistant repair saves **Before schedule repair**
+when it changes the published timetable or event setup, including a closure
+that leaves every match in place. Initial publication and unchanged approvals
+skip this backup. If storage fails, the draft stays available for retry.
+Use **Open snapshot** and the timestamp to recover the earlier event.

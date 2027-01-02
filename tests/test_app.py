@@ -31,6 +31,7 @@ def test_generate_and_approve_schedule():
 
 
 def test_natural_language_repair_requires_approval():
+    import event_store
     app = AppTest.from_file(APP, default_timeout=30).run()
     button(app, "Generate schedule").click().run()
     button(app, "Approve draft").click().run()
@@ -49,8 +50,16 @@ def test_natural_language_repair_requires_approval():
     assert not app.exception
     assert app.session_state["published"] == original
     assert app.session_state["pending"]
+    assert not event_store.list_snapshots()
+    with patch("event_store.save_snapshot", side_effect=OSError("disk full")):
+        button(app, "Approve draft").click().run()
+        assert any("Approval was not applied" in error.value for error in app.error)
+        assert app.session_state["pending"] and app.session_state["published"] == original
     button(app, "Approve draft").click().run()
     assert app.session_state["problem"]["closures"][-1]["end"] == 15
+    saved, = event_store.list_snapshots()
+    assert saved["name"] == "Before schedule repair"
+    assert event_store.load_snapshot(saved["id"])["published"] == original
 
 
 def test_rules_display_source_page():
@@ -1075,6 +1084,13 @@ def test_closure_only_repair_shows_input_change_with_unchanged_slots(tmp_path,mo
     button(app,'Approve draft').click().run()
     assert app.session_state['published']==published
     assert app.session_state['problem']['closures']==[dict(court='A',start=50,end=60)]
+    from event_store import list_snapshots, load_snapshot
+    saved = list_snapshots()
+    assert saved[0]['name'] == 'Before schedule repair'
+    assert load_snapshot(saved[0]['id'])['problem'] == problem
+    button(app, 'Generate schedule').click().run()
+    button(app, 'Approve draft').click().run()
+    assert not app.exception and list_snapshots() == saved
     assert not app.exception
 
 
