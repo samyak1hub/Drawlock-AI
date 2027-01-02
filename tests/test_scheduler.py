@@ -206,3 +206,18 @@ def test_flexible_match_does_not_hide_a_deadline_conflict():
     assert 'Sam needs 65 minutes' in reason and 'only 55' in reason
     jobs[1]['latest'] = 75
     assert schedule(problem)['status'] == 'OPTIMAL'
+
+
+def test_player_order_conflict_even_when_total_time_fits():
+    from scheduler import schedule
+
+    matches = [dict(id='A1', players=['Lee'], earliest=28, latest=37, duration=15),
+               dict(id='A2', players=['Lee'], earliest=9, latest=45, duration=18)]
+    problem = dict(courts=['A', 'B'], matches=matches, rest=11, horizon=110)
+    result = schedule(problem)
+    assert result['status'] == 'INFEASIBLE'
+    reason, = result['conflicts']
+    assert 'Player Lee' in reason and 'any order' in reason and '11 minutes' in reason
+    assert 'A1 (28–37)' in reason and 'A2 (9–45)' in reason
+    matches[0]['latest'] = 38
+    assert schedule(problem)['status'] == 'OPTIMAL'

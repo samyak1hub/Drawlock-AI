@@ -1,0 +1,16 @@
+{
+  "development": {
+    "seed": 55,
+    "total": 600,
+    "feasible": 561,
+    "false_warnings": 0,
+    "explained": 39
+  },
+  "additional": {
+    "seed": 87,
+    "total": 600,
+    "feasible": 561,
+    "false_warnings": 0,
+    "explained": 39
+  }
+}

@@ -108,8 +108,34 @@ def _capacity_conflicts(groups, closures_by_court, rest):
                 reason = _window_conflict(kind, label, subset, closures_by_court, rest)
                 if reason:
                     break
+        if not reason and kind == 'player' and len(jobs) <= 12:
+            if not _player_order_exists(jobs, rest):
+                windows = ', '.join(f"{key} ({ready}–{end - duration})"
+                                    for key, ready, end, duration in jobs)
+                reason = (f"Player {label} cannot play these matches in any order with "
+                          f"{rest} minutes of rest. Review the allowed start windows "
+                          f"in minutes for {windows}.")
         if reason:
             yield reason
+
+
+def _player_order_exists(jobs, rest):
+    """Keep the earliest reachable finish for each subset of one player's matches."""
+    # An earlier finish never reduces the options for the next match.
+    finish = {0: -rest}
+    full = (1 << len(jobs)) - 1
+    for mask in range(full):
+        if mask not in finish:
+            continue
+        for index, (_, ready, deadline, duration) in enumerate(jobs):
+            bit = 1 << index
+            if mask & bit:
+                continue
+            end = max(ready, finish[mask] + rest) + duration
+            if end <= deadline:
+                target = mask | bit
+                finish[target] = min(end, finish.get(target, end))
+    return full in finish
 
 
 def _deadline_groups(jobs):
