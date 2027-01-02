@@ -133,6 +133,37 @@ def ollama_json(prompt, model="qwen3:8b", base_url="http://127.0.0.1:11434", tim
     return parsed
 
 
+def _clarify(message, problem, fallback):
+    """Narrow a follow-up using explicit details only. Never create edits."""
+    import re
+
+    def ask(question):
+        return {"action": "clarify", "question": question}
+
+    if not isinstance(problem, dict):
+        return ask(fallback)
+    courts = [court for court in problem.get("courts", [])
+              if re.search(r"\bcourt\s+" + re.escape(str(court)) + r"(?!\w)", message, re.I)]
+    numbers = re.findall(r"(?<!\w)\d+(?!\w)", message)
+    if len(courts) == 1 and re.search(r"\b(closed|unavailable|closure|shutdown)\b", message, re.I):
+        court = courts[0]
+        if len(numbers) == 1:
+            if re.search(r"\b(?:from|starting at)\s+(?:minute\s+)?\d+\b", message, re.I):
+                return ask(f"At what minute does court {court} reopen?")
+            if re.search(r"\buntil\s+(?:minute\s+)?\d+\b", message, re.I):
+                return ask(f"At what minute does court {court} close?")
+        if not numbers:
+            return ask(f"At what minutes does court {court} close and reopen?")
+    if not courts and re.search(r"\b(?:takes?|taking|duration|lasts?)\b", message, re.I):
+        ids = [m["id"] for m in problem.get("matches", [])
+               if re.search(r"(?<!\w)" + re.escape(str(m["id"])) + r"(?!\w)", message, re.I)]
+        if len(ids) == 1 and not numbers:
+            return ask(f"What is the new total duration of {ids[0]} in minutes?")
+        if not ids and len(numbers) == 1 and re.search(r"\b\d+\s+minutes?\b", message, re.I):
+            return ask("Which match ID should receive that duration?")
+    return ask(fallback)
+
+
 def natural_request(message, *, context=None, model_call=ollama_json):
     """Interpret a request, route it through LangGraph and return verified evidence.
 
@@ -170,7 +201,8 @@ def natural_request(message, *, context=None, model_call=ollama_json):
         action = decision.get("action")
         if action == "clarify":
             question = decision.get("question")
-            return {"action": "clarify", "question": question if isinstance(question, str) else "Please clarify your request."}
+            return _clarify(message, context.get("problem"),
+                            question if isinstance(question, str) and question.strip() else "Please clarify your request.")
         if action == "rule":
             query = decision.get("query")
             if not isinstance(query, str) or not query.strip():
@@ -227,7 +259,7 @@ def natural_request(message, *, context=None, model_call=ollama_json):
                     or not re.search(r"(?<!\w)" + re.escape(change["court"]) + r"(?!\w)", message, re.I)
                     or type(change["start"]) is not int or type(change["end"]) is not int
                     or change["start"] not in explicit_numbers or change["end"] not in explicit_numbers):
-                    return {"action": "clarify", "question": "Which court is closed, and what are its start and end times in minutes?"}
+                    return _clarify(message, problem, "Which court is closed, and what are its start and end times in minutes?")
                 problem.setdefault("closures", []).append({k: change[k] for k in ("court", "start", "end")})
             elif change.get("kind") == "duration":
                 if set(change) != {"kind", "id", "duration"}:
@@ -237,7 +269,7 @@ def natural_request(message, *, context=None, model_call=ollama_json):
                     or not re.search(r"(?<!\w)" + re.escape(change["id"]) + r"(?!\w)", message, re.I)
                     or type(change["duration"]) is not int
                     or change["duration"] not in {int(x) for x in re.findall(r"(?<!\w)\d+(?!\w)", message)}):
-                    return {"action": "clarify", "question": "Which match changed, and what is its new duration in minutes?"}
+                    return _clarify(message, problem, "Which match changed, and what is its new duration in minutes?")
                 matches = [match for match in problem.get("matches", []) if match["id"] == change["id"]]
                 if len(matches) != 1:
                     raise ValueError("Unknown match.")

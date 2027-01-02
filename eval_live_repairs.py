@@ -1,4 +1,5 @@
 """First-pass repair evaluation on fresh prompts with fixed expected edits."""
+import argparse
 import json
 from copy import deepcopy
 from functools import partial
@@ -40,10 +41,12 @@ def check(response, expected):
             not verify_schedule(problem, result["matches"])}
 
 
-def run(path):
+def run(path, *, clarifications_only=False):
     agent = create_natural_agent(partial(ollama_json, timeout=300))
     rows = []
     for message, expected in CASES:
+        if clarifications_only and expected is not None:
+            continue
         context = deepcopy({"problem": PROBLEM, "published_schedule": PUBLISHED})
         row = {"message": message, "expected": expected}
         try:
@@ -60,4 +63,8 @@ def run(path):
 
 
 if __name__ == "__main__":
-    raise SystemExit(0 if run(Path("repair_rerun.json")) else 1)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--clarifications-only", action="store_true")
+    args = parser.parse_args()
+    passed = run(Path("repair_rerun.json"), clarifications_only=args.clarifications_only)
+    raise SystemExit(0 if passed else 1)

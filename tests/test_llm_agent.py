@@ -104,3 +104,25 @@ def test_model_cannot_invent_court_closure():
     assert result["action"] == "clarify"
     assert not result.get("requires_approval")
     assert context["problem"].get("closures") is None
+
+
+def test_partial_repairs_ask_only_for_missing_details():
+    from eval_live_extra import PROBLEM, PUBLISHED
+    from eval_live_repairs import CASES
+
+    context = {"problem": PROBLEM, "published_schedule": PUBLISHED}
+    duration = {"kind": "duration", "id": "m2", "duration": 52}
+    closure = {"kind": "closure", "court": "B", "start": 84, "end": 110}
+    for message, change, question in [
+        (CASES[2][0], duration, "What is the new total duration of m2 in minutes?"),
+        (CASES[3][0], closure, "At what minute does court B reopen?"),
+        (CASES[5][0], duration, "Which match ID should receive that duration?"),
+        ("Court B is closed until minute 110.", closure, "At what minute does court B close?"),
+    ]:
+        for decision in ({"action": "clarify", "question": "More details?"},
+                         {"action": "repair", "changes": [change]}):
+            result = natural_request(message, context=context, model_call=responses(decision))
+            assert result == {"action": "clarify", "question": question}
+    ambiguous = natural_request("m1 and m2 will take longer", context=context,
+                                model_call=responses({"action": "clarify", "question": "Both durations?"}))
+    assert ambiguous["question"] == "Both durations?"
