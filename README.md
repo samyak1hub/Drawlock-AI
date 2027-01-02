@@ -253,16 +253,16 @@ availability does not prove a successful inference run.
 The Core and UI tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes two selections:
 
-- `python -m pytest -c pytest-core.ini -q` runs 137 core scheduling, verification,
+- `python -m pytest -c pytest-core.ini -q` runs 140 core scheduling, verification,
   feeder, repair, advancement and storage tests.
 - `python -m pytest -c pytest-ui.ini -q` runs 43 Streamlit workflow tests without
   datasets, trained artifacts, rulebook PDF or a running LLM. Assistant responses
   are mocked where interpretation is outside the test's scope.
 
-The 180 CI checks cover software regression behavior rather than real-model
+The 183 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 204 tests and requires the excluded resources. UI tests use an isolated
+runs all 207 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -501,3 +501,15 @@ The review JSON retains both problem definitions, both schedules and started IDs
 for inspection. Counts of moved matches remain slot-based; input changes do not
 imply measured disruption or a minimum-disruption proof. Next-round advancement
 continues to use its separate review flow.
+
+### Duration prediction validation
+
+Duration inference accepts a nonempty DataFrame with unique row indexes and
+column names, disciplines MS/WS/MD/WD/XD, rounds R32/R16/QF/SF/Final and finite
+real Elo gaps (numeric strings are accepted; booleans are rejected). Trusted
+local model artifacts must provide P50 and P80 predictors, a finite calibration
+correction and one finite real forecast per input row. Invalid forecasts and
+calibration overflow fail before scheduling. Nonnegative P50 and noncrossing
+P80 behavior are retained. All 540 historical test rows produced exactly the
+same predictions as the previous formula after these validation changes; this
+is a compatibility check, not evidence of improved predictive accuracy.
