@@ -6,7 +6,7 @@ The input problem uses the schema documented in scheduler.py.
 from itertools import combinations
 
 
-def verify_schedule(problem, scheduled_matches, *, started_ids=()):
+def verify_schedule(problem, scheduled_matches, *, started_ids=(), published_schedule=None):
     """Return a list of violations; an empty list means all checks passed."""
     violations = []
 
@@ -32,6 +32,18 @@ def verify_schedule(problem, scheduled_matches, *, started_ids=()):
 
     for match_id in by_id.keys() - scheduled.keys():
         add("missing_match", "Match has no scheduled entry.", match_id)
+
+    if published_schedule is not None and started_ids:
+        originals = {}
+        for slot in published_schedule:
+            originals.setdefault(slot["id"], []).append(slot)
+        for match_id in started_ids:
+            previous = originals.get(match_id, [])
+            current = scheduled.get(match_id)
+            if len(previous) != 1 or current is None:
+                add("started_reference", "Started match needs one original and one proposed slot.", match_id)
+            elif any(current.get(key) != previous[0].get(key) for key in ("start", "court")):
+                add("started_moved", "Started match changed start time or court.", match_id)
 
     valid = {}
     for match_id, entry in scheduled.items():

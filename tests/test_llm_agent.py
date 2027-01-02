@@ -196,3 +196,24 @@ def test_combined_followup_targets_only_the_incomplete_clause():
     for message in ("m1 takes longer and m2 takes longer", "m1 takes 48 minutes and m1 takes longer"):
         fallback = {"action": "clarify", "question": "Please clarify both edits."}
         assert natural_request(message, context=context, model_call=responses(fallback)) == fallback
+
+
+def test_agent_verifier_locks_started_slots_but_allows_duration_updates():
+    from copy import deepcopy
+    from eval_live_started import PROBLEM, PUBLISHED, STARTED
+    from rules_agent import verify
+
+    proposed = deepcopy(PUBLISHED)
+    problem = deepcopy(PROBLEM)
+    problem["matches"][0]["duration"] = 37
+    proposed[0]["end"] = 37
+    state = dict(problem=problem, published_schedule=PUBLISHED, started_ids=STARTED,
+                 result=dict(status="FEASIBLE", matches=proposed))
+    assert not verify(state)["violations"]
+    proposed[0].update(start=1, end=38)
+    assert [v["code"] for v in verify(state)["violations"]] == ["started_moved"]
+    proposed[0].update(start=0, end=37, court="2")
+    proposed[1]["court"] = "1"
+    assert [v["code"] for v in verify(state)["violations"]] == ["started_moved"] * 2
+    state["published_schedule"] = []
+    assert [v["code"] for v in verify(state)["violations"]] == ["started_reference"] * 2

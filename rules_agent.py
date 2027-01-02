@@ -87,7 +87,8 @@ def verify(state):
     if result.get("status") not in ("OPTIMAL", "FEASIBLE"):
         return {"violations": []}
     violations = verify_schedule(state["problem"], result["matches"],
-                                 started_ids=state.get("started_ids", []))
+                                 started_ids=state.get("started_ids", []),
+                                 published_schedule=state.get("published_schedule") or [])
     return {"violations": violations, "error": "Verification failed." if violations else ""}
 
 

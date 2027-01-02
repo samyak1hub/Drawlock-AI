@@ -1,0 +1,239 @@
+{
+  "context": {
+    "problem": {
+      "courts": [
+        "1",
+        "2"
+      ],
+      "horizon": 300,
+      "rest": 45,
+      "notice": 15,
+      "matches": [
+        {
+          "id": "Q1",
+          "players": [
+            "Ada",
+            "Bo"
+          ],
+          "duration": 40
+        },
+        {
+          "id": "Q2",
+          "players": [
+            "Chen",
+            "Dev"
+          ],
+          "duration": 35
+        },
+        {
+          "id": "Q3",
+          "players": [
+            "Ada",
+            "Eve"
+          ],
+          "duration": 30
+        },
+        {
+          "id": "Q4",
+          "players": [
+            "Dev",
+            "Flo"
+          ],
+          "duration": 40
+        }
+      ]
+    },
+    "published_schedule": [
+      {
+        "id": "Q1",
+        "court": "1",
+        "start": 0,
+        "end": 40
+      },
+      {
+        "id": "Q2",
+        "court": "2",
+        "start": 0,
+        "end": 35
+      },
+      {
+        "id": "Q3",
+        "court": "1",
+        "start": 85,
+        "end": 115
+      },
+      {
+        "id": "Q4",
+        "court": "2",
+        "start": 80,
+        "end": 120
+      }
+    ],
+    "started_ids": [
+      "Q1",
+      "Q2"
+    ]
+  },
+  "cases": [
+    {
+      "message": "Repair the timetable. Q1 now takes 67 minutes in total.",
+      "expected": {
+        "kind": "duration",
+        "id": "Q1",
+        "duration": 67
+      },
+      "feasible": true,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "duration",
+            "id": "Q1",
+            "duration": 67
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "Q1",
+              "court": "1",
+              "start": 0,
+              "end": 67
+            },
+            {
+              "id": "Q2",
+              "court": "2",
+              "start": 0,
+              "end": 35
+            },
+            {
+              "id": "Q4",
+              "court": "2",
+              "start": 80,
+              "end": 120
+            },
+            {
+              "id": "Q3",
+              "court": "1",
+              "start": 112,
+              "end": 142
+            }
+          ],
+          "makespan": 142,
+          "changed_matches": 2,
+          "best_bound": 744.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_repair": true,
+        "locked": true,
+        "verified": true,
+        "approval": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Court 2 is closed from minute 70 until minute 125. Repair the schedule.",
+      "expected": {
+        "kind": "closure",
+        "court": "2",
+        "start": 70,
+        "end": 125
+      },
+      "feasible": true,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "2",
+            "start": 70,
+            "end": 125
+          }
+        ],
+        "result": {
+          "status": "OPTIMAL",
+          "matches": [
+            {
+              "id": "Q1",
+              "court": "1",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "id": "Q2",
+              "court": "2",
+              "start": 0,
+              "end": 35
+            },
+            {
+              "id": "Q3",
+              "court": "1",
+              "start": 85,
+              "end": 115
+            },
+            {
+              "id": "Q4",
+              "court": "1",
+              "start": 115,
+              "end": 155
+            }
+          ],
+          "makespan": 155,
+          "changed_matches": 1,
+          "best_bound": 456.0
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": true
+      },
+      "checks": {
+        "exact_repair": true,
+        "locked": true,
+        "verified": true,
+        "approval": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the schedule. Court 1 is closed from minute 20 to minute 60.",
+      "expected": {
+        "kind": "closure",
+        "court": "1",
+        "start": 20,
+        "end": 60
+      },
+      "feasible": false,
+      "response": {
+        "action": "repair",
+        "changes": [
+          {
+            "kind": "closure",
+            "court": "1",
+            "start": 20,
+            "end": 60
+          }
+        ],
+        "result": {
+          "status": "INFEASIBLE",
+          "matches": [],
+          "makespan": null
+        },
+        "violations": [],
+        "error": "",
+        "requires_approval": false
+      },
+      "checks": {
+        "exact_repair": true,
+        "blocked": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

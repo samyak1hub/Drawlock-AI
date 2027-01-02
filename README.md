@@ -568,3 +568,18 @@ DrawLock asked only for m2's duration and withheld the draft. The replay
 now checks the exact question for this case. Multiple incomplete edits or
 repeated targets can still require broader clarification. Edit the original
 request to include the missing value before resubmitting.
+
+### Repairs during play
+
+Run `python eval_live_started.py` with local Ollama to produce
+`started_rerun.json`. The [initial run](live_started_initial.json) used
+qwen3:8b on a synthetic four-match event with two matches underway. All
+three requests passed. Extending Q1 moved Q3 to preserve 45 minutes of rest.
+A future court closure moved only Q4. A closure overlapping Q1 was infeasible
+and produced no draft. Each request used the same original event.
+
+The evaluator independently compares started slots with the published
+timetable. The live run began before the additional verifier check was
+installed. The agent and UI now also pass the published timetable to
+`verify_schedule` during review. Regression tests exercise changed starts,
+swapped courts, missing references and allowed finish updates.

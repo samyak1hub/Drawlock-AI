@@ -74,7 +74,8 @@ def propose(problem, result):
         st.error('Schedule unavailable: invalid match list')
         return
     try:
-        violations = verify_schedule(problem, result["matches"], started_ids=st.session_state.started)
+        violations = verify_schedule(problem, result["matches"], started_ids=st.session_state.started,
+                                     published_schedule=st.session_state.published or [])
     except (ValueError, KeyError, TypeError, AttributeError) as exc:
         st.error(f'Schedule unavailable: invalid proposal: {exc}')
         return
@@ -352,12 +353,11 @@ with tabs[0]:
                     or pending.get('baseline_problem', st.session_state.problem) != st.session_state.problem):
                     st.session_state.pending = None
                     st.error("The event changed. Generate the draft again.")
-                elif (not transition and any(
-                    (current["start"], current["court"]) != (previous["start"], previous["court"])
-                    for match_id in pending["started"]
-                    for current in pending["matches"] if current["id"] == match_id
-                    for previous in pending["published"] if previous["id"] == match_id
-                )) or verify_schedule(pending["problem"], pending["matches"], started_ids=[] if transition else pending["started"]):
+                elif verify_schedule(
+                    pending["problem"], pending["matches"],
+                    started_ids=[] if transition else pending["started"],
+                    published_schedule=pending["published"] or [],
+                ):
                     st.session_state.pending = None
                     st.error("The draft no longer passes verification.")
                 else:
