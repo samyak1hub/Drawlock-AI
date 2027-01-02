@@ -1,0 +1,45 @@
+{
+  "passed": 3,
+  "total": 3,
+  "cases": [
+    {
+      "message": "m2 will take longer. Can you fix the schedule?",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "What is the new total duration of m2 in minutes?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    },
+    {
+      "message": "Repair the draw. Court B is unavailable starting at minute 84.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "At what minute does court B reopen?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    },
+    {
+      "message": "A match now takes 52 minutes. Repair the schedule please.",
+      "expected": null,
+      "response": {
+        "action": "clarify",
+        "question": "Which match ID should receive that duration?"
+      },
+      "checks": {
+        "clarification": true,
+        "no_proposal": true
+      },
+      "passed": true
+    }
+  ]
+}

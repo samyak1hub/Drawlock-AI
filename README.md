@@ -262,7 +262,7 @@ It installs the pinned dependencies and executes two selections:
 The 183 CI checks cover software regression behavior rather than real-model
 accuracy. Seven UI tests need local ML resources and carry `local_models` marks;
 the UI CI selection excludes them explicitly. The full default local suite still
-runs all 207 tests and requires the excluded resources. UI tests use an isolated
+runs all 208 tests and requires the excluded resources. UI tests use an isolated
 snapshot database per test. A clean source copy with local assets absent passed
 the UI selection; no raw datasets or trained artifacts are downloaded in CI.
 
@@ -526,3 +526,12 @@ The questions repeated details already supplied. The score checks for a
 nonempty question and absence of a proposal, so it misses that usability issue.
 These project-authored prompts exercise the combined model and deterministic
 guards. The sample is too small to estimate reliability across tournaments.
+
+Run `python eval_live_repairs.py --clarifications-only` to replay the three
+incomplete requests. After the follow-up change, the [live replay](live_clarifications_retest.json)
+asked for m2's duration, court B's reopening minute and the missing match ID,
+respectively. All three withheld proposals. These were the original prompts
+reused during development. The automated live score still checks only for
+a question without a proposal. The regression test checks exact wording.
+For unclear wording or multiple matches the assistant may still ask a broader
+question. Include the original details when resubmitting a corrected request.
