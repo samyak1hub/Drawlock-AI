@@ -1,8 +1,8 @@
 # DrawLock AI trial readiness
 
 The project is ready for a supervised demonstration using sample tournaments.
-The latest full local suite passed 185 tests, and the current GitHub workflow
-runs 126 checks without the excluded datasets or local LLM. These checks establish
+The latest full local suite passed 190 tests, and the current GitHub workflow
+runs 129 checks without the excluded datasets or local LLM. These checks establish
 software regression coverage, not tournament forecast reliability.
 
 ## Supported demonstration
@@ -62,3 +62,8 @@ whole minutes since one agreed event start. Keep the original pack unchanged
 when repairing schedules. After play, upload the completed CSV and the original
 approved event JSON into the evaluator. This preserves the reference timetable
 without treating planned times as observations.
+
+Alternatively, start a session timing log in Model & evaluation before play.
+Enter observed times in the table, download partial progress during play, and
+retain both the completed CSV and its frozen reference JSON for evaluation.
+This timing log is separate from saved event snapshots.

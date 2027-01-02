@@ -252,9 +252,9 @@ availability does not prove a successful inference run.
 
 The Core scheduling tests GitHub workflow runs on pushes and pull requests.
 It installs the pinned dependencies and executes `python -m pytest -c pytest-core.ini -q`.
-The 126 core tests cover scheduling, independent verification, feeder ranking,
+The 129 core tests cover scheduling, independent verification, feeder ranking,
 repair, bracket advancement and local storage without datasets, PDF or Ollama.
-The full workspace suite has 185 tests and also requires excluded resources.
+The full workspace suite has 190 tests and also requires excluded resources.
 
 For table-based winner entry, enable Enter results in a table in the next-round panel. Match IDs and team names are read-only. Select side a or b for completed matches and supply the actual finish minute. Unrecorded rows are omitted. The fixture mappings still use JSON, and valid table entries are included when you save a snapshot or download the current event JSON. Reopening restores the table and fixture. Invalid or stale entries are excluded. Legacy JSON result-entry fields are not saved as table entries. Advancement still validates the recorded match timeline.
 
@@ -434,3 +434,21 @@ It covers scheduling, started-match repair, a source-quoted scoring answer and
 unsupported-topic abstention. The evidence viewer keeps it separate from the
 older smoke and extra-case reports. These repeated development prompts do not
 expand the independent evaluation sample.
+
+### Record actual trial timings in the app
+
+In Model & evaluation, expand Record actual match timings and start a log from
+the approved schedule before play. Match IDs and the reference schedule are
+frozen for that session log. Actual times begin blank; enter whole minutes
+since one agreed event start and choose the court actually used. A start can
+be recorded before its end is known. Download partial CSVs to preserve progress.
+Later schedule repairs leave this log tied to its original reference.
+
+Download both the recorded timings CSV and timing reference JSON. Once every
+match is complete, upload both to the existing comparison panel. Partial CSVs
+retain blanks and are deliberately rejected by the complete-log evaluator.
+Entry validation checks IDs, courts and individual time values; observed rest
+or scheduling violations remain recordable for evaluation. Session timing
+entries are separate from tournament snapshots, so download them before
+closing the session or discarding the log. Starting another log requires
+discarding the current session log first. No real observations are prefilled.

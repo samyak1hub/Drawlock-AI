@@ -850,3 +850,62 @@ def test_evaluation_evidence_keeps_initial_live_failures_visible():
     next(x for x in app.selectbox if x.label=='Evaluation evidence set').set_value('Additional Ollama first attempts').run()
     assert not app.exception
     assert any(x.label=='Download selected evaluation evidence JSON' for x in app.get('download_button'))
+
+
+def test_timing_log_freezes_reference_through_schedule_repair():
+    from copy import deepcopy
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    assert button(app,'Start timing log from approved schedule').disabled
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    original=deepcopy(app.session_state['published'])
+    editor=st.data_editor
+    def observed(data, **kwargs):
+        if 'actual_start' in data and 'actual_end' in data:
+            data=data.copy();slots={m['id']:m for m in original}
+            data['actual_start']=[slots[key]['start'] for key in data['id']]
+            data['actual_end']=[slots[key]['end'] for key in data['id']]
+            return data
+        return editor(data,**kwargs)
+    with patch('streamlit.data_editor',side_effect=observed):
+        button(app,'Start timing log from approved schedule').click().run()
+        reference=deepcopy(app.session_state['timing_log'])
+        next(x for x in app.selectbox if x.label=='Manual repair type').set_value('Match duration').run()
+        next(x for x in app.number_input if x.label=='Updated match duration (minutes)').set_value(45)
+        button(app,'Propose manual repair').click().run()
+        button(app,'Approve draft').click().run()
+    assert not app.exception
+    assert app.session_state['timing_log']==reference
+    assert app.session_state['published']!=original
+    assert any('original frozen reference' in x.value for x in app.info)
+    assert any(x.label=='Download recorded timings CSV' for x in app.get('download_button'))
+    assert any(x.label=='Download timing reference JSON' for x in app.get('download_button'))
+
+
+def test_timing_log_blank_and_invalid_entries_and_discard():
+    import streamlit as st
+    app=AppTest.from_file(APP,default_timeout=30).run()
+    button(app,'Generate schedule').click().run()
+    button(app,'Approve draft').click().run()
+    approved=list(app.session_state['published'])
+    button(app,'Start timing log from approved schedule').click().run()
+    assert any('Recorded 0 of' in x.value for x in app.caption)
+    first_key=app.session_state['timing_log']['editor_key']
+    editor=st.data_editor
+    def fractional(data,**kwargs):
+        if 'actual_start' in data:
+            data=data.copy();data['actual_start']=.5
+            return data
+        return editor(data,**kwargs)
+    with patch('streamlit.data_editor',side_effect=fractional):
+        app.run()
+    assert not app.exception
+    assert any('Check timing entries' in x.value for x in app.error)
+    assert not any(x.label=='Download recorded timings CSV' for x in app.get('download_button'))
+    button(app,'Discard session timing log').click().run()
+    assert 'timing_log' not in app.session_state
+    assert app.session_state['published']==approved
+    button(app,'Start timing log from approved schedule').click().run()
+    assert app.session_state['timing_log']['editor_key']!=first_key
+    assert any('Recorded 0 of' in x.value for x in app.caption)

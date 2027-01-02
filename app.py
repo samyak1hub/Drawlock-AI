@@ -430,6 +430,44 @@ with tabs[2]:
         st.caption(replay['limitations'])
         st.download_button('Download scheduling replay comparison', json.dumps(replay, indent=2),
                            file_name='scheduling-replay.json', mime='application/json')
+    with st.expander('Record actual match timings'):
+        st.caption('Freeze the approved schedule before play. Enter observed whole minutes since the agreed event start. Entries stay in this session; download progress before closing it.')
+        if st.button('Start timing log from approved schedule', disabled=not st.session_state.published or bool(st.session_state.get('timing_log'))):
+            try:
+                frozen = parse_backup(json.dumps({'version':1, 'problem':st.session_state.problem,
+                                      'published':st.session_state.published, 'started':st.session_state.started}).encode())
+                serial = st.session_state.get('timing_log_serial', 0) + 1
+                st.session_state.timing_log_serial = serial
+                st.session_state.timing_log = {'event':frozen, 'editor_key':f'observed_timing_{serial}'}
+            except (ValueError, KeyError, TypeError) as exc:
+                st.error(f'Could not start timing log: {exc}')
+        recording = st.session_state.get('timing_log')
+        if recording:
+            reference = recording['event']
+            if reference['problem'] != st.session_state.problem or reference['published'] != st.session_state.published:
+                st.info('The active event changed. This timing log keeps its original frozen reference.')
+            timing_rows = [{'id':slot['id'], 'court':slot['court'], 'actual_start':None, 'actual_end':None}
+                           for slot in reference['published']]
+            entered_timings = st.data_editor(pd.DataFrame(timing_rows), hide_index=True, width='stretch',
+                disabled=['id'], key=recording['editor_key'],
+                column_config={'court':st.column_config.SelectboxColumn('Actual court', options=reference['problem']['courts'], required=True),
+                               'actual_start':st.column_config.NumberColumn('Actual start minute', min_value=0, step=1),
+                               'actual_end':st.column_config.NumberColumn('Actual end minute', min_value=0, step=1)})
+            try:
+                from timing_entry import timing_csv
+                observed = timing_csv(entered_timings.to_dict('records'), reference)
+            except (ValueError, KeyError, TypeError) as exc:
+                st.error(f'Check timing entries: {exc}')
+            else:
+                st.caption(f"Recorded {observed['completed']} of {observed['total']} complete match timings. Blank times are retained in partial CSVs; evaluation requires every match to be complete.")
+                st.download_button('Download recorded timings CSV', observed['csv'],
+                                   file_name='drawlock-actual-timings.csv', mime='text/csv')
+            st.download_button('Download timing reference JSON', json.dumps(reference),
+                               file_name='drawlock-timing-reference.json', mime='application/json')
+            st.caption('Evaluate the completed CSV against this timing reference in the comparison panel below. Download both files before discarding the session log.')
+            if st.button('Discard session timing log'):
+                st.session_state.pop('timing_log', None)
+                st.rerun()
     with st.expander("Compare an actual timing log with this event"):
         st.caption("Use the approved schedule frozen before play. Upload one row per match with id, court, actual_start and actual_end in whole event minutes.")
         if st.session_state.published:
